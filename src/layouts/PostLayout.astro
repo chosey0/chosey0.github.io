@@ -1,0 +1,25 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import CodeCopyController from '../components/CodeCopyController';
+import { formatDate } from '../utils/date';
+import type { Post } from '../utils/posts';
+interface Props { post: Post; headings: MarkdownHeading[] }
+const { post, headings } = Astro.props;
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <Breadcrumbs category={post.data.category}/>
+  <article data-pagefind-body>
+    <header class="article-header">
+      <h1 data-pagefind-meta="title">{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      <div class="post-meta"><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>{post.data.updatedAt && <span>Updated {formatDate(post.data.updatedAt)}</span>}</div>
+      {post.data.tags.length > 0 && <ul class="tag-list">{post.data.tags.map(tag => <li>{tag}</li>)}</ul>}
+    </header>
+    <div class="prose"><slot/></div>
+  </article>
+  <CodeCopyController client:idle/>
+  <TableOfContents slot="toc" headings={headings}/>
+</BaseLayout>

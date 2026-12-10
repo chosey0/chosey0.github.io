@@ -1,0 +1,10 @@
+ .prose pre { overflow: auto; margin: 1.25em 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 7px; background-color: var(--surface); white-space: pre; word-break: normal; overflow-wrap: normal; font-size: .85rem; line-height: 1.75; tab-size: 2; }
+.prose code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; }
+.prose :not(pre) > code { background: var(--hover); padding: .12em .32em; border-radius: 4px; color: var(--accent); font-size: .86em; }
+.prose pre code { color: inherit; }
+.astro-code, .astro-code span, .shiki, .shiki span { color: var(--shiki-light, inherit); background-color: var(--shiki-light-bg, transparent); font-style: var(--shiki-light-font-style, normal); font-weight: var(--shiki-light-font-weight, normal); text-decoration: var(--shiki-light-text-decoration, none); }
+.dark .astro-code,.dark .astro-code span,.dark .shiki,.dark .shiki span { color: var(--shiki-dark, inherit); background-color: var(--shiki-dark-bg, transparent); font-style: var(--shiki-dark-font-style, normal); font-weight: var(--shiki-dark-font-weight, normal); text-decoration: var(--shiki-dark-text-decoration, none); }
+.copy-mount { display: flex; justify-content: flex-end; margin-top: 1.25em; padding: 5px 8px; border: 1px solid var(--border); border-bottom: 0; border-radius: 7px 7px 0 0; background: var(--surface); }
+.copy-mount + pre { margin-top: 0; border-radius: 0 0 7px 7px; }
+.copy-button { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; color: var(--muted); padding: 4px 7px; border-radius: 4px; }
+.copy-button:hover { background: var(--hover); color: var(--text); }

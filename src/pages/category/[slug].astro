@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categories, type Category } from '../../constants/categories';
+import { getPostsByCategory } from '../../utils/posts';
+export function getStaticPaths() { return categories.map(category => ({ params: { slug: category.slug }, props: { category } })); }
+interface Props { category: Category }
+const { category } = Astro.props;
+const posts = await getPostsByCategory(category.slug);
+---
+<BaseLayout title={category.title}>
+  <section class="page-heading"><p class="eyebrow">Splunk Engineer</p><h1>{category.title}</h1><p>{posts.length} posts</p></section>
+  {posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}
+</BaseLayout>
