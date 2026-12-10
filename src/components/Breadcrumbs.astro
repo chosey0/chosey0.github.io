@@ -1,0 +1,6 @@
+---
+import { categoryFor, type CategorySlug } from '../constants/categories';
+interface Props { category: CategorySlug }
+const { category } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={'/category/' + category + '/'}>{categoryFor(category).title}</a></nav>

@@ -1,0 +1,43 @@
+{
+  "name": "spl",
+  "scopeName": "source.spl",
+  "patterns": [
+    {
+      "name": "comment.line.spl",
+      "begin": "```",
+      "end": "```"
+    },
+    {
+      "name": "string.quoted.double.spl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.spl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.spl",
+      "begin": "'",
+      "end": "'"
+    },
+    {
+      "name": "keyword.control.spl",
+      "match": "(?i)\\b(search|stats|eventstats|streamstats|eval|where|table|fields|sort|top|rare|timechart|chart|rex|lookup|inputlookup|outputlookup|dedup|rename|head|tail|bin|iplocation|geostats|tstats|fillnull|join|append|transaction|spath|makemv|mvexpand|index|sourcetype|source|host|AND|OR|NOT|AS|BY)\\b"
+    },
+    {
+      "name": "support.function.spl",
+      "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=\\s*\\()"
+    },
+    {
+      "name": "constant.numeric.spl",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    {
+      "name": "keyword.operator.spl",
+      "match": "\\||!=|>=|<=|=|>|<|\\+|-|\\*|/|%"
+    }
+  ]
+}
