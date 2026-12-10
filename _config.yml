@@ -1,0 +1,26 @@
+title: chosey0 | Tech Blog
+description: "Splunk, 인프라, 데이터 엔지니어링 기술 기록"
+url: "https://chosey0.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+markdown: kramdown
+highlighter: rouge
+permalink: /posts/:year/:month/:day/:title/
+github_username: chosey0
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
