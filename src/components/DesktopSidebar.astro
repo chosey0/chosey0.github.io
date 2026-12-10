@@ -1,0 +1,18 @@
+---
+import { categories } from '../constants/categories';
+interface Props { pathname: string; counts: Record<string, number> }
+const { pathname, counts } = Astro.props;
+---
+<aside class="desktop-sidebar">
+  <nav aria-label="Splunk Engineer categories">
+    <p class="nav-label">Splunk Engineer</p>
+    <ul class="category-list">
+      {categories.map(category => {
+        const href = '/category/' + category.slug + '/';
+        const active = pathname === href || pathname.startsWith('/posts/' + category.slug + '/');
+        return <li><a class:list={['category-link', { active }]} href={href} aria-current={active ? 'location' : undefined}><span>{category.title}</span><small>{counts[category.slug] ?? 0}</small></a></li>;
+      })}
+    </ul>
+    <a href="/about/" class="category-link about-link">About</a>
+  </nav>
+</aside>

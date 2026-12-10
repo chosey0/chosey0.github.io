@@ -1,0 +1,7 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[] }
+const { headings } = Astro.props;
+const visible = headings.filter(heading => heading.depth >= 2 && heading.depth <= 4);
+---
+{visible.length > 0 && <nav class="toc" aria-label="On this page"><p class="nav-label">On this page</p><ul>{visible.map(heading => <li class={'toc-depth-' + heading.depth}><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul></nav>}
