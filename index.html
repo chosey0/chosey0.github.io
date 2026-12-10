@@ -1,0 +1,19 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <p class="eyebrow">ENGINEERING / FIELD NOTES</p>
+  <h1>기술을 배우고,<br>기록하고, 연결하다.</h1>
+  <p class="lead">{{ site.description | escape }}</p>
+  <div class="hero-links"><a href="{{ '/categories/' | relative_url }}">주제별 탐색 →</a><a href="https://github.com/{{ site.github_username }}">GitHub ↗</a></div>
+</section>
+<section aria-labelledby="recent-title">
+  <div class="section-heading"><h2 id="recent-title">최근 글</h2><span>{{ site.posts.size }} posts</span></div>
+  <label for="post-search" class="search-label">글 검색</label>
+  <input id="post-search" type="search" placeholder="제목, 설명, 카테고리, 태그 검색" autocomplete="off">
+  <p id="search-status" class="muted" aria-live="polite"></p>
+  <div id="post-list">
+    {% for post in site.posts %}{% include post-card.html post=post %}{% else %}<p class="muted">아직 작성된 글이 없습니다.</p>{% endfor %}
+  </div>
+</section>
