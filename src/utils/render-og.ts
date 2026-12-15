@@ -62,14 +62,11 @@ export async function renderOg({ title, category, tags }: Card): Promise<Respons
   const measure = (value: string) => ctx.measureText(value).width;
   ctx.textBaseline = 'top';
 
-  const gradient = ctx.createLinearGradient(0, 0, OG_WIDTH, OG_HEIGHT);
-  gradient.addColorStop(0, '#0f1115');
-  gradient.addColorStop(1, '#10251f');
-  ctx.fillStyle = gradient;
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, OG_WIDTH, OG_HEIGHT);
 
   // Subtle terminal grid and the blog's emerald accent.
-  ctx.strokeStyle = '#ffffff09';
+  ctx.strokeStyle = '#0f172a08';
   ctx.lineWidth = 1;
   for (let x = 0; x < OG_WIDTH; x += 48) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, OG_HEIGHT); ctx.stroke();
@@ -77,7 +74,7 @@ export async function renderOg({ title, category, tags }: Card): Promise<Respons
   for (let y = 0; y < OG_HEIGHT; y += 48) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(OG_WIDTH, y); ctx.stroke();
   }
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#047857';
   ctx.fillRect(0, 0, 10, OG_HEIGHT);
 
   const x = 72;
@@ -85,13 +82,13 @@ export async function renderOg({ title, category, tags }: Card): Promise<Respons
   font(28, 700);
   ctx.fillText('>_ chosey0', x, 42);
   font(23);
-  ctx.fillStyle = '#a1a1aa';
+  ctx.fillStyle = '#52525b';
   ctx.textAlign = 'right';
   ctx.fillText('TECH BLOG', OG_WIDTH - x, 47);
   ctx.textAlign = 'left';
 
   font(28, 700);
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#047857';
   ctx.fillText(truncate(category, width, measure), x, 122);
 
   let size = 64;
@@ -109,17 +106,17 @@ export async function renderOg({ title, category, tags }: Card): Promise<Respons
     lines = lines.slice(0, 3);
     lines[2] = truncate(lines[2] + '…', width, measure);
   }
-  ctx.fillStyle = '#f4f4f5';
+  ctx.fillStyle = '#18181b';
   const lineHeight = Math.ceil(size * 1.35);
   lines.forEach((line, index) => ctx.fillText(line, x, 188 + index * lineHeight));
 
   font(24);
-  ctx.fillStyle = '#a7f3d0';
+  ctx.fillStyle = '#047857';
   ctx.fillText(truncate(tags.slice(0, 4).map(tag => '#' + tag).join('   '), width, measure), x, 478);
-  ctx.fillStyle = '#ffffff20';
+  ctx.fillStyle = '#e4e4e7';
   ctx.fillRect(x, 540, width, 1);
   font(24);
-  ctx.fillStyle = '#a1a1aa';
+  ctx.fillStyle = '#52525b';
   ctx.fillText('chosey0.github.io', x, 562);
   ctx.textAlign = 'right';
   ctx.fillText('Splunk · Linux · Log Analysis', OG_WIDTH - x, 562);

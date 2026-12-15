@@ -71,6 +71,6 @@ In [Tag Manager](https://tagmanager.google.com/), add a Google tag using `G-WWH4
 
 ### Open Graph images
 
-Each published post generates a 1200 × 630 PNG at `/og/posts/<post-id>.png` during Astro build, using the title, category and up to four tags. Other pages use `/og/default.png`. Draft posts do not generate images. The design uses the blog's dark palette and emerald accent, with measured text wrapping and size adjustment for long Korean titles. The final line is shortened if it cannot fit.
+Each published post generates a 1200 × 630 PNG at `/og/posts/<post-id>.png` during Astro build, using the title, category and up to four tags. Other pages use `/og/default.png`. Draft posts do not generate images. The design uses a white background, dark text and an emerald accent, with measured text wrapping and size adjustment for long Korean titles. The final line is shortened if it cannot fit.
 
 `npm run build` and `npm run dev` automatically download the Korean Noto Sans CJK regular and bold OTF faces from the pinned official Sans2.004 release commit into `.og-fonts/`, verify the Git blob hashes, and register the files directly with the canvas renderer. The first build needs internet access; verified local copies are reused. System font discovery is not required. The renderer uses `@napi-rs/canvas` at build time; no image rendering service or browser-side JavaScript is required. The SEO check validates generated PNG headers, dimensions, paths, and per-post metadata. Social platforms may cache previously shared cards.
