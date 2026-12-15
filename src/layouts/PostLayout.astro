@@ -7,10 +7,11 @@ import CodeCopyController from '../components/CodeCopyController';
 import { categoryFor } from '../constants/categories';
 import { formatDate } from '../utils/date';
 import type { Post } from '../utils/posts';
+import { postOgPath } from '../utils/og';
 interface Props { post: Post; headings: MarkdownHeading[] }
 const { post, headings } = Astro.props;
 ---
-<BaseLayout title={post.data.title} description={post.data.description} article={{ publishedAt: post.data.publishedAt, updatedAt: post.data.updatedAt, tags: post.data.tags, category: categoryFor(post.data.category).title }}>
+<BaseLayout ogImage={postOgPath(post.id)} title={post.data.title} description={post.data.description} article={{ publishedAt: post.data.publishedAt, updatedAt: post.data.updatedAt, tags: post.data.tags, category: categoryFor(post.data.category).title }}>
   <Breadcrumbs category={post.data.category}/>
   <article data-pagefind-body>
     <header class="article-header">

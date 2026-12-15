@@ -22,7 +22,8 @@
     "react-dom": "^19.0.0",
     "react-simplikit": "latest",
     "es-toolkit": "^1.40.0",
-    "lucide-react": "latest"
+    "lucide-react": "latest",
+    "@napi-rs/canvas": "1.2.1"
   },
   "devDependencies": {
     "@astrojs/check": "latest",
