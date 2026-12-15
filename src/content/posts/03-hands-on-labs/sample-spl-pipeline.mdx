@@ -1,5 +1,5 @@
 ---
-title: "[Lab] SPL 데이터 집계 및 필드 추출 실습"
+title: "[SPL] SPL 데이터 집계 및 필드 추출 실습"
 description: "검색 이벤트가 파이프라인을 지나 집계 결과로 변환되는 과정을 실습합니다."
 category: 03-hands-on-labs
 publishedAt: 2026-12-10
@@ -10,6 +10,11 @@ tags: [Splunk, SPL, stats, configuration]
 
 SPL(Search Processing Language)은 검색 결과를 파이프(`|`)로 다음 명령에 전달합니다. 아래 예시는 Splunk Enterprise의 공식 tutorialdata를 수집한 환경에서 실행합니다. 데이터가 들어 있는 인덱스 이름을 확인하고 검색 시간 범위를 설정합니다.
 
+**과제:** 구매 성공 이벤트를 상품 카테고리별로 집계하고 전체 구매 건수 대비 비율(%)을 소수점 둘째 자리까지 계산한 후 구매 건수 내림차순으로 정렬합니다.
+
+<details class="lab-answer">
+<summary>정답 SPL 및 해설</summary>
+
 ```spl
 sourcetype=access_* status=200 action=purchase
 | stats count AS Purchase_Count BY categoryId
@@ -18,22 +23,30 @@ sourcetype=access_* status=200 action=purchase
 | sort - 0 Purchase_Count
 ```
 
-### 결과의 변화
+**결과의 변화**
 
 `stats`는 구매 이벤트를 categoryId별 집계 행으로 변환합니다. `eventstats`는 기존 집계 행을 유지하면서 전체 합계를 추가합니다. `eval`은 각 행의 구매 비율을 계산합니다. 전체 구매가 없는 경우에는 결과 행이 생성되지 않습니다.
+
+</details>
+
 
 ## 검색 시점 필드 추출
 
 아래 설정은 가상 데이터인 `example:access`의 원본 이벤트에 `client_ip=192.0.2.10` 형식의 문자열이 있다고 가정합니다. 기존 tutorialdata에 직접 적용하는 설정이 아닙니다.
 
-### props.conf
+**과제:** 예시 sourcetype의 원본 이벤트에서 `client_ip` 필드를 검색 시점에 추출하도록 두 설정 파일을 작성합니다.
+
+<details class="lab-answer">
+<summary>정답 설정 및 해설</summary>
+
+**props.conf**
 
 ```conf
 [example:access]
 REPORT-client-ip = extract_client_ip
 ```
 
-### transforms.conf
+**transforms.conf**
 
 ```conf
 [extract_client_ip]
@@ -42,6 +55,9 @@ FORMAT = client_ip::$1
 ```
 
 설정은 검색 시점에 적용되며, 실제 분산 환경에서는 검색 헤드와 지식 번들 배포 범위를 확인합니다. 변경 후 btool과 테스트 검색으로 검증합니다.
+
+</details>
+
 
 ## 참고 자료
 

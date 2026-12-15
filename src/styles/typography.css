@@ -22,3 +22,10 @@ h1,h2,h3,h4 { font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
 .prose th,.prose td { border: 1px solid var(--border); padding: .5em .8em; text-align: start; }
 .prose th { background: var(--surface); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+
+/* Native disclosure for lab solutions; closed by default, keyboard accessible. */
+.prose details.lab-answer { margin: 1em 0 1.6em; border: 1px solid var(--border); border-radius: 8px; padding: .85em 1em; background: var(--surface); min-width: 0; }
+.prose details.lab-answer > summary { cursor: pointer; font-weight: 650; color: var(--accent); list-style: disclosure-closed; }
+.prose details.lab-answer[open] > summary { list-style: disclosure-open; margin-bottom: 1em; }
+.prose details.lab-answer > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.prose details.lab-answer > :last-child { margin-bottom: 0; }
