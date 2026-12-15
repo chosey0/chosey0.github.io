@@ -10,13 +10,31 @@ const siteOrigin = site.url;
     (() => {
       if (location.origin !== siteOrigin) return;
       const key = 'blog-analytics-consent-v1';
+      const deniedAtKey = 'blog-analytics-denied-at-v1';
+      const retryDelay = 60 * 60 * 1000;
       let choice = null;
       let started = false;
       const dismissedKey = 'blog-analytics-prompt-dismissed-v1';
       let dismissed = false;
       try { dismissed = sessionStorage.getItem(dismissedKey) === '1'; } catch {}
-      try { choice = localStorage.getItem(key); } catch {}
-      try { choice = sessionStorage.getItem(key) || choice; } catch {}
+      function readSaved(name) {
+        try {
+          const value = localStorage.getItem(name);
+          if (value !== null) return value;
+        } catch {}
+        try { return sessionStorage.getItem(name); } catch { return null; }
+      }
+      function save(name, value) {
+        try { localStorage.setItem(name, value); } catch {}
+        try { sessionStorage.setItem(name, value); } catch {}
+      }
+      choice = readSaved(key);
+      let deniedAt = Number(readSaved(deniedAtKey));
+      // Existing denials without a timestamp get a full hour before the next prompt.
+      if (choice === 'denied' && (!Number.isFinite(deniedAt) || deniedAt <= 0 || deniedAt > Date.now())) {
+        deniedAt = Date.now();
+        save(deniedAtKey, String(deniedAt));
+      }
       function start() {
         if (started) return;
         started = true;
@@ -62,8 +80,13 @@ const siteOrigin = site.url;
         }
         function choose(value) {
           choice = value;
-          try { localStorage.setItem(key, value); } catch {}
-          try { sessionStorage.setItem(key, value); } catch {}
+          if (value === 'denied') {
+            deniedAt = Date.now();
+            save(deniedAtKey, String(deniedAt));
+          }
+          save(key, value);
+          dismissed = false;
+          try { sessionStorage.removeItem(dismissedKey); } catch {}
           if (value === 'granted') start();
           else {
             if (measurementId) window['ga-disable-' + measurementId] = true;
@@ -90,7 +113,7 @@ const siteOrigin = site.url;
           if (!panel.open) panel.showModal();
         }
         function dismiss() {
-          if (choice !== 'granted' && choice !== 'denied') {
+          if (choice !== 'granted') {
             dismissed = true;
             try { sessionStorage.setItem(dismissedKey, '1'); } catch {}
           }
@@ -102,10 +125,11 @@ const siteOrigin = site.url;
         document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
         if (open) open.hidden = false;
         updateStatus();
-        // Ask on the first landing page, even when a search engine omits its referrer.
-        // Keep the privacy page accessible without reopening the prompt.
-        if (choice !== 'granted' && choice !== 'denied' && !dismissed &&
-            !/^\/privacy\/?$/.test(location.pathname)) show();
+        // Revisit a denial on the next navigation at least one hour after the choice.
+        // A denial remains in effect until the visitor explicitly grants consent.
+        const canPrompt = choice !== 'granted' &&
+          (choice !== 'denied' || Date.now() - deniedAt >= retryDelay);
+        if (canPrompt && !dismissed && !/^\/privacy\/?$/.test(location.pathname)) show();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connectControls, { once: true });
       else connectControls();
