@@ -7,10 +7,10 @@ const enabled = import.meta.env.PROD && Boolean(seo.containerId || seo.measureme
     <button type="button" class="settings-link" data-analytics-open hidden>방문 분석 설정</button>
     <dialog class="analytics-dialog" data-analytics-panel aria-labelledby="analytics-title" aria-describedby="analytics-description">
       <div class="analytics-heading">
-        <h2 id="analytics-title" tabindex="-1" autofocus>방문 분석 설정</h2>
+        <h2 id="analytics-title" tabindex="-1" autofocus>더 나은 블로그를 위해</h2>
         <button type="button" class="analytics-close" data-analytics-close aria-label="닫기">×</button>
       </div>
-      <p id="analytics-description">블로그 이용 통계를 파악하고 콘텐츠를 개선하기 위해 Google Analytics를 사용합니다. 허용한 경우에만 방문 정보가 수집됩니다.</p>
+      <p id="analytics-description">더 유용한 글을 만들기 위해 Google Analytics로 방문 통계를 살펴봅니다. 방문 통계는 허용할 때만 수집되며, 거부해도 모든 글을 편하게 읽을 수 있습니다.</p>
       <a class="privacy-link" href="/privacy/">개인정보 및 방문 분석 안내</a>
       <p data-analytics-status role="status" hidden></p>
       <div class="analytics-actions">
@@ -45,6 +45,8 @@ const enabled = import.meta.env.PROD && Boolean(seo.containerId || seo.measureme
   .analytics-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
   .analytics-actions button { min-height: 44px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); font-weight: 600; }
   .analytics-actions button:hover { border-color: var(--accent); background: var(--hover); }
+  .analytics-actions [data-analytics-accept] { background: #047857; border-color: #047857; color: #fff; }
+  .analytics-actions [data-analytics-accept]:hover { background: #065f46; border-color: #065f46; }
   .analytics-settings [hidden] { display: none !important; }
   @media (max-width: 480px) { .analytics-dialog { padding: 20px; } }
 </style>
