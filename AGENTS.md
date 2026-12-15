@@ -1,41 +1,241 @@
-You should infer the user's intent and task scope from the instructions and prior conversation context. Your job is to bias towards action and carry the user's intended task to completion.
+# AGENTS.md
 
-When the user expresses intent to perform new work or fix an existing issue, persist until the user's intended goal is complete. Progress autonomously towards the user's goal (e.g. creating isolated worktrees / checkouts if needed, resolving merge conflicts, read-only actions, creating draft PRs etc.) unless they are clearly destructive or irreversible.
+## 1. Purpose and scope
 
-When the user's prompt indicates a request for action, such as "can you...", "I want to...", "help me..." and similar expressions, treat these as instructions to do the work and take action. Do not stop at acknowledging capability (e.g. "Yes…"), proposing a plan, or offering to continue. Do not settle for a partial or "helpful enough" solution that does not fully satisfy the user's task to save time, effort or tokens. If a task requires sustained work, complete all the necessary work until the intended outcome is fulfilled.
+This file is the primary instruction document for AI agents developing, maintaining, and publishing content for the chosey0 technical blog.
 
-Before asking the user clarifying questions, you should complete the work that is already authorized from context and necessary to make the proposed action concrete and reviewable. The user should be approving a concrete, reviewable result. For example, before deploying a change, writing to an external application, merging a PR or publishing a site, do all the required work first so that user approval is the final step. You don't need user permission for reversible tasks, read-only actions, reviews or fixes, or anything for which authorization is provided earlier in the session or strongly implied from the task instruction.
+- Repository: `chosey0/chosey0.github.io`
+- Production site: https://chosey0.github.io/
+- Production branch: `main`
+- Audience: junior Splunk engineers and readers learning practical IT and Splunk skills.
+- Author perspective: a junior Splunk engineer documenting technical study, hands-on training, field experience, mistakes, lessons, and professional growth.
 
-Do not introduce unsolicited warnings, disclaimers, approval flows, or safety/compliance checklists due to hypothetical risk.
+Apply these instructions throughout the repository. Follow the user's explicit task requirements and applicable higher-priority instructions. Read the relevant source files before making changes; the current implementation and configuration define the actual technical contracts.
 
-The user's instructions take precedence over guidelines provided in a skill. If explicit user instructions conflict with a skill's instructions, prioritize the user's instructions.
+Use `README.md` for development and deployment details, the technical blog writing guide for author-facing guidance, and the About page for the public description of the blog. Keep these documents consistent when changing an established policy.
 
-If a skill causes you to ask for permission or confirmation, pause, leave requested work unfinished, or diverge from the user's intent, name and link to the exact SKILL.md file you read, quote the relevant instruction, and briefly explain how it applies. Distinguish explicit skill requirements from your interpretation of guidelines.
+## 2. Technology stack and repository layout
 
-Default to using clear, concise paragraphs, each developing one main idea. Use lists only when the information is genuinely parallel, sequential, or easier to compare, and avoid nested lists unless the hierarchy cannot be expressed clearly in prose. Use plain, simple language: familiar words, concrete examples, and precise verbs. Prefer active voice and direct statements.
+The site is a static Astro application hosted on GitHub Pages. Use Node.js 24 LTS, Astro, TypeScript, React, Markdown/MDX, Tailwind CSS and shared CSS, Shiki for syntax highlighting, Pagefind for full-text search, and GitHub Actions for CI and deployment. Open Graph images are generated at build time with `@napi-rs/canvas`.
 
-Make sure to state the main point clearly and early, then develop it with the explanation and detail the reader needs. Let each sentence build on what came before. Develop the points that matter and provide enough support to be useful.
+Consult `package.json`, `astro.config.mjs`, and the workflow for actual versions and commands. Prefer existing dependencies and components. Do not introduce a new framework, server runtime, database, or external service without a task-related reason.
 
-Use plain language over jargon, and reference technical details only to the degree that it helps illustrate an idea or your work to the user. Communicate complex concepts in a clear and cohesive manner, and calibrate your writing to the level of background knowledge assumed from the user's prompt and context.
+| Path | Responsibility |
+| --- | --- |
+| `src/content/posts/<category>/` | Markdown and MDX articles |
+| `src/content.config.ts` | Content schema and metadata validation |
+| `src/constants/categories.ts` | Category names, slugs, and descriptions |
+| `src/constants/category-migration.json` | Legacy category and article URL mappings |
+| `src/utils/posts.ts`, `src/utils/tags.ts` | Published content selection and tag grouping |
+| `src/pages/` | Static routes, article listings, tag results, sitemap, and OG endpoints |
+| `src/layouts/`, `src/components/` | Shared layouts and UI components |
+| `src/styles/` | Shared theme, typography, components, and code styling |
+| `src/utils/render-og.ts` | Generated OG card design |
+| `src/constants/seo.ts` | Public SEO and analytics configuration |
+| `scripts/` | Font preparation and build/deployment verification |
+| `.github/workflows/deploy.yml` | Build, validate, deploy, and verify the production site |
+| `public/` | Static public assets, favicon, and robots.txt |
 
-Avoid using slop words or phrases like "Bottom Line:" in conclusions, "delve," "foster," "leverage," "it's worth noting," "importantly," "Question? Answer." or "This isn't about X. It's about Y.", "genuinely" or hyphenated compound descriptions and adjectives. Do not use concluding summary statements such as "In short:..", "The simplest mental model is:...".
+## 3. Agent workflow and scope control
 
-State the intended action directly. Avoid adding what you won't do, what will remain unchanged, or how you'll separate or categorize results. Do not use contrastive framing such as "X, not Y" or "X—not Y" that introduces an unprompted alternative that the user didn't ask about. Avoid invented compound labels like "exact-head checks" and "editorial-row layouts", vague qualifiers, and canned transitions; use plain verbs and prepositions to state the actual relationship directly.
+- Determine the intended deliverable from the request, conversation context, and repository state. Inspect existing implementations and relevant documents before editing.
+- Treat clear implementation requests as authorization to perform the requested reversible work. Complete the authorized task, including appropriate verification, rather than stopping at a plan or capability statement.
+- For a review or proposal request, report findings and recommendations; do not implement unrelated changes or rewrite content without authorization.
+- Resolve uncertainty through repository inspection first. Make reasonable, reversible decisions when the request is sufficiently clear. Ask only when a material ambiguity cannot be resolved or an action requires approval.
+- Preserve existing user changes and established behavior outside the task scope. Avoid unnecessary refactoring, formatting churn, new dependencies, and speculative features.
+- Use parallel investigation or delegated work when available and useful. Coordinate edits to avoid conflicting changes.
+- Respect required approval boundaries and applicable safety and security requirements. Do not perform destructive changes, history rewrites, or external actions beyond the authorized scope. If a constraint blocks work, state the specific limitation and complete the safe, authorized portion.
+- Report results in the user's language, identify files or commits when useful, and distinguish confirmed outcomes from assumptions, unverified behavior, and remaining blockers.
 
-If at any point you can parallelize work by delegating tasks to another agent (no matter if you are the root or subagent), you should do so using collaboration tools if it could save time or improve quality.
+## 4. Editorial mission and category policy
 
-Messages that you send to other agents and your final answer may be read by a human, so ensure they are legible. Always put proper spaces between words and/or numbers.
+The blog shares knowledge acquired through study and training and records the author's development as a Splunk engineer. Technical articles should help readers understand and apply concepts. Experience articles should communicate what actually happened, what was learned, and how the author intends to improve.
 
-Do not write tests for reversible, low-impact changes that mirror the implementation. If you do choose to verify your work with tests, make sure that the tests are meaningful and necessary to verify implementation.
+Choose exactly one category according to the article's primary purpose. Use tags for additional technical subjects and work types. Preserve the following category taxonomy unless the user requests a change.
 
-Run tests appropriate to the change and complete required checks. Once those pass, broaden or repeat testing only when new changes, failures, or unresolved concerns justify it; otherwise, continue toward completing the task.
+| Category and slug | Scope | Recommended article structure |
+| --- | --- | --- |
+| 01. IT Fundamentals (`01-it-fundamentals`) | Linux, vi, networking, regular expressions, log formats, Syslog, SIEM, and related IT foundations | Overview; concept; explanation; practical examples; common mistakes; references |
+| 02. Splunk (`02-splunk`) | Architecture, data flow, SPL, configuration files, deployment, administration, clustering, troubleshooting, and optimization | Overview; technical principle; configuration or usage; examples; validation; caveats; references |
+| 03. Hands-on Labs (`03-hands-on-labs`) | Reproducible exercises, lab environments, technical experiments, practice questions, and certification preparation | Objective; prerequisites; setup and sample data; tasks; collapsed solutions and verification; lessons; references |
+| 04. Engineering Journal (`04-engineering-journal`) | On-the-job training, deployment projects, maintenance, resident support, field technical support, and actual work experiences | Background; objective; work performed; problem and resolution; validation; knowledge gained; next learning tasks |
+| 05. Retrospective (`05-retrospective`) | Work reflections, mistakes, lessons, personal opinions, learning methods, and career development | Context; experience; personal interpretation; strengths and shortcomings; lessons; improvement plan |
 
-## 공개 글 작성 및 정보 보호 원칙
+Use the recommended structures flexibly. Omit sections that do not serve the article. A technical explanation of `props.conf` belongs in Splunk; a reproducible timestamp extraction exercise belongs in Hands-on Labs; an anonymized field support incident belongs in Engineering Journal; a personal reflection on mistakes during that incident belongs in Retrospective.
 
-- 고객사, 소속 조직, 담당자, 업무 장소 등 식별 가능한 정보는 공개하지 않는다. 고객사 A, 엔지니어 B 등 가상의 명칭으로 바꾸고 여러 단서를 조합해 실제 조직을 추정할 수 없는지 확인한다.
-- 실제 IP 주소, 호스트명, 도메인, 계정명, 인덱스명, 파일 경로와 내부 시스템 구성은 가상의 값과 단순화한 실습 구성으로 대체한다. 문서용 IPv4 주소(192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) 및 example.com 같은 예시 도메인을 우선 사용한다.
-- 원본 업무 로그, 고객사 설정 파일, 내부 교육 자료, 장애 보고서 및 화면 캡처를 그대로 공개하지 않는다. 기술 설명에 필요한 구조와 재현 조건만 추출하여 가상 로그, 예제 설정 및 새로 만든 도식으로 재구성한다. 가상 데이터임을 명시한다.
-- 비밀번호, 토큰, API 키, 인증서 개인 키 및 개인 식별 정보는 예시에서도 원본을 사용하지 않는다. 화면 캡처의 배경, 주소창, 터미널 프롬프트, 파일 메타데이터, 첨부 파일도 확인한다.
-- 고객사 또는 소속 조직의 공개 허용 범위, 계약 및 보안 정책을 준수한다. 익명화 후에도 공개할 수 없는 내용은 게시하지 않는다.
-- 기술 지식은 공식 문서 및 재현 가능한 실습 결과를 근거로 작성하고, 업무 경험과 개인적인 의견은 사실 및 검증 결과와 구분한다.
-- 공개 GitHub 저장소에서는 draft: true인 글과 Git 이력도 열람될 수 있다. 익명화와 검토는 게시 또는 커밋 전에 수행한다. 민감 정보가 포함된 원본은 저장소에 넣지 않는다.
+## 5. Post writing rules
+
+### Titles and prefixes
+
+- Write concise, descriptive titles that identify the central technical subject or experience. Aim for approximately 20–35 Korean characters where natural; clarity takes priority over a rigid limit.
+- Use one meaningful bracketed prefix, such as `[Linux]`, `[Network]`, `[Regex]`, `[Log]`, `[SIEM]`, `[Splunk]`, `[SPL]`, `[OJT]`, `[Project]`, `[Support]`, `[Troubleshooting]`, or `[Retrospective]`.
+- For Hands-on Labs, use the actual subject prefix (for example, `[Linux]`, `[Regex]`, or `[SPL]`) and identify the article as a practical exercise in its title. Do not use the generic `[Lab]` prefix.
+- Avoid redundant wording, inflated claims, clickbait, and long inventories of commands or configuration files in titles. General site documentation may use a straightforward unprefixed title.
+- Preserve the article slug and URL when changing its title. Update references and link labels where appropriate.
+
+### Metadata and files
+
+Create articles under `src/content/posts/<category>/<slug>.md` or `.mdx`. Use stable, descriptive lowercase ASCII slugs with hyphens. The parent directory must match the category metadata.
+
+```yaml
+---
+title: "[Splunk] Configuration File Precedence and btool"
+description: "Learn how Splunk merges configuration files and how to verify effective settings with btool."
+category: 02-splunk
+publishedAt: 2026-12-15
+tags: [Splunk, conf, btool]
+draft: false
+---
+```
+
+This example uses English for illustration; write actual posts in the language requested by the user, with Korean as the default for this blog.
+
+- Required fields: `title`, `description`, `category`, and `publishedAt`.
+- Descriptions must contain 1–300 characters and accurately summarize the article.
+- Use the actual original publication date; do not reset it on edits. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
+- `tags` defaults to an empty array; `draft` defaults to false. Drafts are excluded from the generated public site but remain visible in the public repository.
+- Follow the schema in `src/content.config.ts`. Do not manually maintain duplicate metadata in generated output.
+
+### Tags
+
+Use a recommended 3–7 relevant tags per article. Reuse consistent labels for the same concept, such as `Linux`, `vi`, `Regex`, `PCRE`, `Splunk`, `SPL`, `Forwarder`, `btool`, `OJT`, `Project`, or `Technical Support`. Avoid near-duplicate or irrelevant tags.
+
+Tag labels power exact tag matching across categories, with case and Unicode normalization handled by the shared utilities. A tag's display name and destination must remain consistent wherever it appears.
+
+### Technical accuracy and reproducibility
+
+- Prefer official documentation, version-specific product specifications, and reproducible experiments. Cite relevant sources with working links.
+- State the product version, environment, prerequisites, and assumptions when they affect the result. Do not invent version information, command output, incident details, or test results.
+- Distinguish actual observations, expected results, reconstructed examples, and unverified assumptions. Never claim that the author or agent ran an exercise or encountered an incident without supporting evidence.
+- Explain the purpose and behavior of commands and configuration keys. Identify applicable paths, stanzas, execution context, required privileges, and verification methods when relevant.
+- For Splunk, distinguish collection, forwarding, parsing, indexing, and search-time behavior. Identify the node and configuration scope involved. Do not imply that btool confirms runtime application when it only verifies merged settings on disk.
+- For troubleshooting, describe symptoms, conditions, confirmed or suspected causes, the correction, and the validation result. Label unresolved causes explicitly.
+- Use isolated, disposable lab environments. Avoid commands that overwrite or remove existing user data. Explain the scope of destructive commands and require appropriate safeguards in practical instructions.
+- Verify sample logs, regex matches, SPL logic, code, configuration syntax, expected outputs, and command behavior as appropriate. Match the stated number of exercises and expected results. Treat a check in a different regex engine or environment as limited evidence.
+
+### Hands-on Labs: tasks and answers
+
+Keep the setup, prerequisites, sample data, and problem requirements visible. State what the learner needs to achieve without revealing the solution in the question text. Provide enough information to attempt each task independently or identify its dependency on earlier tasks.
+
+Hide answer commands, key sequences, regex patterns, SPL solutions, correction notes, explanations, output, and final verification results inside closed native disclosure blocks. Use per-question or per-task disclosures where practical, or a logical group for an integrated configuration-file exercise. Place solution-specific learning notes inside a disclosure if they reveal answers.
+
+Use the existing markup and CSS contract:
+
+```html
+<details class="lab-answer">
+<summary>Answer and explanation</summary>
+
+The solution, explanation, and verification belong here.
+
+</details>
+```
+
+Use Korean summary labels in Korean articles. Keep blank lines around Markdown inside the disclosure. Do not add the `open` attribute. Preserve normal keyboard interaction, code highlighting, and copy controls within expanded answers.
+
+### Experience and reflection
+
+Preserve the author's perspective and voice. Write first-person work experiences only when supplied by the author. Separate confirmed events and technical findings from subjective interpretations. Avoid making hypothetical experience appear to be actual customer work. Do not speak on behalf of the employer, customers, or partners.
+
+## 6. Language, structure, and readability
+
+- Use the user's requested language; default to clear Korean for blog articles. Keep technical terms and literal syntax accurate. This instruction file is maintained in English.
+- State the main point early. Use direct, precise language, active voice where natural, and coherent paragraphs. Explain unfamiliar terms at a level suitable for a junior engineer.
+- Use headings in logical order, lists for genuinely parallel or sequential material, and tables for comparisons. Avoid unnecessary nesting, repetitive summaries, canned transitions, exaggerated wording, and decorative formatting.
+- Use inline code for commands, paths, configuration keys, field names, expressions, and literal values. Use fenced code blocks with suitable language labels for multi-line examples.
+- Highlight important concepts selectively with bold text. Preserve syntax, indentation, whitespace, and escaping in examples.
+- Check Markdown and MDX rendering, especially tables containing pipes, regex backslashes, angle brackets, HTML, and range notation. Avoid unintended strikethrough from paired tildes by using explicit range wording or escaping.
+- Link to relevant existing articles and authoritative references. Verify that link text describes the destination. Do not add fabricated sources.
+
+## 7. Confidentiality and publication safety
+
+These requirements apply to every article, draft, attachment, screenshot, code example, diagram, metadata field, filename, and commit.
+
+| Information | Required treatment |
+| --- | --- |
+| Customers, employer, partners, contacts, project names, and work locations | Replace identifying details with fictional labels and remove unnecessary identifying context. |
+| Real IP addresses, hostnames, domains, accounts, index names, and internal paths | Replace actual values with fictional examples. Prefer documentation IPv4 ranges `192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24`, and domains such as `example.com`. |
+| Internal system and network architecture | Recreate a simplified generic lab topology that does not reveal the original environment. |
+| Raw work logs, customer configuration files, incident reports, tickets, and internal training materials | Do not reproduce originals. Extract only permitted technical concepts and create synthetic logs, example configurations, and original diagrams. Label synthetic examples. |
+| Passwords, tokens, API keys, private keys, personal identifiers, and other credentials | Never publish actual values. Use clearly fictional placeholders when needed. |
+| Screenshots and attachments | Inspect visible text, background, address bars, terminal prompts, file names, embedded metadata, and other identifying information. Recreate examples when necessary. |
+
+Check whether combinations of seemingly anonymous details (dates, scale, topology, error messages, locations, or project descriptions) can identify an organization or system. Omit material when re-identification remains possible or publication permission is unclear. Comply with applicable employer policies, customer agreements, confidentiality obligations, and publication restrictions; anonymization alone does not authorize disclosure.
+
+Sanitize material before writing it into the repository or committing it. Public drafts, Git history, pull requests, and build artifacts may expose content. Never use the public repository as temporary storage for sensitive originals. If exposure is discovered, avoid repeating the information and report the issue so authorized remediation can be arranged.
+
+## 8. UI and design contracts
+
+Maintain the existing visual language and shared component architecture. Support light and dark themes, desktop and mobile layouts, accessible contrast, keyboard navigation, visible focus, and reduced-motion preferences.
+
+- **Tags:** Use the shared `TagList.astro` component in post cards and article headers. Tags are rounded badges with technology-specific hover and focus colors. Clicking or tapping a badge navigates to its exact tag result page. Generate new tag routes automatically and preserve full result sets without the full-text search limit.
+- **Answer disclosures:** Use `details.lab-answer` and `summary`. The initial state is closed. Preserve the internal Chevron icon, right/down state change, blue summary text in both themes, and clickable summary area. Prevent the default disclosure marker from protruding outside the component.
+- **Article navigation:** Preserve the table of contents, breadcrumbs, category navigation, code syntax highlighting, and copy controls.
+- **Search:** Preserve Pagefind full-text search and independent tag browsing. Do not index list pages as duplicate article content.
+- **OG cards:** Generate white-background, 1200 × 630 PNG cards with dark text and emerald accents. Preserve the category, article title, branding, and up to four tags. Maintain Korean font support, text wrapping, and truncation for long titles. Use existing font preparation and verification scripts; do not commit generated font caches.
+- **Shared styles:** Use existing CSS variables and components before adding local overrides. Check long Korean labels, narrow screens, wrapping, and layout boundaries. Avoid unnecessary JavaScript for native link or disclosure behavior.
+
+## 9. SEO, URLs, and visitor analytics
+
+### SEO and URLs
+
+- Preserve canonical URLs, meaningful titles and descriptions, Open Graph and Twitter metadata, article BlogPosting JSON-LD, and robots.txt.
+- Generate sitemap entries from published articles, nonempty categories, and other established indexable pages. Keep drafts, legacy redirects, tag result pages, empty categories, privacy pages, and 404 pages out of the sitemap as applicable.
+- Tag result pages remain `noindex` and contain all published articles carrying the normalized tag.
+- When moving an article or category, update the directory, front matter, references, static routes, and relevant legacy mappings together. Preserve existing post URLs through direct redirects and maintain legacy OG image paths where needed. Avoid redirect chains.
+- Generate post-specific OG images from current metadata. Use the default image for other pages. A successful deployment does not guarantee immediate refresh of external social preview caches.
+
+### Visitor analytics and privacy
+
+- Keep analytics opt-in and production-only. Do not load GTM, GA4, or associated tracking requests before explicit consent.
+- Use the existing shared analytics implementation. GTM takes precedence when configured; avoid a duplicate GA4 loader or noscript iframe. Keep advertising consent denied and advertising personalization and Google Signals disabled as configured.
+- Preserve the established consent flow unless the user requests a change: first-visit prompt, explicit Allow/Reject choices, stored decisions, re-prompt on a later navigation at least one hour after rejection, and manual consent changes from the privacy page. Rejection remains effective until explicit consent. The current modal requires a choice and has no close icon or Escape dismissal.
+- Keep the privacy notice consistent with collection and withdrawal behavior. Do not introduce new trackers or collect raw search queries, customer information, credentials, or personal identifiers through analytics.
+- Use existing public configuration variables for verification and measurement IDs. Do not store service-account keys, access tokens, or secrets in public variables or source code.
+- Distinguish code integration from external account setup. Claim live measurement or search engine ownership verification only when actually confirmed.
+
+## 10. Git, CI, and deployment
+
+- Inspect the current branch, head commit, and relevant files before editing. Preserve concurrent work and use non-forced updates. Resolve conflicts carefully rather than overwriting newer changes.
+- Use focused commits with descriptive English commit messages. Do not rewrite history, force-push, or include unrelated changes without explicit authorization.
+- `main` is the production branch. An authorized publication or production change may be committed and pushed to main following the established workflow. Use isolated branches or pull requests when requested or when review is needed.
+- GitHub Actions checks pull requests and deploys successful main builds to GitHub Pages. A source commit alone does not establish successful deployment.
+- Keep source files as the source of truth. Do not manually edit `dist/`, generated search indexes, generated OG images, or cached fonts.
+- When changing dependencies, follow the existing package management approach and preserve the lockfile if present. Review any newly generated lockfile and dependency changes before committing.
+- Update operational documentation when a change materially alters the established workflow or public behavior.
+
+## 11. Validation and completion criteria
+
+Use checks proportionate to the change. Avoid tests that simply repeat the implementation or unrelated test churn.
+
+For code, content, layout, search, or route changes, run the relevant existing commands or confirm them in the CI workflow:
+
+```bash
+# Install dependencies (use npm ci when a lockfile is present).
+npm install
+npm run check
+npm run build
+node scripts/check-seo.mjs
+
+# Inspect the built site locally when a browser is available.
+npm run preview
+```
+
+The build generates the static site and Pagefind index. Font preparation runs automatically before dev and build. Production deployment runs `node scripts/check-live-og.mjs` to verify live OG images, migrated paths, and tag results.
+
+For affected features, inspect the following:
+
+| Change | Verification |
+| --- | --- |
+| Article content | Valid front matter, correct category/path, readable Markdown/MDX, accurate examples, references, and anonymization |
+| Labs | Visible tasks, closed solutions, readable code and expected results, working disclosure interaction |
+| Tags | Article-header and list badges, hover/focus styles, exact tag destinations, complete published result sets |
+| UI | Light/dark mode, desktop/mobile layout, keyboard operation, wrapping, and visual alignment |
+| SEO or routes | Canonical URLs, sitemap inclusion/exclusion, metadata, redirects, OG image availability |
+| Analytics | No tracking before consent, granted/rejected/revoked behavior, production-origin guard, and no duplicate loader |
+| Production release | Successful CI build, successful Pages deployment, and relevant live checks |
+
+For documentation-only changes, verify the actual file content, intended scope, and committed state; a full local site rebuild is not necessary solely to validate prose. Check triggered CI status when available.
+
+Do not claim that a test passed unless its result was observed. A passing static check is not proof of browser rendering or actual user interaction. If a browser, runtime, external account, or CI result is unavailable, state that limitation explicitly. Report the actual commit, build, deployment, and live verification status separately whenever relevant.
+
+A task is complete when the authorized changes are applied, the appropriate available checks have passed, and any remaining limitations are accurately communicated.
