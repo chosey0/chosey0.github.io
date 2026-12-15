@@ -1,4 +1,5 @@
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import { resolve } from 'node:path';
 import { OG_WIDTH, OG_HEIGHT } from './og';
 
 interface Card {
@@ -7,7 +8,20 @@ interface Card {
   tags: string[];
 }
 
-const fontFamily = ['Noto Sans CJK KR', 'Noto Sans KR'].find(name => GlobalFonts.has(name));
+const regularFamily = 'Blog OG Regular';
+const boldFamily = 'Blog OG Bold';
+let fontsReady = false;
+
+function ensureFonts() {
+  if (fontsReady) return;
+  const directory = resolve(process.cwd(), '.og-fonts');
+  const regular = GlobalFonts.registerFromPath(resolve(directory, 'NotoSansCJKkr-Regular.otf'), regularFamily);
+  const bold = GlobalFonts.registerFromPath(resolve(directory, 'NotoSansCJKkr-Bold.otf'), boldFamily);
+  if (!regular || !bold) {
+    throw new Error('Could not register OG fonts. Run node scripts/prepare-og-fonts.mjs from the repository root.');
+  }
+  fontsReady = true;
+}
 const segmenter = new Intl.Segmenter('ko', { granularity: 'grapheme' });
 
 function graphemes(text: string): string[] {
@@ -41,12 +55,10 @@ function truncate(text: string, width: number, measure: (text: string) => number
 }
 
 export async function renderOg({ title, category, tags }: Card): Promise<Response> {
-  if (!fontFamily) {
-    throw new Error('OG rendering requires Noto Sans CJK KR or Noto Sans KR. Install the Korean font before building.');
-  }
+  ensureFonts();
   const canvas = createCanvas(OG_WIDTH, OG_HEIGHT);
   const ctx = canvas.getContext('2d');
-  const font = (size: number, weight = 400) => { ctx.font = weight + ' ' + size + 'px "' + fontFamily + '"'; };
+  const font = (size: number, weight = 400) => { ctx.font = weight + ' ' + size + 'px "' + (weight >= 700 ? boldFamily : regularFamily) + '"'; };
   const measure = (value: string) => ctx.measureText(value).width;
   ctx.textBaseline = 'top';
 
