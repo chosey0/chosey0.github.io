@@ -1,7 +1,7 @@
 ---
 title: "기술 블로그 작성 가이드"
 description: "Markdown으로 기술 글을 작성하고 재현 가능한 실습 기록을 남기는 방법"
-category: 12-project-retrospective
+category: 08-work-log
 publishedAt: 2026-12-10
 tags: [Astro, Markdown, GitHub Pages]
 ---
@@ -14,7 +14,7 @@ tags: [Astro, Markdown, GitHub Pages]
 ---
 title: "SPL stats 명령어 실습"
 description: "이벤트를 그룹별로 집계하는 방법"
-category: 05-spl
+category: 04-spl
 publishedAt: 2026-12-10
 tags: [SPL, stats]
 ---
