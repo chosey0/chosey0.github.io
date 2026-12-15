@@ -1,16 +1,12 @@
 export const categories = [
-  { slug: '01-linux', title: '01. Linux' },
-  { slug: '02-network', title: '02. Network' },
-  { slug: '03-log-siem', title: '03. Log & SIEM' },
-  { slug: '04-splunk-fundamentals', title: '04. Splunk Fundamentals' },
-  { slug: '05-spl', title: '05. SPL' },
-  { slug: '06-splunk-architecture', title: '06. Splunk Architecture' },
-  { slug: '07-splunk-deployment', title: '07. Splunk Deployment' },
-  { slug: '08-splunk-administration', title: '08. Splunk Administration' },
-  { slug: '09-splunk-troubleshooting', title: '09. Splunk Troubleshooting' },
-  { slug: '10-splunk-certification', title: '10. Splunk Certification' },
-  { slug: '11-work-log', title: '11. Work Log' },
-  { slug: '12-project-retrospective', title: '12. Project Retrospective' },
+  { slug: '01-infrastructure', title: '01. Infrastructure' },
+  { slug: '02-log-siem', title: '02. Log & SIEM' },
+  { slug: '03-splunk-fundamentals', title: '03. Splunk Fundamentals & Architecture' },
+  { slug: '04-spl', title: '04. SPL' },
+  { slug: '05-splunk-administration', title: '05. Splunk Deployment & Administration' },
+  { slug: '06-splunk-troubleshooting', title: '06. Splunk Troubleshooting' },
+  { slug: '07-splunk-certification', title: '07. Splunk Certification' },
+  { slug: '08-work-log', title: '08. Work Log & Retrospective' },
 ] as const;
 
 export type Category = (typeof categories)[number];
