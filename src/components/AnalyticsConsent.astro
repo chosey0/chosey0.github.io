@@ -1,0 +1,85 @@
+---
+import { seo } from '../constants/seo';
+import { site } from '../constants/site';
+const measurementId = import.meta.env.PROD ? seo.measurementId : '';
+const siteOrigin = site.url;
+---
+{measurementId && (
+  <section class="analytics-settings" aria-label="방문 분석 설정">
+    <button type="button" data-analytics-open hidden>방문 분석 설정</button>
+    <div data-analytics-panel hidden>
+      <p>이 블로그는 방문 통계를 위해 Google Analytics를 선택적으로 사용합니다. 허용한 경우에만 분석 태그가 로드됩니다. <a href="/privacy/">자세히 보기</a></p>
+      <button type="button" data-analytics-accept>분석 허용</button>
+      <button type="button" data-analytics-decline>분석 거부</button>
+      <p data-analytics-status role="status"></p>
+    </div>
+    <script is:inline define:vars={{ measurementId, siteOrigin }}>
+      (() => {
+        if (location.origin !== siteOrigin) return;
+        const key = 'blog-analytics-consent-v1';
+        const panel = document.querySelector('[data-analytics-panel]');
+        const open = document.querySelector('[data-analytics-open]');
+        const status = document.querySelector('[data-analytics-status]');
+        let choice = null;
+        let started = false;
+        try { choice = localStorage.getItem(key); } catch {}
+        function start() {
+          if (started) return;
+          started = true;
+          window['ga-disable-' + measurementId] = false;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', measurementId, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+          document.head.appendChild(script);
+        }
+        function updateStatus() {
+          status.textContent = choice === 'granted' ? '현재 설정: 허용' :
+            choice === 'denied' ? '현재 설정: 거부' : '현재 설정: 미선택';
+        }
+        function choose(value) {
+          choice = value;
+          let saved = false;
+          try { localStorage.setItem(key, value); saved = true; } catch {}
+          if (value === 'granted') start();
+          else {
+            window['ga-disable-' + measurementId] = true;
+            // GA cookies are first-party cookies on this host.
+            for (const entry of document.cookie.split(';')) {
+              const name = entry.split('=')[0].trim();
+              if (/^_ga(?:_|$)/.test(name)) {
+                document.cookie = name + '=; Max-Age=0; Path=/';
+                document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+              }
+            }
+          }
+          updateStatus();
+          panel.hidden = true;
+          open.hidden = false;
+          if (value === 'denied' && started && saved) location.reload();
+        }
+        open.addEventListener('click', () => { updateStatus(); panel.hidden = !panel.hidden; });
+        document.querySelector('[data-analytics-accept]').addEventListener('click', () => choose('granted'));
+        document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
+        open.hidden = false;
+        updateStatus();
+        if (choice === 'granted') start();
+        else if (choice !== 'denied') panel.hidden = false;
+      })();
+    </script>
+  </section>
+)}
+<style>
+  .analytics-settings { margin: 1rem 0; font-size: .875rem; }
+  .analytics-settings [data-analytics-panel] { border: 1px solid currentColor; border-radius: .5rem; padding: .8rem; margin-top: .5rem; }
+  .analytics-settings p { margin: .35rem 0 .65rem; }
+  .analytics-settings button { border: 1px solid currentColor; border-radius: .35rem; padding: .3rem .65rem; margin-right: .5rem; cursor: pointer; }
+  .analytics-settings a { text-decoration: underline; }
+  .analytics-settings [hidden] { display: none !important; }
+</style>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { seo } from '../constants/seo';
+---
+<BaseLayout title="개인정보 및 방문 분석" description="블로그의 방문 통계 수집과 분석 설정에 관한 안내." noindex>
+  <section class="page-heading"><h1>개인정보 및 방문 분석</h1><p>블로그 이용 중 처리될 수 있는 정보와 선택 방법을 안내합니다.</p></section>
+  <div class="prose">
+    <h2>운영 목적</h2>
+    <p>기술 콘텐츠의 이용 현황과 검색 유입을 파악해 글의 품질을 개선하기 위해 Google Analytics 4를 선택적으로 사용합니다.</p>
+    <h2>방문 분석</h2>
+    {seo.measurementId ? <p>분석 기능이 설정되어 있습니다. 페이지 하단에서 방문 분석을 허용한 경우에만 Google 분석 태그가 실행됩니다.</p> : <p>현재 Google Analytics 측정 ID가 설정되지 않아 이 블로그의 분석 태그를 통한 방문 정보 수집은 이루어지지 않습니다.</p>}
+    <p>분석을 허용하면 방문 페이지, 유입 경로, 브라우저 및 기기 관련 정보, 이용 시간, 대략적인 지역, 쿠키 식별자 등이 Google에 전송되어 통계 처리될 수 있습니다. 광고 개인화 신호 및 Google Signals는 이 사이트의 태그 설정에서 비활성화합니다.</p>
+    <p>Google의 처리 방식과 관련 권리는 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a> 및 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트의 정보 처리 안내</a>에서 확인할 수 있습니다.</p>
+    <h2>선택과 철회</h2>
+    <p>분석을 허용하지 않아도 콘텐츠를 이용할 수 있습니다. 페이지 하단의 방문 분석 설정에서 선택을 변경할 수 있으며, 거부하면 이후 이 사이트의 분석 태그 실행을 중단합니다. 브라우저의 쿠키 및 사이트 데이터 설정으로 저장된 선택과 쿠키를 삭제할 수 있습니다.</p>
+    <h2>호스팅 및 외부 리소스</h2>
+    <p>이 사이트는 GitHub Pages를 이용하며, 글꼴을 제공하는 외부 CDN에도 접속합니다. 호스팅 또는 외부 리소스 제공자의 요청 처리 및 보안 로그는 위 방문 분석 선택과 별개입니다. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a>을 참고하세요.</p>
+    <h2>문의</h2>
+    <p>블로그 관련 문의는 <a href="https://github.com/chosey0">운영자의 GitHub 프로필</a>을 통해 전달할 수 있습니다. 공개 공간에 개인정보를 게시하지 마세요.</p>
+  </div>
+</BaseLayout>
