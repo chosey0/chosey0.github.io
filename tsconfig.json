@@ -3,7 +3,11 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "noUncheckedIndexedAccess": true
+    "noUncheckedIndexedAccess": true,
+    "types": [
+      "astro/client",
+      "node"
+    ]
   },
   "include": [
     ".astro/types.d.ts",
