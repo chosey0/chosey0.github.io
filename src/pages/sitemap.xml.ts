@@ -2,9 +2,10 @@ import type { APIRoute } from 'astro';
 import { site } from '../constants/site';
 import { groupPosts, postUrl } from '../utils/posts';
 
-const escapeXml = (value: string) => value.replace(/[&<>"']/g, ch => ({
+const xmlEntities: Record<string, string> = {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
-}[ch] ?? ch));
+};
+const escapeXml = (value: string) => value.replace(/[&<>"']/g, ch => xmlEntities[ch] ?? ch);
 
 export const GET: APIRoute = async () => {
   const groups = await groupPosts();
