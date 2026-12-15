@@ -14,9 +14,6 @@ const siteOrigin = site.url;
       const retryDelay = 60 * 60 * 1000;
       let choice = null;
       let started = false;
-      const dismissedKey = 'blog-analytics-prompt-dismissed-v1';
-      let dismissed = false;
-      try { dismissed = sessionStorage.getItem(dismissedKey) === '1'; } catch {}
       function readSaved(name) {
         try {
           const value = localStorage.getItem(name);
@@ -85,8 +82,6 @@ const siteOrigin = site.url;
             save(deniedAtKey, String(deniedAt));
           }
           save(key, value);
-          dismissed = false;
-          try { sessionStorage.removeItem(dismissedKey); } catch {}
           if (value === 'granted') start();
           else {
             if (measurementId) window['ga-disable-' + measurementId] = true;
@@ -112,15 +107,8 @@ const siteOrigin = site.url;
           updateStatus();
           if (!panel.open) panel.showModal();
         }
-        function dismiss() {
-          if (choice !== 'granted') {
-            dismissed = true;
-            try { sessionStorage.setItem(dismissedKey, '1'); } catch {}
-          }
-          if (panel.open) panel.close();
-        }
         open?.addEventListener('click', show);
-        panel.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+        panel.addEventListener('cancel', event => { event.preventDefault(); });
         document.querySelector('[data-analytics-accept]').addEventListener('click', () => choose('granted'));
         document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
         if (open) open.hidden = false;
@@ -129,7 +117,7 @@ const siteOrigin = site.url;
         // A denial remains in effect until the visitor explicitly grants consent.
         const canPrompt = choice !== 'granted' &&
           (choice !== 'denied' || Date.now() - deniedAt >= retryDelay);
-        if (canPrompt && !dismissed && !/^\/privacy\/?$/.test(location.pathname)) show();
+        if (canPrompt && !/^\/privacy\/?$/.test(location.pathname)) show();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connectControls, { once: true });
       else connectControls();
