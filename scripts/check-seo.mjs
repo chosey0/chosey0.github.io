@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
 const sitemap = read('sitemap.xml');
 const postImages = new Set();
+const migration = JSON.parse(readFileSync(new URL('../src/constants/category-migration.json', import.meta.url), 'utf8'));
 function verifyPng(url) {
   const image = new URL(url);
   assert.equal(image.origin, 'https://chosey0.github.io');
@@ -51,4 +52,18 @@ for (const url of urls) {
 }
 assert.match(read('404.html'), /name="robots"[^>]*content="noindex"/);
 assert.ok(!urls.includes('https://chosey0.github.io/privacy/'));
-console.log('Verified sitemap, canonical URLs and metadata for ' + urls.length + ' pages.');
+for (const [kind, mapping] of [['category', migration.categories], ['posts', migration.posts]]) {
+  for (const [from, to] of Object.entries(mapping)) {
+    const oldPath = '/' + kind + '/' + from + '/';
+    const target = '/' + kind + '/' + to + '/';
+    assert.ok(!urls.includes('https://chosey0.github.io' + oldPath), oldPath);
+    const redirect = read(oldPath.slice(1) + 'index.html');
+    assert.ok(redirect.includes(target), 'Missing redirect target: ' + oldPath);
+    assert.ok(read(target.slice(1) + 'index.html').includes('rel="canonical"'), target);
+    if (kind === 'posts') {
+      assert.ok(urls.includes('https://chosey0.github.io' + target), target);
+      verifyPng('https://chosey0.github.io/og/posts/' + from + '.png');
+    }
+  }
+}
+console.log('Verified sitemap, canonical URLs, OG images and legacy redirects for ' + urls.length + ' pages.');

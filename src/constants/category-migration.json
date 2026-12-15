@@ -1,0 +1,33 @@
+{
+  "categories": {
+    "01-linux": "01-it-fundamentals",
+    "02-network": "01-it-fundamentals",
+    "03-log-siem": "01-it-fundamentals",
+    "04-splunk-fundamentals": "02-splunk",
+    "06-splunk-architecture": "02-splunk",
+    "05-spl": "02-splunk",
+    "07-splunk-deployment": "02-splunk",
+    "08-splunk-administration": "02-splunk",
+    "09-splunk-troubleshooting": "02-splunk",
+    "10-splunk-certification": "03-hands-on-labs",
+    "11-work-log": "04-engineering-journal",
+    "12-project-retrospective": "05-retrospective",
+    "01-infrastructure": "01-it-fundamentals",
+    "02-log-siem": "01-it-fundamentals",
+    "03-splunk-fundamentals": "02-splunk",
+    "04-spl": "02-splunk",
+    "05-splunk-administration": "02-splunk",
+    "06-splunk-troubleshooting": "02-splunk",
+    "07-splunk-certification": "03-hands-on-labs",
+    "08-work-log": "04-engineering-journal"
+  },
+  "posts": {
+    "01-infrastructure/linux-vi-server-operations-pitfalls": "01-it-fundamentals/linux-vi-server-operations-pitfalls",
+    "02-log-siem/regex-log-field-extraction-pitfalls": "01-it-fundamentals/regex-log-field-extraction-pitfalls",
+    "03-splunk-fundamentals/splunk-data-flow-and-conf-files": "02-splunk/splunk-data-flow-and-conf-files",
+    "04-spl/sample-spl-pipeline": "03-hands-on-labs/sample-spl-pipeline",
+    "08-work-log/blog-guide": "04-engineering-journal/blog-guide",
+    "05-spl/sample-spl-pipeline": "03-hands-on-labs/sample-spl-pipeline",
+    "12-project-retrospective/blog-guide": "04-engineering-journal/blog-guide"
+  }
+}

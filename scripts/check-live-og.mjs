@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const migration = JSON.parse(readFileSync(new URL('../src/constants/category-migration.json', import.meta.url), 'utf8'));
 const origin = 'https://chosey0.github.io';
 const revision = process.env.GITHUB_SHA ?? String(Date.now());
 const versioned = url => {
@@ -16,6 +18,14 @@ async function check() {
   const posts = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => match[1]).filter(url => new URL(url).pathname.startsWith('/posts/'));
   assert.ok(posts.length, 'No posts in live sitemap');
+  for (const [from, to] of Object.entries(migration.posts)) {
+    assert.ok(posts.includes(origin + '/posts/' + to + '/'), 'Missing migrated post: ' + to);
+    assert.ok(!posts.includes(origin + '/posts/' + from + '/'), 'Legacy post is still canonical: ' + from);
+    const old = await (await get(origin + '/posts/' + from + '/')).text();
+    assert.ok(old.includes('/posts/' + to + '/'), 'Missing live redirect: ' + from);
+    const response = await get(origin + '/og/posts/' + from + '.png');
+    assert.match(response.headers.get('content-type') ?? '', /^image\/png\b/i);
+  }
   const pages = [origin + '/', ...posts];
   for (const page of pages) {
     const html = await (await get(page)).text();

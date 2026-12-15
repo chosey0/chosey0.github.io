@@ -1,7 +1,7 @@
 ---
 title: "[Linux / vi] 서버 운영 및 설정 파일 관리 시 자주 빠지는 실무 함정 정리"
 description: "Linux 서버에서 디스크 공간, 경로, 백업, find, 권한, Cron 및 vi 편집기를 다룰 때 자주 발생하는 실수와 검증 방법을 정리한다."
-category: 01-infrastructure
+category: 01-it-fundamentals
 publishedAt: 2026-12-15
 tags: [Linux, vi, find, chmod, Cron, 인프라기초]
 ---

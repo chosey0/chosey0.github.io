@@ -8,7 +8,7 @@ interface Props { category: Category }
 const { category } = Astro.props;
 const posts = await getPostsByCategory(category.slug);
 ---
-<BaseLayout title={category.title} description={`${category.title} 분야의 기술 학습 및 실습 기록을 확인합니다.`} noindex={posts.length === 0}>
-  <section class="page-heading"><p class="eyebrow">Splunk Engineer</p><h1>{category.title}</h1><p>{posts.length} posts</p></section>
+<BaseLayout title={category.title} description={category.description} noindex={posts.length === 0}>
+  <section class="page-heading"><p class="eyebrow">Splunk Engineer</p><h1>{category.title}</h1><p>{category.description}</p><p>{posts.length} posts</p></section>
   {posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}
 </BaseLayout>

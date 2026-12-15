@@ -14,6 +14,28 @@ Write Markdown or MDX in `src/content/posts/<category>/`. Category must match th
 
 The Jekyll guide and About page have been migrated; the original Jekyll files remain in the repository history. Do not commit company or customer information, actual private logs, internal addresses, tokens, or credentials.
 
+## 카테고리와 작성 원칙
+
+| 카테고리 | 작성 목적 |
+| --- | --- |
+| 01. IT Fundamentals (`01-it-fundamentals`) | Linux, 네트워크, 정규표현식, 로그 및 SIEM의 기초 지식을 정리합니다. |
+| 02. Splunk (`02-splunk`) | Splunk 아키텍처, SPL, 설정 파일, 구축, 운영 및 장애 해결 방법을 정리합니다. |
+| 03. Hands-on Labs (`03-hands-on-labs`) | 실습 환경, 재현 절차, 기술 검증, 실행 결과 및 자격증 준비를 기록합니다. |
+| 04. Engineering Journal (`04-engineering-journal`) | 업무 교육, 구축 프로젝트, 상주 업무 지원, 기술지원 및 실무 경험을 기록합니다. |
+| 05. Retrospective (`05-retrospective`) | 업무 후기, 실수와 교훈, 개인적인 생각 및 엔지니어로서의 성장 과정을 기록합니다. |
+
+글의 주된 목적에 따라 카테고리를 하나 선택하고, Linux, SPL, OJT, Project, Technical Support, Troubleshooting 등의 세부 주제는 태그로 관리한다.
+
+## 공개 글 작성 및 정보 보호 원칙
+
+- 고객사, 소속 조직, 담당자, 업무 장소 등 식별 가능한 정보는 공개하지 않는다. 고객사 A, 엔지니어 B 등 가상의 명칭으로 바꾸고 여러 단서를 조합해 실제 조직을 추정할 수 없는지 확인한다.
+- 실제 IP 주소, 호스트명, 도메인, 계정명, 인덱스명, 파일 경로와 내부 시스템 구성은 가상의 값과 단순화한 실습 구성으로 대체한다. 문서용 IPv4 주소(192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) 및 example.com 같은 예시 도메인을 우선 사용한다.
+- 원본 업무 로그, 고객사 설정 파일, 내부 교육 자료, 장애 보고서 및 화면 캡처를 그대로 공개하지 않는다. 기술 설명에 필요한 구조와 재현 조건만 추출하여 가상 로그, 예제 설정 및 새로 만든 도식으로 재구성한다. 가상 데이터임을 명시한다.
+- 비밀번호, 토큰, API 키, 인증서 개인 키 및 개인 식별 정보는 예시에서도 원본을 사용하지 않는다. 화면 캡처의 배경, 주소창, 터미널 프롬프트, 파일 메타데이터, 첨부 파일도 확인한다.
+- 고객사 또는 소속 조직의 공개 허용 범위, 계약 및 보안 정책을 준수한다. 익명화 후에도 공개할 수 없는 내용은 게시하지 않는다.
+- 기술 지식은 공식 문서 및 재현 가능한 실습 결과를 근거로 작성하고, 업무 경험과 개인적인 의견은 사실 및 검증 결과와 구분한다.
+- 공개 GitHub 저장소에서는 draft: true인 글과 Git 이력도 열람될 수 있다. 익명화와 검토는 게시 또는 커밋 전에 수행한다. 민감 정보가 포함된 원본은 저장소에 넣지 않는다.
+
 ## SEO and visitor analytics
 
 - Sitemap: https://chosey0.github.io/sitemap.xml (generated from published posts and non-empty categories).
