@@ -27,8 +27,23 @@ async function check() {
     assert.match(response.headers.get('content-type') ?? '', /^image\/png\b/i);
   }
   const pages = [origin + '/', ...posts];
+  const tagResults = new Map();
   for (const page of pages) {
     const html = await (await get(page)).text();
+    if (page !== origin + '/') {
+      const header = html.match(/<header\b[^>]*class="article-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+      assert.ok(header, 'Missing article header: ' + page);
+      const badges = [...header.matchAll(/<a\b[^>]*class="tag-badge"[^>]*>/g)];
+      const hasTags = html.includes('property="article:tag"');
+      assert.ok(!hasTags || badges.length, 'Missing live header tag badges: ' + page);
+      for (const [badge] of badges) {
+        const href = badge.match(/href="(\/tags\/[^"]+\/)"/)?.[1];
+        assert.ok(href && /style="--tag-hue:\s*\d+;?"/.test(badge), 'Invalid live tag badge: ' + page);
+        const expectedPosts = tagResults.get(href) ?? new Set();
+        expectedPosts.add(new URL(page).pathname);
+        tagResults.set(href, expectedPosts);
+      }
+    }
     const expected = page === origin + '/' ? origin + '/og/default.png' : origin + '/og' + new URL(page).pathname.slice(0, -1) + '.png';
     const image = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1];
     assert.equal(image, expected, page);
@@ -40,6 +55,12 @@ async function check() {
     assert.equal(png.readUInt32BE(20), 630, image);
     console.log('Verified live OG: ' + image);
   }
+  for (const [href, expectedPosts] of tagResults) {
+    const html = await (await get(origin + href)).text();
+    const found = new Set([...html.matchAll(/href="(\/posts\/[^"]+\/)"/g)].map(match => match[1]));
+    assert.deepEqual(found, expectedPosts, 'Incorrect live tag search results: ' + href);
+  }
+  console.log('Verified live article header badges and ' + tagResults.size + ' tag result pages.');
 }
 for (let attempt = 1; ; attempt++) {
   try { await check(); break; }

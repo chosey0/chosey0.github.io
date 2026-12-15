@@ -3,7 +3,7 @@ import { tagHue, tagUrl, uniqueTags } from '../utils/tags';
 interface Props { tags: string[] }
 const tags = uniqueTags(Astro.props.tags);
 ---
-{tags.length > 0 && <ul class="tag-list" aria-label="게시글 태그">
+{tags.length > 0 && <ul class="tag-list" data-tag-badges aria-label="게시글 태그">
   {tags.map(tag => {
     const href = tagUrl(tag);
     const current = Astro.url.pathname === href;

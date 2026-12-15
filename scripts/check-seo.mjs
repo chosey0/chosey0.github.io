@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { tagUrl, uniqueTags } from '../src/utils/tags.ts';
 
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
 const sitemap = read('sitemap.xml');
@@ -75,8 +76,18 @@ const links = (html, kind) => new Set([...html.matchAll(new RegExp('href="(/' + 
 for (const url of urls.filter(url => new URL(url).pathname.startsWith('/posts/'))) {
   const pathname = new URL(url).pathname;
   const html = read(pathname.slice(1) + 'index.html');
-  const tags = links(html, 'tags');
-  assert.ok(!html.includes('property="article:tag"') || tags.size > 0, 'Missing tag badge links: ' + pathname);
+  const header = html.match(/<header\b[^>]*class="article-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header, 'Missing article header: ' + pathname);
+  const articleJson = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  const labels = uniqueTags(JSON.parse(articleJson).keywords ?? []);
+  const tags = links(header, 'tags');
+  assert.deepEqual(tags, new Set(labels.map(tagUrl)), 'Incorrect article header tag destinations: ' + pathname);
+  const badges = [...header.matchAll(/<a\b[^>]*class="tag-badge"[^>]*>/g)];
+  assert.equal(badges.length, labels.length, 'Missing interactive header badges: ' + pathname);
+  for (const [badge] of badges) {
+    assert.match(badge, /style="--tag-hue:\s*\d+;?"/, pathname);
+    assert.match(badge, /href="\/tags\/[^"]+\/"[\s>]/, pathname);
+  }
   for (const tag of tags) {
     const posts = expectedTags.get(tag) ?? new Set();
     posts.add(pathname);

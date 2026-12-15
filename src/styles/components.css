@@ -23,14 +23,14 @@
 .article-header .post-meta { margin-top: 15px; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
 .tag-list li { display: flex; min-width: 0; }
-.tag-badge {
+.tag-list .tag-badge {
   --tag-highlight-bg: hsl(var(--tag-hue, 155) 75% 91%);
   --tag-highlight-text: hsl(var(--tag-hue, 155) 75% 23%);
   --tag-highlight-border: hsl(var(--tag-hue, 155) 50% 72%);
   display: inline-flex; align-items: center; gap: .2em; max-width: 100%;
   padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px;
   font-size: .77rem; font-weight: 550; line-height: 1.5; color: var(--muted);
-  background: var(--surface); text-decoration: none;
+  background: var(--surface); text-decoration: none; cursor: pointer;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
 .tag-badge > span { opacity: .7; }
@@ -39,7 +39,7 @@
   --tag-highlight-text: hsl(var(--tag-hue, 155) 72% 84%);
   --tag-highlight-border: hsl(var(--tag-hue, 155) 38% 40%);
 }
-.tag-badge:hover, .tag-badge:focus-visible, .tag-badge[aria-current="page"] {
+.tag-list .tag-badge:hover, .tag-list .tag-badge:focus-visible, .tag-list .tag-badge:active, .tag-list .tag-badge[aria-current="page"] {
   background: var(--tag-highlight-bg); color: var(--tag-highlight-text); border-color: var(--tag-highlight-border);
 }
 .tag-badge:focus-visible { outline-color: var(--tag-highlight-text); }
