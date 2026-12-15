@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { groupBy, orderBy } from 'es-toolkit';
 import { categories, type CategorySlug } from '../constants/categories';
+import { tagKey, tagSlug, uniqueTags } from './tags';
 
 export type Post = CollectionEntry<'posts'>;
 export function postUrl(post: Post): string {
@@ -21,4 +22,23 @@ export async function groupPosts() {
 }
 export async function getPostsByCategory(slug: CategorySlug): Promise<Post[]> {
   return (await getPosts()).filter(post => post.data.category === slug);
+}
+
+export interface TagGroup {
+  tag: string;
+  slug: string;
+  posts: Post[];
+}
+
+export async function groupPostsByTag(): Promise<TagGroup[]> {
+  const groups = new Map<string, TagGroup>();
+  for (const post of await getPosts()) {
+    for (const tag of uniqueTags(post.data.tags)) {
+      const key = tagKey(tag);
+      const group = groups.get(key) ?? { tag, slug: tagSlug(tag), posts: [] };
+      group.posts.push(post);
+      groups.set(key, group);
+    }
+  }
+  return Array.from(groups.values());
 }

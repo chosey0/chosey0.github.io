@@ -67,3 +67,27 @@ for (const [kind, mapping] of [['category', migration.categories], ['posts', mig
   }
 }
 console.log('Verified sitemap, canonical URLs, OG images and legacy redirects for ' + urls.length + ' pages.');
+
+// Validate that each tag link reaches a static page containing every and only
+// the published articles carrying that tag. No Pagefind limit or text match.
+const expectedTags = new Map();
+const links = (html, kind) => new Set([...html.matchAll(new RegExp('href="(/' + kind + '/[^"]+/)"', 'g'))].map(match => match[1]));
+for (const url of urls.filter(url => new URL(url).pathname.startsWith('/posts/'))) {
+  const pathname = new URL(url).pathname;
+  const html = read(pathname.slice(1) + 'index.html');
+  const tags = links(html, 'tags');
+  assert.ok(!html.includes('property="article:tag"') || tags.size > 0, 'Missing tag badge links: ' + pathname);
+  for (const tag of tags) {
+    const posts = expectedTags.get(tag) ?? new Set();
+    posts.add(pathname);
+    expectedTags.set(tag, posts);
+  }
+}
+for (const [tag, expected] of expectedTags) {
+  const html = read(tag.slice(1) + 'index.html');
+  assert.deepEqual(links(html, 'posts'), expected, 'Incorrect tag results: ' + tag);
+  assert.match(html, /name="robots"[^>]*content="noindex"/, tag);
+  assert.ok(html.includes('href="https://chosey0.github.io' + tag + '"'), tag);
+  assert.ok(!urls.includes('https://chosey0.github.io' + tag), tag);
+}
+console.log('Verified exact tag search results for ' + expectedTags.size + ' tags.');

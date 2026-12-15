@@ -1,0 +1,12 @@
+---
+import { tagHue, tagUrl, uniqueTags } from '../utils/tags';
+interface Props { tags: string[] }
+const tags = uniqueTags(Astro.props.tags);
+---
+{tags.length > 0 && <ul class="tag-list" aria-label="게시글 태그">
+  {tags.map(tag => {
+    const href = tagUrl(tag);
+    const current = Astro.url.pathname === href;
+    return <li><a class="tag-badge" href={href} style={`--tag-hue: ${tagHue(tag)}`} aria-label={`${tag} 태그 게시글 검색`} aria-current={current ? 'page' : undefined}><span aria-hidden="true">#</span>{tag}</a></li>;
+  })}
+</ul>}

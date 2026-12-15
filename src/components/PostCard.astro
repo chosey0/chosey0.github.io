@@ -1,4 +1,5 @@
 ---
+import TagList from './TagList.astro';
 import { type Post, postUrl } from '../utils/posts';
 import { categoryFor } from '../constants/categories';
 import { formatDate } from '../utils/date';
@@ -9,5 +10,5 @@ const { post } = Astro.props;
   <div class="post-meta"><a href={'/category/' + post.data.category + '/'}>{categoryFor(post.data.category).title}</a><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time></div>
   <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
   <p>{post.data.description}</p>
-  {post.data.tags.length > 0 && <ul class="tag-list">{post.data.tags.map(tag => <li>{tag}</li>)}</ul>}
+  <TagList tags={post.data.tags}/>
 </article>

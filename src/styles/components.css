@@ -21,8 +21,29 @@
 .post-card p { color: var(--muted); font-size: .94rem; margin: 0; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .8rem; color: var(--muted); align-items: center; }
 .article-header .post-meta { margin-top: 15px; }
-.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-.tag-list li { font-size: .72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 7px; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tag-list li { display: flex; min-width: 0; }
+.tag-badge {
+  --tag-highlight-bg: hsl(var(--tag-hue, 155) 75% 91%);
+  --tag-highlight-text: hsl(var(--tag-hue, 155) 75% 23%);
+  --tag-highlight-border: hsl(var(--tag-hue, 155) 50% 72%);
+  display: inline-flex; align-items: center; gap: .2em; max-width: 100%;
+  padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px;
+  font-size: .77rem; font-weight: 550; line-height: 1.5; color: var(--muted);
+  background: var(--surface); text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.tag-badge > span { opacity: .7; }
+:root.dark .tag-badge {
+  --tag-highlight-bg: hsl(var(--tag-hue, 155) 42% 23%);
+  --tag-highlight-text: hsl(var(--tag-hue, 155) 72% 84%);
+  --tag-highlight-border: hsl(var(--tag-hue, 155) 38% 40%);
+}
+.tag-badge:hover, .tag-badge:focus-visible, .tag-badge[aria-current="page"] {
+  background: var(--tag-highlight-bg); color: var(--tag-highlight-text); border-color: var(--tag-highlight-border);
+}
+.tag-badge:focus-visible { outline-color: var(--tag-highlight-text); }
+.tag-results-heading h1 { overflow-wrap: anywhere; }
 .empty-state { padding: 28px 0; color: var(--muted); }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 0; border-top: 1px solid var(--border); margin-top: 64px; color: var(--muted); font-size: .78rem; }
 .toc ul { list-style: none; padding: 0; margin: 12px 0; border-inline-start: 1px solid var(--border); }
