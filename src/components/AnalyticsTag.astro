@@ -53,8 +53,7 @@ const siteOrigin = site.url;
         const panel = document.querySelector('[data-analytics-panel]');
         const open = document.querySelector('[data-analytics-open]');
         const status = document.querySelector('[data-analytics-status]');
-        const close = document.querySelector('[data-analytics-close]');
-        if (!panel || !open || !status || !close) return;
+        if (!panel || !status) return;
         function updateStatus() {
           const selected = choice === 'granted' || choice === 'denied';
           status.hidden = !selected;
@@ -97,12 +96,11 @@ const siteOrigin = site.url;
           }
           if (panel.open) panel.close();
         }
-        open.addEventListener('click', show);
-        close.addEventListener('click', dismiss);
+        open?.addEventListener('click', show);
         panel.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
         document.querySelector('[data-analytics-accept]').addEventListener('click', () => choose('granted'));
         document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
-        open.hidden = false;
+        if (open) open.hidden = false;
         updateStatus();
         // Ask on the first landing page, even when a search engine omits its referrer.
         // Keep the privacy page accessible without reopening the prompt.
