@@ -1,0 +1,94 @@
+---
+import { seo } from '../constants/seo';
+import { site } from '../constants/site';
+const containerId = import.meta.env.PROD ? seo.containerId : '';
+const measurementId = import.meta.env.PROD ? seo.measurementId : '';
+const siteOrigin = site.url;
+---
+{(containerId || measurementId) && (
+  <script is:inline define:vars={{ containerId, measurementId, siteOrigin }}>
+    (() => {
+      if (location.origin !== siteOrigin) return;
+      const key = 'blog-analytics-consent-v1';
+      let choice = null;
+      let started = false;
+      try { choice = localStorage.getItem(key); } catch {}
+      try { choice = sessionStorage.getItem(key) || choice; } catch {}
+      function start() {
+        if (started) return;
+        started = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+        window.gtag('set', 'allow_google_signals', false);
+        window.gtag('set', 'allow_ad_personalization_signals', false);
+        window.gtag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        if (containerId) {
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(containerId);
+        } else {
+          window['ga-disable-' + measurementId] = false;
+          window.gtag('config', measurementId, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+        }
+        document.head.appendChild(script);
+      }
+      // Returning visitors who opted in can load the single tag immediately in the head.
+      if (choice === 'granted') start();
+    
+      function connectControls() {
+        const panel = document.querySelector('[data-analytics-panel]');
+        const open = document.querySelector('[data-analytics-open]');
+        const status = document.querySelector('[data-analytics-status]');
+        if (!panel || !open || !status) return;
+        function updateStatus() {
+          status.textContent = choice === 'granted' ? '현재 설정: 허용' :
+            choice === 'denied' ? '현재 설정: 거부' : '현재 설정: 미선택';
+        }
+        function choose(value) {
+          choice = value;
+          try { localStorage.setItem(key, value); } catch {}
+          try { sessionStorage.setItem(key, value); } catch {}
+          if (value === 'granted') start();
+          else {
+            if (measurementId) window['ga-disable-' + measurementId] = true;
+            if (started) window.gtag('consent', 'update', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+            for (const entry of document.cookie.split(';')) {
+              const name = entry.split('=')[0].trim();
+              if (/^_ga(?:_|$)/.test(name)) {
+                document.cookie = name + '=; Max-Age=0; Path=/';
+                document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+              }
+            }
+          }
+          updateStatus();
+          panel.hidden = true;
+          open.hidden = false;
+          if (value === 'denied' && started) location.reload();
+        }
+        open.addEventListener('click', () => { updateStatus(); panel.hidden = !panel.hidden; });
+        document.querySelector('[data-analytics-accept]').addEventListener('click', () => choose('granted'));
+        document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
+        open.hidden = false;
+        updateStatus();
+        if (choice !== 'granted' && choice !== 'denied') panel.hidden = false;
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connectControls, { once: true });
+      else connectControls();
+    })();
+  </script>
+)}
