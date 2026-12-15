@@ -12,6 +12,9 @@ const siteOrigin = site.url;
       const key = 'blog-analytics-consent-v1';
       let choice = null;
       let started = false;
+      const dismissedKey = 'blog-analytics-prompt-dismissed-v1';
+      let dismissed = false;
+      try { dismissed = sessionStorage.getItem(dismissedKey) === '1'; } catch {}
       try { choice = localStorage.getItem(key); } catch {}
       try { choice = sessionStorage.getItem(key) || choice; } catch {}
       function start() {
@@ -50,10 +53,13 @@ const siteOrigin = site.url;
         const panel = document.querySelector('[data-analytics-panel]');
         const open = document.querySelector('[data-analytics-open]');
         const status = document.querySelector('[data-analytics-status]');
-        if (!panel || !open || !status) return;
+        const close = document.querySelector('[data-analytics-close]');
+        if (!panel || !open || !status || !close) return;
         function updateStatus() {
+          const selected = choice === 'granted' || choice === 'denied';
+          status.hidden = !selected;
           status.textContent = choice === 'granted' ? '현재 설정: 허용' :
-            choice === 'denied' ? '현재 설정: 거부' : '현재 설정: 미선택';
+            choice === 'denied' ? '현재 설정: 거부' : '';
         }
         function choose(value) {
           choice = value;
@@ -77,16 +83,31 @@ const siteOrigin = site.url;
             }
           }
           updateStatus();
-          panel.hidden = true;
-          open.hidden = false;
+          if (panel.open) panel.close();
           if (value === 'denied' && started) location.reload();
         }
-        open.addEventListener('click', () => { updateStatus(); panel.hidden = !panel.hidden; });
+        function show() {
+          updateStatus();
+          if (!panel.open) panel.showModal();
+        }
+        function dismiss() {
+          if (choice !== 'granted' && choice !== 'denied') {
+            dismissed = true;
+            try { sessionStorage.setItem(dismissedKey, '1'); } catch {}
+          }
+          if (panel.open) panel.close();
+        }
+        open.addEventListener('click', show);
+        close.addEventListener('click', dismiss);
+        panel.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
         document.querySelector('[data-analytics-accept]').addEventListener('click', () => choose('granted'));
         document.querySelector('[data-analytics-decline]').addEventListener('click', () => choose('denied'));
         open.hidden = false;
         updateStatus();
-        if (choice !== 'granted' && choice !== 'denied') panel.hidden = false;
+        // Ask on the first landing page, even when a search engine omits its referrer.
+        // Keep the privacy page accessible without reopening the prompt.
+        if (choice !== 'granted' && choice !== 'denied' && !dismissed &&
+            !/^\/privacy\/?$/.test(location.pathname)) show();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connectControls, { once: true });
       else connectControls();
