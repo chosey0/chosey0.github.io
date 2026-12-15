@@ -1,5 +1,5 @@
 ---
-title: "[Linux / vi] 서버 운영 및 설정 파일 관리 시 자주 빠지는 실무 함정 정리"
+title: "[Linux] Splunk 엔지니어를 위한 실무 기초"
 description: "Linux 서버에서 디스크 공간, 경로, 백업, find, 권한, Cron 및 vi 편집기를 다룰 때 자주 발생하는 실수와 검증 방법을 정리한다."
 category: 01-it-fundamentals
 publishedAt: 2026-12-15
@@ -160,6 +160,19 @@ diff -u server.conf.orig server.conf
 ```
 
 `diff -u` 결과에서 `-`는 삭제된 내용, `+`는 추가된 내용을 나타낸다. 변경 사항이 없으면 일반적으로 출력이 없다.
+
+---
+
+## 7. 실무 이해도 자가점검 퀴즈 (10문항)
+
+위에서 정리한 Linux 핵심 명령어와 실무 함정을 실제로 구분할 수 있는지 10문항 퀴즈로 점검해 볼 수 있습니다.
+
+* **출제 범위:** `pwd -P` · `ll -a` · `cp -rp` 경로 중첩 · `find` (`-mtime`, `-o`) · `diff -u` · `chmod`/`chown -R` · `/var` 구조 · `Cron` 표현식
+* **소요 시간:** 약 5분 (객관식 10문항, 문항별 해설 포함)
+
+👉 **[신입 엔지니어가 꼭 알아야 할 Linux 실무 명령어 퀴즈 풀러 가기](https://gemini.google.com/share/5a4ae40e2f8873dbdf1ade9fd752340a)**
+
+> *퀴즈를 풀고 헷갈린 항목이 있다면 본문의 해당 섹션을 다시 확인하거나, 터미널에서 직접 실행해 결과를 검증해 보는 것을 권장.*
 
 ## 참고 자료
 

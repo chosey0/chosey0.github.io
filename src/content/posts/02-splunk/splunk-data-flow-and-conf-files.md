@@ -1,5 +1,5 @@
 ---
-title: "[Splunk] 기본 데이터 흐름(UF·HF·IDX·SH)과 핵심 .conf 설정 파일 관리 원리"
+title: "[Splunk] 데이터 처리 흐름과 주요 설정 파일"
 description: "Splunk Enterprise의 데이터 수집·전송·파싱·저장·검색 흐름과 핵심 설정 파일 5종, default/local 우선순위 및 btool 검증 방법을 정리한다."
 category: 02-splunk
 publishedAt: 2026-12-15

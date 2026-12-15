@@ -1,5 +1,5 @@
 ---
-title: "[Regex] 로그 필드 추출 시 자주 빠지는 정규표현식 6가지 함정과 실무 공식"
+title: "[Regex] 로그 필드 추출을 위한 정규표현식 기초"
 description: "Regex101에서 가상 애플리케이션 및 방화벽 로그를 직접 테스트하며 숫자, 따옴표, 대괄호, IPv4, 단어 경계, 복합 필드 추출의 함정과 해결 패턴을 학습한다."
 category: 01-it-fundamentals
 publishedAt: 2026-12-15

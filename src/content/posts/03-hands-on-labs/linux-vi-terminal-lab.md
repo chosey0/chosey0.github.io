@@ -1,5 +1,5 @@
 ---
-title: "[Lab] Splunk 설정 파일(web.conf·server.conf) vi 편집 및 Linux 핵심 명령어 터미널 실습"
+title: "[Lab] Linux 명령어와 Splunk 설정 파일 편집 실습"
 description: "가상 Splunk 실습 환경(/tmp/vi_lab, /tmp/linux_lab)에서 web.conf·server.conf 편집 17과제와 Linux 핵심 명령어 6과제를 수행하고 diff -u 등으로 검증한 실습 기록입니다."
 category: 03-hands-on-labs
 publishedAt: 2026-12-15
@@ -404,5 +404,5 @@ ls -laR /tmp/linux_lab/perm_test
 
 ## 관련 글
 
-- [Linux 서버 운영 및 설정 파일 관리 시 자주 빠지는 실무 함정 정리](/posts/01-it-fundamentals/linux-vi-server-operations-pitfalls/)
-- [Splunk 기본 데이터 흐름과 핵심 설정 파일 관리 원리](/posts/02-splunk/splunk-data-flow-and-conf-files/)
+- [\[Linux\] Splunk 엔지니어를 위한 실무 기초](/posts/01-it-fundamentals/linux-vi-server-operations-pitfalls/)
+- [\[Splunk\] 데이터 처리 흐름과 주요 설정 파일](/posts/02-splunk/splunk-data-flow-and-conf-files/)
