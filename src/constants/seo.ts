@@ -1,5 +1,5 @@
 // Public identifiers only. Repository variables override the registered verification defaults.
-const measurementId = (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '').trim();
+const measurementId = (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '').trim() || 'G-WWH4NSHRBT';
 if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
   throw new Error('PUBLIC_GA4_MEASUREMENT_ID must be a GA4 web measurement ID (G-...).');
 }

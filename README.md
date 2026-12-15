@@ -33,7 +33,7 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Google HTML meta tag content |
 | `PUBLIC_NAVER_SITE_VERIFICATION` | Naver HTML meta tag content |
 | `PUBLIC_GTM_CONTAINER_ID` | Optional override of the registered GTM container ID (GTM-PHZJ4D5X) |
-| `PUBLIC_GA4_MEASUREMENT_ID` | GA4 web stream measurement ID (G-...); direct tag is suppressed when GTM is configured |
+| `PUBLIC_GA4_MEASUREMENT_ID` | Optional override of the registered GA4 measurement ID (G-WWH4NSHRBT); direct tag is suppressed when GTM is configured |
 
 5. Run the Build and deploy Astro workflow on main (workflow_dispatch) after changing variables. A variable change alone does not rebuild the site.
 6. Verify ownership in both search consoles and submit `https://chosey0.github.io/sitemap.xml` (Google may accept just sitemap.xml). Use URL inspection to check representative articles.
@@ -43,6 +43,6 @@ These identifiers are public and embedded in the built site. Never supply servic
 
 ### Google Tag Manager
 
-The registered container is `GTM-PHZJ4D5X`. The common head initializes a single Google tag only after analytics opt-in; the consent controls remain at the bottom of each page. Do not paste a second Google tag into posts or layouts. The GTM loader takes precedence over direct GA4 loading to avoid duplicate page views.
+The registered container is `GTM-PHZJ4D5X` and the GA4 measurement ID is `G-WWH4NSHRBT`. The common head initializes a single Google tag only after analytics opt-in; the consent controls remain at the bottom of each page. Do not paste a second Google tag into posts or layouts. The GTM loader takes precedence over direct GA4 loading to avoid duplicate page views.
 
-In [Tag Manager](https://tagmanager.google.com/), add a Google tag using the GA4 web stream's G- ID, select Initialization - All Pages, disable advertising features, preview the site after granting analytics consent, and publish the container. Use only analytics tags covered by the site's notice; arbitrary third-party or advertising tags require separate review and consent. Confirm in GA4 Realtime that a page view arrives once, and confirm no GTM request before consent or after withdrawal. Do not enable a noscript iframe, which would bypass the site's opt-in.
+In [Tag Manager](https://tagmanager.google.com/), add a Google tag using `G-WWH4NSHRBT` (or check that the existing tag already uses this ID), select Initialization - All Pages, disable advertising features, preview the site after granting analytics consent, and publish the container. Use only analytics tags covered by the site's notice; arbitrary third-party or advertising tags require separate review and consent. Confirm in GA4 Realtime that a page view arrives once, and confirm no GTM request before consent or after withdrawal. Do not enable a noscript iframe, which would bypass the site's opt-in.

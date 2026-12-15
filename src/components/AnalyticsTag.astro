@@ -31,6 +31,7 @@ const siteOrigin = site.url;
         const script = document.createElement('script');
         script.async = true;
         if (containerId) {
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
           script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(containerId);
         } else {
           window['ga-disable-' + measurementId] = false;
