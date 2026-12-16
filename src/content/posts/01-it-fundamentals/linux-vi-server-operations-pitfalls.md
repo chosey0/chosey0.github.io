@@ -2,7 +2,7 @@
 title: "[Linux] Splunk 엔지니어를 위한 실무 기초"
 description: "Linux 서버에서 디스크 공간, 경로, 백업, find, 권한, Cron 및 vi 편집기를 다룰 때 자주 발생하는 실수와 검증 방법을 정리한다."
 category: 01-it-fundamentals
-publishedAt: 2026-12-15
+publishedAt: "2026-12-15T04:57:01Z"
 tags: [Linux, vi, find, chmod, Cron, 인프라기초]
 ---
 

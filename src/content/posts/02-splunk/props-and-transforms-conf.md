@@ -2,7 +2,7 @@
 title: "[Splunk] props.conf와 transforms.conf"
 description: "props.conf와 transforms.conf의 역할, 인덱싱 및 검색 시점별 설정 접두사, 필드 추출과 마스킹 예제, 규칙 재사용 및 btool 검증 방법을 정리한다."
 category: 02-splunk
-publishedAt: 2026-12-16
+publishedAt: "2026-12-16T00:16:28Z"
 tags: [Splunk, props_conf, transforms_conf, 데이터파싱, 필드추출, Splunk설정]
 ---
 

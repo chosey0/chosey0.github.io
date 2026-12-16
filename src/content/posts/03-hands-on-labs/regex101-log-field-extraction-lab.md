@@ -2,7 +2,7 @@
 title: "[Regex] Regex101 로그 필드 추출 실습 13제"
 description: "Regex101(PCRE2)에서 애플리케이션 로그 8문항과 방화벽·서버 변형 로그 5문항을 풀이하고 최초 작성 패턴의 오류와 이름 있는 캡처 그룹을 활용한 교정 과정을 정리한 실습 기록입니다."
 category: 03-hands-on-labs
-publishedAt: 2026-12-15
+publishedAt: "2026-12-15T07:34:20Z"
 tags: [Regex, 정규표현식, PCRE, Regex101, Splunk, Hands-on]
 ---
 

@@ -82,7 +82,7 @@ Create articles under `src/content/posts/<category>/<slug>.md` or `.mdx`. Use st
 title: "[Splunk] Configuration File Precedence and btool"
 description: "Learn how Splunk merges configuration files and how to verify effective settings with btool."
 category: 02-splunk
-publishedAt: 2026-12-15
+publishedAt: "2026-12-15T16:00:00+09:00"
 tags: [Splunk, conf, btool]
 draft: false
 ---
@@ -92,7 +92,7 @@ This example uses English for illustration; write actual posts in the language r
 
 - Required fields: `title`, `description`, `category`, and `publishedAt`.
 - Descriptions must contain 1–300 characters and accurately summarize the article.
-- Use the actual original publication date; do not reset it on edits. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
+- Use the actual original publication timestamp in ISO 8601 format with an explicit time zone, so posts published on the same day appear in chronological order. Do not reset it on edits. When migrating date-only metadata, preserve the original date and use verified first-publication history as the best available timestamp; do not invent an order within the same commit. The shared listing order is descending publication time, with post ID ascending only for exact ties. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
 - `tags` defaults to an empty array; `draft` defaults to false. Drafts are excluded from the generated public site but remain visible in the public repository.
 - Follow the schema in `src/content.config.ts`. Do not manually maintain duplicate metadata in generated output.
 

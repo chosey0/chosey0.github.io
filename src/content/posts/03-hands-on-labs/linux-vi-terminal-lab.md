@@ -2,7 +2,7 @@
 title: "[Linux] Linux 명령어와 Splunk 설정 파일 편집 실습"
 description: "가상 Splunk 실습 환경(/tmp/vi_lab, /tmp/linux_lab)에서 web.conf·server.conf 편집 17과제와 Linux 핵심 명령어 6과제를 수행하고 diff -u 등으로 검증한 실습 기록입니다."
 category: 03-hands-on-labs
-publishedAt: 2026-12-15
+publishedAt: "2026-12-15T07:34:20Z"
 tags: [Linux, vi, Splunk, find, chmod, Cron, Hands-on]
 ---
 

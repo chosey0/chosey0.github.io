@@ -102,3 +102,19 @@ for (const [tag, expected] of expectedTags) {
   assert.ok(!urls.includes('https://chosey0.github.io' + tag), tag);
 }
 console.log('Verified exact tag search results for ' + expectedTags.size + ' tags.');
+
+// Ensure the homepage lists every published post in descending publication order.
+const homeCards = [...read('index.html').matchAll(/<article\b[^>]*class="post-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => {
+  const card = match[1];
+  const href = card.match(/href="(\/posts\/[^"]+\/)"/)?.[1];
+  const date = card.match(/<time\b[^>]*datetime="([^"]+)"/)?.[1];
+  assert.ok(href && date && Number.isFinite(Date.parse(date)), 'Invalid homepage post card');
+  return { href, date: Date.parse(date) };
+});
+const publishedPaths = urls.filter(url => new URL(url).pathname.startsWith('/posts/')).map(url => new URL(url).pathname);
+assert.equal(homeCards.length, publishedPaths.length, 'Incorrect homepage post count');
+assert.deepEqual(new Set(homeCards.map(card => card.href)), new Set(publishedPaths), 'Incorrect homepage post membership');
+for (let i = 1; i < homeCards.length; i++) {
+  assert.ok(homeCards[i - 1].date >= homeCards[i].date, 'Homepage posts are not newest-first: ' + homeCards[i].href);
+}
+console.log('Verified newest-first homepage order for ' + homeCards.length + ' posts.');
