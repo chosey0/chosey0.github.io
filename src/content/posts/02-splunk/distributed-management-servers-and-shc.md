@@ -19,17 +19,7 @@ draft: false
 
 규모가 커진 분산 환경에서는 데이터 처리 노드(Forwarder, Indexer, Search Head) 외에 **관리를 전담하는 4종류의 서버 역할**이 각각의 대상을 맡는다. 실제 서버 대수와 역할의 겸용 여부는 배포 규모 및 공식 구성 요건에 따라 달라진다.
 
-```text
-[DS] ◀── Phone Home ── [Forwarder (UF) 다수]
-     ─── App 전송 ────▶
-
-[CM] ─── 번들 배포 ───▶ [Indexer Cluster (Peer)]
-
-[Deployer] ── 번들 배포 ──▶ [SHC 멤버 / Captain]
-
-[LM] ◀── 사용량 보고 ── [Indexer 등 License Peer]
-     ─── 라이선스 관리 ─▶
-```
+![분산 환경의 DS, CM, Deployer, LM과 관리 대상 간 배포 및 통신 관계](/images/splunk/distributed-management-servers.svg)
 
 ### 1.1. 각 관리 서버의 역할과 담당 대상
 
@@ -76,21 +66,7 @@ Single Search Head는 구조가 단순하고 Deployer 없이 해당 서버에 �
 
 이를 해결하기 위해 Search Head를 일반적으로 **3대 이상**으로 묶어 고가용성을 확보하는 것이 Search Head Cluster(SHC)다. 사용자 접속을 여러 멤버에 분산하려면 앞단에 로드밸런서를 구성할 수 있다. 로드밸런서는 SHC 자체의 필수 구성 요소는 아니다.
 
-```text
-                  [ Deployer ]
-                       │
-          ┌────────────┼────────────┐
-          ▼            ▼            ▼
-    ┌──────────┐ ┌──────────┐ ┌──────────┐
-    │   SH1    │ │   SH2    │ │   SH3    │
-    │  Member  │↔│ Captain  │↔│  Member  │
-    └──────────┘ └──────────┘ └──────────┘
-          ▲            ▲            ▲
-          └────────────┼────────────┘
-                  [ Load Balancer ]
-                       ▲
-                     Users
-```
+![Deployer, SHC 멤버 3대, Captain, 로드밸런서 및 Search Peer의 구성 관계](/images/splunk/search-head-cluster.svg)
 
 위 구성도는 멤버 간 복제와 사용자 접속 분산을 단순화한 예시다. SHC의 모든 멤버는 서로 통신할 수 있어야 하며, Deployer의 상세 배포 경로는 Push 모드에 따라 달라진다. 각 Search Head는 검색을 수행하기 위해 Indexer(Search Peer)와 통신한다.
 
@@ -124,18 +100,7 @@ Search Head가 여러 대로 늘어나면 두 가지 운영 과제가 생긴다.
 
 Captain 선출은 관리자가 매번 개입하지 않아도 SHC의 Raft 기반 합의 메커니즘에 따라 자동으로 수행된다.
 
-```text
-[1. 평소] SH2(Captain) 정상 동작 ── SH1, SH3과 통신
-
-[2. 장애] SH2 다운 ──▶ 선출 타이머 만료
-                        SH1이 후보로 전환
-
-[3. 투표] SH1 ── 투표 요청 ──▶ SH3
-          SH1 ◀── 투표 응답 ── SH3
-
-[4. 완료] 과반수(SH1 + SH3 = 2/3) 확보
-          ──▶ SH1이 새 Captain으로 전환
-```
+![Captain 장애 후 후보 전환, 투표 요청과 응답, 과반수 확보를 통한 새 Captain 선출 과정](/images/splunk/raft-captain-election.svg)
 
 1. **정상 상태 유지:** 현재 Captain과 멤버는 서로 통신하며 클러스터의 정상 상태를 유지한다.
 2. **무작위 타이머 만료:** Captain 장애 등으로 선출이 시작되면 각 멤버에 설정된 무작위 타이머 중 먼저 만료된 멤버가 후보자가 된다.
