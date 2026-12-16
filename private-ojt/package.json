@@ -2,7 +2,18 @@
   "name": "private-ojt-build",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
-  "dependencies": {"marked": "18.4.0"},
-  "scripts": {"prepare-content": "node prepare.mjs", "test": "node --test worker.test.mjs"}
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "marked": "18.4.0"
+  },
+  "scripts": {
+    "prepare-content": "node prepare.mjs",
+    "test": "node --test worker.test.mjs",
+    "deploy": "node deploy.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
 }

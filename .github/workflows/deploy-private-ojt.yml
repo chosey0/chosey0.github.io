@@ -1,0 +1,46 @@
+name: Deploy restricted OJT to Cloudflare
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'private-ojt/**'
+      - '.github/workflows/deploy-private-ojt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: private-ojt-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: private-ojt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned build tools
+        run: npm install --no-audit --no-fund
+      - name: Test authentication
+        run: npm test
+      - name: Recover existing OJT snapshot and build protected assets
+        run: node prepare.mjs --recover 5ed80ce76a953a3fb8abb2d1f40e24a1ce16d1ce
+      - name: Deploy Worker and verify live access controls
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OJT_ACCESS_TOKEN: ${{ secrets.OJT_ACCESS_TOKEN }}
+          OJT_ORIGIN: https://chosey0-private-ojt.csq1404.workers.dev
+          WRANGLER_SEND_METRICS: 'false'
+        run: npm run deploy
+      - name: Remove private build files
+        if: always()
+        run: rm -rf -- content assets
