@@ -60,9 +60,9 @@ Choose exactly one category according to the article's primary purpose. Use tags
 | 03. Hands-on Labs (`03-hands-on-labs`) | Reproducible exercises, lab environments, technical experiments, practice questions, and certification preparation | Objective; prerequisites; setup and sample data; tasks; collapsed solutions and verification; lessons; references |
 | 04. Engineering Journal (`04-engineering-journal`) | Deployment projects, maintenance, resident support, field technical support, and actual work experiences | Background; objective; work performed; problem and resolution; validation; knowledge gained; next learning tasks |
 | 05. Retrospective (`05-retrospective`) | Work reflections, mistakes, lessons, personal opinions, learning methods, and career development | Context; experience; personal interpretation; strengths and shortcomings; lessons; improvement plan |
+| 06. OJT (`06-ojt`) | Structured onboarding and Splunk technical training notes | Overview; concept; configuration; validation; caveats; references |
 
-
-Use the recommended structures flexibly. Omit sections that do not serve the article. a standalone technical explanation of `props.conf` belongs in Splunk; a reproducible timestamp extraction exercise belongs in Hands-on Labs; an anonymized field support incident belongs in Engineering Journal; a personal reflection on mistakes during that incident belongs in Retrospective.
+Use the recommended structures flexibly. Omit sections that do not serve the article. A structured onboarding series belongs in OJT; a standalone technical explanation of `props.conf` belongs in Splunk; a reproducible timestamp extraction exercise belongs in Hands-on Labs; an anonymized field support incident belongs in Engineering Journal; a personal reflection on mistakes during that incident belongs in Retrospective.
 
 ## 5. Post writing rules
 
@@ -93,7 +93,7 @@ This example uses English for illustration; write actual posts in the language r
 
 - Required fields: `title`, `description`, `category`, and `publishedAt`.
 - Descriptions must contain 1–300 characters and accurately summarize the article.
-- Use the actual original publication timestamp in ISO 8601 format with an explicit time zone, so posts published on the same day appear in chronological order. Do not reset it on edits. When migrating date-only metadata, preserve the original date and use verified first-publication history as the best available timestamp; do not invent an order within the same commit. The shared listing order is descending publication time, with post ID ascending for exact ties. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
+- Use the actual original publication timestamp in ISO 8601 format with an explicit time zone, so posts published on the same day appear in chronological order. Do not reset it on edits. When migrating date-only metadata, preserve the original date and use verified first-publication history as the best available timestamp; do not invent an order within the same commit. The shared listing order is descending publication time. For exact ties, group by category ID ascending, order numbered OJT chapters by descending chapter number, and use post ID ascending for remaining ties. The OJT chapter tie-breaker represents the intended series order without inventing distinct publication timestamps. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
 - `tags` defaults to an empty array; `draft` defaults to false. Drafts are excluded from the generated public site but remain visible in the public repository.
 - Follow the schema in `src/content.config.ts`. Do not manually maintain duplicate metadata in generated output.
 
@@ -163,10 +163,6 @@ These requirements apply to every article, draft, attachment, screenshot, code e
 Check whether combinations of seemingly anonymous details (dates, scale, topology, error messages, locations, or project descriptions) can identify an organization or system. Omit material when re-identification remains possible or publication permission is unclear. Comply with applicable employer policies, customer agreements, confidentiality obligations, and publication restrictions; anonymization alone does not authorize disclosure.
 
 Sanitize material before writing it into the repository or committing it. Public drafts, Git history, pull requests, and build artifacts may expose content. Never use the public repository as temporary storage for sensitive originals. If exposure is discovered, avoid repeating the information and report the issue so authorized remediation can be arranged.
-
-### Restricted OJT material
-
-OJT is a separate restricted publication, not a public category. Never commit its Markdown, SVGs, generated pages, access tokens, or session secrets to this public repository, including drafts. The `private-ojt/` directory contains deployment code only; private input and build output must remain ignored and be maintained in a genuinely private location. Publish only through the authenticated Worker with every asset request checked. Previously published Git history is a residual exposure and requires separately authorized remediation. Do not claim that deleting current files erases prior copies.
 
 ## 8. UI and design contracts
 

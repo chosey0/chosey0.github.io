@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { tagUrl, uniqueTags } from '../src/utils/tags.ts';
 
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
@@ -120,16 +120,19 @@ for (let i = 1; i < homeCards.length; i++) {
 }
 console.log('Verified newest-first homepage order for ' + homeCards.length + ' posts.');
 
-// Restricted content must never enter the public Pages artifact.
-for (const path of ['category/06-ojt', 'posts/06-ojt', 'images/ojt', 'og/posts/06-ojt']) {
-  assert.ok(!existsSync(new URL('../dist/' + path, import.meta.url)), 'Restricted output: ' + path);
+// Batch-published OJT chapters must appear newest chapter first on every listing.
+const ojtChapter = href => Number(href.match(/^\/posts\/06-ojt\/(\d+)-/)?.[1] ?? 0);
+const ojtCards = homeCards.filter(card => card.href.startsWith('/posts/06-ojt/'));
+assert.ok(ojtCards.length, 'Missing OJT series');
+for (let i = 1; i < ojtCards.length; i++) {
+  const previous = ojtCards[i - 1];
+  const current = ojtCards[i];
+  if (previous.date === current.date) {
+    assert.ok(ojtChapter(previous.href) >= ojtChapter(current.href), 'OJT chapter tie-breaker is not descending: ' + current.href);
+  }
 }
-for (const path of ['src/content/posts/06-ojt', 'public/images/ojt']) {
-  assert.ok(!existsSync(new URL('../' + path, import.meta.url)), 'Restricted source in public build: ' + path);
-}
-assert.ok(!urls.some(url => /\/06-ojt(?:\/|$)|\/images\/ojt\//.test(url)), 'Restricted sitemap entry');
-assert.ok(!homeCards.some(card => card.href.startsWith('/posts/06-ojt/')), 'Restricted homepage entry');
+assert.deepEqual(readPostCards('category/06-ojt/index.html'), ojtCards, 'OJT category order differs from homepage');
 for (const [tag, expected] of expectedTags) {
   assert.deepEqual(readPostCards(tag.slice(1) + 'index.html'), homeCards.filter(card => expected.has(card.href)), 'Tag listing order differs from homepage: ' + tag);
 }
-console.log('Verified restricted content is excluded from public build paths and listings.');
+console.log('Verified OJT chapter order and consistent tag listing order.');

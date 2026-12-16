@@ -6,10 +6,3 @@ node_modules/
 !.env.example
 .DS_Store
 .og-fonts/
-
-# Restricted publication inputs and generated outputs
-private-ojt/content/
-private-ojt/assets/
-private-ojt/.dev.vars*
-private-ojt/.wrangler/
-private-ojt/.secrets*
