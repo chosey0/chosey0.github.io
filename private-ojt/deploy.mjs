@@ -12,14 +12,12 @@ const origin = process.env.OJT_ORIGIN;
 if (!origin || !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(origin)) {
   throw Error('Configure the actual HTTPS workers.dev origin.');
 }
-const supplied = process.env.OJT_ACCESS_TOKEN || '';
-if (supplied && !/^[A-Za-z0-9_-]{43}$/.test(supplied)) {
-  throw Error('OJT_ACCESS_TOKEN must be a 43-character random base64url token.');
+// After the first bootstrap, require the owner token so missing secrets cannot
+// silently rotate the sharing link or replace the live Worker.
+const token = process.env.OJT_ACCESS_TOKEN || '';
+if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+  throw Error('OJT_ACCESS_TOKEN is required and must be a 43-character random base64url token.');
 }
-// Bootstrap securely even before the owner supplies their permanent token.
-// This random token is never published, logged, or retained after the job.
-const token = supplied || randomBytes(32).toString('base64url');
-if (!supplied) console.log('Bootstrap deployment: no owner sharing token configured. Only ephemeral CI verification can authenticate.');
 const directory = mkdtempSync(join(tmpdir(), 'ojt-secrets-'));
 try {
   const secretsFile = join(directory, 'secrets.json');
@@ -94,4 +92,4 @@ const robots=await request('/robots.txt');
 assert.equal(robots.status,200);
 assert.match(await robots.text(),/Disallow: \/\s*$/);
 console.log('Verified live authorization for all 31 protected content paths, anonymous GET/HEAD denial, alternate paths, token and cookie rejection, and security headers.');
-console.log(supplied ? 'Owner sharing token configured.' : 'Owner sharing token still required; bootstrap token discarded.');
+console.log('Owner sharing token configured and verified.');

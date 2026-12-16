@@ -9,7 +9,7 @@ Repository Actions secrets:
 - `CLOUDFLARE_ACCOUNT_ID`
 - `OJT_ACCESS_TOKEN` (owner-generated 32 random bytes encoded as 43 base64url characters)
 
-The workflow runs on changes to this directory or its own workflow file on main, or on manual dispatch. The initial deployment works without the third secret by using an unrecoverable random bootstrap token solely for authenticated live tests. Until the owner sets `OJT_ACCESS_TOKEN` and runs the workflow again, no usable sharing link exists. Do not remove the owner token secret unless intentionally locking the site.
+The workflow runs on changes to this directory or its own workflow file on main, or on manual dispatch. The initial bootstrap used a disposable token. Subsequent deployments require the owner’s `OJT_ACCESS_TOKEN`; a missing or malformed secret aborts deployment before replacing the live Worker. Update the secret and run the workflow to rotate the sharing link.
 
 The deploy script passes only the token hash to Cloudflare, using a temporary mode-0600 file that it deletes after use. Neither the token nor the session cookie is printed, stored in Git, or included in public build artifacts. The owner retains the original token privately; append it after `/#token=` on the Worker origin. Replacing the secret and redeploying revokes existing links and sessions.
 
