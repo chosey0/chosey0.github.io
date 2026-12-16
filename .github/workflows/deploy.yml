@@ -18,6 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: node --test private-ojt/worker.test.mjs
       - run: npm run check
       - run: npm run build
         env:
