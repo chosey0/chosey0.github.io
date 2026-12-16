@@ -18,6 +18,11 @@ async function check() {
   const posts = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => match[1]).filter(url => new URL(url).pathname.startsWith('/posts/'));
   assert.ok(posts.length, 'No posts in live sitemap');
+  assert.ok(!sitemap.includes('/06-ojt/'), 'Restricted sitemap entry');
+  for (const path of ['/category/06-ojt/', '/posts/06-ojt/01-linux-preinstallation/', '/images/ojt/01-os-settings.svg', '/og/posts/06-ojt/01-linux-preinstallation.png']) {
+    const response = await fetch(versioned(origin + path), { signal: AbortSignal.timeout(20000), cache: 'no-store' });
+    assert.ok([404, 410].includes(response.status), 'Restricted legacy URL still served: ' + path);
+  }
   for (const [from, to] of Object.entries(migration.posts)) {
     assert.ok(posts.includes(origin + '/posts/' + to + '/'), 'Missing migrated post: ' + to);
     assert.ok(!posts.includes(origin + '/posts/' + from + '/'), 'Legacy post is still canonical: ' + from);
