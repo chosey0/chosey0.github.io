@@ -1,5 +1,5 @@
 ---
-title: "분산 환경 관리 서버와 SHC 아키텍처"
+title: "[Splunk] 분산 환경 관리 서버와 SHC 아키텍처"
 description: "Splunk 분산 환경의 DS, CM, Deployer, LM 역할과 설정 배포 방식, Search Head Cluster의 Captain 선출 및 고가용성 구조를 정리한다."
 category: 02-splunk
 publishedAt: "2026-12-16T14:24:46+09:00"
