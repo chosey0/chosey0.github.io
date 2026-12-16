@@ -21,8 +21,9 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 | 01. IT Fundamentals (`01-it-fundamentals`) | Linux, 네트워크, 정규표현식, 로그 및 SIEM의 기초 지식을 정리합니다. |
 | 02. Splunk (`02-splunk`) | Splunk 아키텍처, SPL, 설정 파일, 구축, 운영 및 장애 해결 방법을 정리합니다. |
 | 03. Hands-on Labs (`03-hands-on-labs`) | 실습 환경, 재현 절차, 기술 검증, 실행 결과 및 자격증 준비를 기록합니다. |
-| 04. Engineering Journal (`04-engineering-journal`) | 업무 교육, 구축 프로젝트, 상주 업무 지원, 기술지원 및 실무 경험을 기록합니다. |
+| 04. Engineering Journal (`04-engineering-journal`) | 구축 프로젝트, 상주 업무 지원, 기술지원 및 실무 경험을 기록합니다. |
 | 05. Retrospective (`05-retrospective`) | 업무 후기, 실수와 교훈, 개인적인 생각 및 엔지니어로서의 성장 과정을 기록합니다. |
+| 06. OJT (`06-ojt`) | Splunk 신입 엔지니어 업무 교육의 기술 개념, 설정 절차 및 검증 방법을 정리합니다. |
 
 글의 주된 목적에 따라 카테고리를 하나 선택하고, Linux, SPL, OJT, Project, Technical Support, Troubleshooting 등의 세부 주제는 태그로 관리한다.
 

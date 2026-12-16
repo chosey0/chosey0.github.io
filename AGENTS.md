@@ -58,10 +58,11 @@ Choose exactly one category according to the article's primary purpose. Use tags
 | 01. IT Fundamentals (`01-it-fundamentals`) | Linux, vi, networking, regular expressions, log formats, Syslog, SIEM, and related IT foundations | Overview; concept; explanation; practical examples; common mistakes; references |
 | 02. Splunk (`02-splunk`) | Architecture, data flow, SPL, configuration files, deployment, administration, clustering, troubleshooting, and optimization | Overview; technical principle; configuration or usage; examples; validation; caveats; references |
 | 03. Hands-on Labs (`03-hands-on-labs`) | Reproducible exercises, lab environments, technical experiments, practice questions, and certification preparation | Objective; prerequisites; setup and sample data; tasks; collapsed solutions and verification; lessons; references |
-| 04. Engineering Journal (`04-engineering-journal`) | On-the-job training, deployment projects, maintenance, resident support, field technical support, and actual work experiences | Background; objective; work performed; problem and resolution; validation; knowledge gained; next learning tasks |
+| 04. Engineering Journal (`04-engineering-journal`) | Deployment projects, maintenance, resident support, field technical support, and actual work experiences | Background; objective; work performed; problem and resolution; validation; knowledge gained; next learning tasks |
 | 05. Retrospective (`05-retrospective`) | Work reflections, mistakes, lessons, personal opinions, learning methods, and career development | Context; experience; personal interpretation; strengths and shortcomings; lessons; improvement plan |
+| 06. OJT (`06-ojt`) | Structured onboarding and Splunk technical training notes | Overview; concept; configuration; validation; caveats; references |
 
-Use the recommended structures flexibly. Omit sections that do not serve the article. A technical explanation of `props.conf` belongs in Splunk; a reproducible timestamp extraction exercise belongs in Hands-on Labs; an anonymized field support incident belongs in Engineering Journal; a personal reflection on mistakes during that incident belongs in Retrospective.
+Use the recommended structures flexibly. Omit sections that do not serve the article. A structured onboarding series belongs in OJT; a standalone technical explanation of `props.conf` belongs in Splunk; a reproducible timestamp extraction exercise belongs in Hands-on Labs; an anonymized field support incident belongs in Engineering Journal; a personal reflection on mistakes during that incident belongs in Retrospective.
 
 ## 5. Post writing rules
 

@@ -17,12 +17,17 @@ export const categories = [
   {
     "slug": "04-engineering-journal",
     "title": "04. Engineering Journal",
-    "description": "업무 교육, 구축 프로젝트, 상주 업무 지원, 기술지원 및 실무 경험을 기록합니다."
+    "description": "구축 프로젝트, 상주 업무 지원, 기술지원 및 실무 경험을 기록합니다."
   },
   {
     "slug": "05-retrospective",
     "title": "05. Retrospective",
     "description": "업무 후기, 실수와 교훈, 개인적인 생각 및 엔지니어로서의 성장 과정을 기록합니다."
+  },
+  {
+    "slug": "06-ojt",
+    "title": "06. OJT",
+    "description": "Splunk 신입 엔지니어 업무 교육의 기술 개념, 설정 절차 및 검증 방법을 정리합니다."
   }
 ] as const;
 
