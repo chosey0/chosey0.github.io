@@ -1,5 +1,5 @@
 ---
-title: "기본 필드와 Bucket 생명주기"
+title: "[Splunk] 기본 필드와 Bucket 생명주기"
 description: "Splunk의 대표 기본 필드 6종과 _time 및 _indextime을 활용한 수집 지연 진단, Bucket의 저장 구조와 보관 및 복구 정책을 정리한다."
 category: 02-splunk
 publishedAt: "2026-12-16T14:26:56+09:00"
