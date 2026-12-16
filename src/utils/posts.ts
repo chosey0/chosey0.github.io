@@ -14,7 +14,14 @@ export async function getPosts(): Promise<Post[]> {
       throw new Error('Post directory must match category: ' + post.id);
     }
   }
-  return orderBy(posts.filter(post => !post.data.draft), [post => post.data.publishedAt.getTime(), post => post.id], ['desc', 'asc']);
+  // Batch-published OJT chapters share a real publication timestamp.
+  // Use chapter number as the tie-breaker, without altering publication metadata.
+  return orderBy(posts.filter(post => !post.data.draft), [
+    post => post.data.publishedAt.getTime(),
+    post => post.data.category,
+    post => Number(post.id.match(/^06-ojt\/(\d+)-/)?.[1] ?? 0),
+    post => post.id,
+  ], ['desc', 'asc', 'desc', 'asc']);
 }
 export async function groupPosts() {
   const grouped = groupBy(await getPosts(), post => post.data.category);

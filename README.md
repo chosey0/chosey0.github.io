@@ -27,6 +27,8 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 
 글의 주된 목적에 따라 카테고리를 하나 선택하고, Linux, SPL, OJT, Project, Technical Support, Troubleshooting 등의 세부 주제는 태그로 관리한다.
 
+게시글 목록은 최초 발행 시각을 기준으로 최신순으로 표시한다. 발행 시각이 같은 OJT 시리즈 글은 회차가 높은 글부터 표시하며, 다른 글의 동률 정렬은 기존 ID 오름차순을 따른다.
+
 태그는 게시물 목록과 본문에서 클릭할 수 있는 배지로 표시한다. 마우스 오버 및 키보드 포커스 시 기술별 색상이 강조되며, `/tags/<slug>/`에는 해당 태그가 지정된 모든 공개 글을 최신순으로 표시한다. 대소문자와 유니코드 정규화만 통일하여 완전 일치로 검색하며, 새로운 태그 페이지는 빌드 시 자동 생성된다. 태그 결과 페이지는 중복 목록 색인을 줄이기 위해 noindex로 처리하고 사이트맵에서 제외한다.
 
 ## 공개 글 작성 및 정보 보호 원칙

@@ -104,13 +104,14 @@ for (const [tag, expected] of expectedTags) {
 console.log('Verified exact tag search results for ' + expectedTags.size + ' tags.');
 
 // Ensure the homepage lists every published post in descending publication order.
-const homeCards = [...read('index.html').matchAll(/<article\b[^>]*class="post-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => {
+const readPostCards = path => [...read(path).matchAll(/<article\b[^>]*class="post-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => {
   const card = match[1];
   const href = card.match(/href="(\/posts\/[^"]+\/)"/)?.[1];
   const date = card.match(/<time\b[^>]*datetime="([^"]+)"/)?.[1];
   assert.ok(href && date && Number.isFinite(Date.parse(date)), 'Invalid homepage post card');
   return { href, date: Date.parse(date) };
 });
+const homeCards = readPostCards('index.html');
 const publishedPaths = urls.filter(url => new URL(url).pathname.startsWith('/posts/')).map(url => new URL(url).pathname);
 assert.equal(homeCards.length, publishedPaths.length, 'Incorrect homepage post count');
 assert.deepEqual(new Set(homeCards.map(card => card.href)), new Set(publishedPaths), 'Incorrect homepage post membership');
@@ -118,3 +119,20 @@ for (let i = 1; i < homeCards.length; i++) {
   assert.ok(homeCards[i - 1].date >= homeCards[i].date, 'Homepage posts are not newest-first: ' + homeCards[i].href);
 }
 console.log('Verified newest-first homepage order for ' + homeCards.length + ' posts.');
+
+// Batch-published OJT chapters must appear newest chapter first on every listing.
+const ojtChapter = href => Number(href.match(/^\/posts\/06-ojt\/(\d+)-/)?.[1] ?? 0);
+const ojtCards = homeCards.filter(card => card.href.startsWith('/posts/06-ojt/'));
+assert.ok(ojtCards.length, 'Missing OJT series');
+for (let i = 1; i < ojtCards.length; i++) {
+  const previous = ojtCards[i - 1];
+  const current = ojtCards[i];
+  if (previous.date === current.date) {
+    assert.ok(ojtChapter(previous.href) >= ojtChapter(current.href), 'OJT chapter tie-breaker is not descending: ' + current.href);
+  }
+}
+assert.deepEqual(readPostCards('category/06-ojt/index.html'), ojtCards, 'OJT category order differs from homepage');
+for (const [tag, expected] of expectedTags) {
+  assert.deepEqual(readPostCards(tag.slice(1) + 'index.html'), homeCards.filter(card => expected.has(card.href)), 'Tag listing order differs from homepage: ' + tag);
+}
+console.log('Verified OJT chapter order and consistent tag listing order.');
