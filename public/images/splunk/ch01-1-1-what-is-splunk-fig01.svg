@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="f1-title f1-desc">
+<title id="f1-title">머신 데이터(Machine Data)에서 운영 인사이트까지</title><desc id="f1-desc">이기종 IT 인프라에서 발생하는 다양한 데이터를 Splunk로 통합·색인·분석하는 개념 흐름</desc>
+<defs><marker id="f1-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="f1-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="f1-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="f1-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="618" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">머신 데이터(Machine Data)에서 운영 인사이트까지</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">이기종 IT 인프라에서 발생하는 다양한 데이터를 Splunk로 통합·색인·분석하는 개념 흐름</text>
+<rect x="48" y="104" width="342" height="416" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="64" y="128" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">1. 다양한 머신 데이터 원천</text>
+<text x="64" y="145" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="start">Machine Data Sources</text>
+<rect x="64" y="154" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="65" y="162" width="4" height="64" rx="2" fill="#3B82F6" stroke="none" stroke-width="1"/>
+<text x="79" y="177" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">웹 / 애플리케이션 서버</text>
+<text x="79" y="197" font-size="12" font-weight="500" fill="#334155" text-anchor="start">접근 로그, JSON 오류, 응답 지연</text>
+<text x="79" y="224" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">HTTP 503 · latency_ms=1840</text>
+<rect x="64" y="243" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="65" y="251" width="4" height="64" rx="2" fill="#3B82F6" stroke="none" stroke-width="1"/>
+<text x="79" y="266" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">네트워크 / 보안 장비</text>
+<text x="79" y="286" font-size="12" font-weight="500" fill="#334155" text-anchor="start">방화벽(FW), IDS/IPS, 스위치 Syslog</text>
+<text x="79" y="313" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">[DENY] src=198.51.100.25</text>
+<rect x="64" y="332" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="65" y="340" width="4" height="64" rx="2" fill="#3B82F6" stroke="none" stroke-width="1"/>
+<text x="79" y="355" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">OS / 가상화 / 컨테이너</text>
+<text x="79" y="375" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Linux /var/log, CPU·디스크 메트릭</text>
+<text x="79" y="402" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">syslog · systemd · K8s</text>
+<rect x="64" y="421" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="65" y="429" width="4" height="64" rx="2" fill="#3B82F6" stroke="none" stroke-width="1"/>
+<text x="79" y="444" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">클라우드 / API / IoT</text>
+<text x="79" y="464" font-size="12" font-weight="500" fill="#334155" text-anchor="start">감사 로그(Audit), 이벤트 스트림</text>
+<text x="79" y="491" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">CloudTrail · JSON Stream</text>
+<rect x="460" y="104" width="300" height="416" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="480" y="132" font-size="15" font-weight="700" fill="#047857" text-anchor="start">2. Splunk 플랫폼</text>
+<text x="480" y="153" font-size="12" font-weight="500" fill="#047857" text-anchor="start">중앙 집중 수집 · 역색인 · 통합 검색</text>
+<rect x="477" y="180" width="266" height="91" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<rect x="478" y="188" width="4" height="75" rx="2" fill="#10B981" stroke="none" stroke-width="1"/>
+<text x="492" y="203" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">중앙 수집 (Ingestion)</text>
+<text x="492" y="223" font-size="12" font-weight="500" fill="#334155" text-anchor="start">다양한 로그·메트릭 수집</text>
+<text x="492" y="239" font-size="12" font-weight="500" fill="#334155" text-anchor="start">입력 방식에 맞는 데이터 처리</text>
+<rect x="477" y="291" width="266" height="91" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<rect x="478" y="299" width="4" height="75" rx="2" fill="#10B981" stroke="none" stroke-width="1"/>
+<text x="492" y="314" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">시계열 색인 저장 (Indexing)</text>
+<text x="492" y="334" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이벤트 시간·메타데이터 처리</text>
+<text x="492" y="350" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이벤트 데이터와 색인 정보 저장</text>
+<rect x="477" y="402" width="266" height="91" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<rect x="478" y="410" width="4" height="75" rx="2" fill="#10B981" stroke="none" stroke-width="1"/>
+<text x="492" y="425" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">유연한 탐색</text>
+<text x="492" y="445" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Schema-on-Read · 동적 필드 추출</text>
+<text x="492" y="461" font-size="12" font-weight="500" fill="#334155" text-anchor="start">통합 검색 및 상관 분석</text>
+<rect x="830" y="104" width="322" height="416" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="846" y="128" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">3. 실행 가능한 인사이트</text>
+<text x="846" y="145" font-size="12" font-weight="500" fill="#4338CA" text-anchor="start">Operational Intelligence</text>
+<rect x="846" y="173" width="290" height="97" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<rect x="847" y="181" width="4" height="81" rx="2" fill="#6366F1" stroke="none" stroke-width="1"/>
+<text x="861" y="196" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">IT 운영 및 장애 대응</text>
+<text x="861" y="216" font-size="12" font-weight="500" fill="#334155" text-anchor="start">계층 간 타임라인 상관 분석</text>
+<text x="861" y="232" font-size="12" font-weight="500" fill="#334155" text-anchor="start">MTTR 단축 지원</text>
+<rect x="846" y="284" width="290" height="97" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<rect x="847" y="292" width="4" height="81" rx="2" fill="#6366F1" stroke="none" stroke-width="1"/>
+<text x="861" y="307" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">보안 관제 및 감사 (SIEM)</text>
+<text x="861" y="327" font-size="12" font-weight="500" fill="#334155" text-anchor="start">침해 징후 탐지 및 통합 감사</text>
+<text x="861" y="343" font-size="12" font-weight="500" fill="#334155" text-anchor="start">설정된 검색·탐지 규칙 활용</text>
+<rect x="846" y="395" width="290" height="97" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<rect x="847" y="403" width="4" height="81" rx="2" fill="#6366F1" stroke="none" stroke-width="1"/>
+<text x="861" y="418" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">비즈니스 · 서비스 지표</text>
+<text x="861" y="438" font-size="12" font-weight="500" fill="#334155" text-anchor="start">오류율·트래픽·전환율</text>
+<text x="861" y="454" font-size="12" font-weight="500" fill="#334155" text-anchor="start">시각화 및 서비스 분석</text>
+<path d="M390 194 C407 194 413 312 426 312" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 283 C407 283 413 312 426 312" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 372 C407 372 413 312 426 312" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 461 C407 461 413 312 426 312" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426 312 H460" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-blue)"/>
+<path d="M760 312 H788 C807 312 811 221 830 221" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-green)"/>
+<path d="M760 312 H788 C807 312 811 332 830 332" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-green)"/>
+<path d="M760 312 H788 C807 312 811 443 830 443" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-green)"/>
+<rect x="394" y="108" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="425" y="122" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">원본</text>
+<text x="425" y="135" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">데이터</text>
+<rect x="764" y="108" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="795" y="122" font-size="10" font-weight="500" fill="#334155" text-anchor="middle">검색·알림</text>
+<text x="795" y="135" font-size="10" font-weight="500" fill="#334155" text-anchor="middle">시각화</text>
+<rect x="48" y="538" width="1104" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="600" y="566" font-size="13" font-weight="500" fill="#334155" text-anchor="middle">핵심 특징: 대용량(Volume) · 이질적 포맷(Heterogeneity) · 시간(Timestamp)을 공통 축으로 한 계층 간 상관 분석</text>
+</g></svg>
