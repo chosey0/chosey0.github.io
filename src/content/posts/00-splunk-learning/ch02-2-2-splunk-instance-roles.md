@@ -181,7 +181,7 @@ index=_internal earliest=-15m
 Splunk 분산 환경은 경량 수집을 맡는 UF, 전처리 및 API·중계 수집을 수행하는 HF, 저장과 검색 실행을 담당하는 Indexer, 질의 분배와 분석 UI를 제공하는 Search Head의 역할 분리로 이해할 수 있다. 계층별 리소스 특성과 장애 영향을 파악해야 규모에 맞는 아키텍처를 구성할 수 있다.
 
 - **이전 편:** [Splunk Enterprise 설치 및 서버 구성](/posts/00-splunk-learning/ch02-2-1-splunk-installation-and-server-setup/)
-- **다음 편:** `2.3 Single Instance와 Distributed Search` (작성 예정)
+- **다음 편:** [Single Instance와 Distributed Search](/posts/00-splunk-learning/ch02-2-3-single-vs-distributed-search/)
 - **관련 글:** `3.2 Forwarder와 데이터 전송 원리` (작성 예정)
 
 ## 참고 자료

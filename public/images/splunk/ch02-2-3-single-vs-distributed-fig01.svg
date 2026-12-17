@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="dist231-title dist231-desc">
+<title id="dist231-title">Single Instance vs Distributed Search 아키텍처 비교</title><desc id="dist231-desc">단일 인스턴스의 단일 장애점(SPOF)과 계층 분리·수평 확장을 적용한 비클러스터 분산 구성</desc>
+<defs><marker id="dist231-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="dist231-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="dist231-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="dist231-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="dist231-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="dist231-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="dist231-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="678" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Single Instance vs Distributed Search 아키텍처 비교</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">단일 인스턴스의 단일 장애점(SPOF)과 계층 분리·수평 확장을 적용한 비클러스터 분산 구성</text>
+<rect x="48" y="104" width="432" height="532" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="130" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">1. Single Instance (단일 인스턴스)</text>
+<rect x="88" y="148" width="352" height="64" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="264" y="171" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Forwarders (UF 1..N)</text>
+<text x="264" y="191" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">업무 서버 로그 수집 및 전송</text>
+<path d="M264 212 L264 244" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#dist231-blue)"/>
+<rect x="278" y="216" width="118" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="337" y="231.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">TCP :9997</text>
+<rect x="72" y="244" width="384" height="192" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<text x="88" y="268" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">단일 Splunk Enterprise 서버</text>
+<text x="88" y="288" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">splunk-single.example.com</text>
+<rect x="88" y="300" width="352" height="34" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="264" y="322" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">Input · Parsing (수집·파싱)</text>
+<rect x="88" y="342" width="352" height="34" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="264" y="364" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">Indexing · Storage (색인·저장)</text>
+<rect x="88" y="384" width="352" height="34" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="264" y="406" font-size="12" font-weight="500" fill="#4338CA" text-anchor="middle">Search Head · Web UI (:8000)</text>
+<path d="M264 436 L264 466" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#dist231-indigo)" marker-end="url(#dist231-indigo)"/>
+<rect x="278" y="439" width="135" height="23" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="345.5" y="454" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Web :8000</text>
+<rect x="116" y="466" width="296" height="33" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="264" y="487" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">사용자 / 대시보드</text>
+<rect x="64" y="514" width="400" height="108" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="78" y="537" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">확장 및 가용성 한계</text>
+<text x="78" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 검색·인덱싱의 CPU / I/O 경합</text>
+<text x="78" y="576" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 수직 확장(Scale-up)의 한계</text>
+<text x="78" y="594" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 단일 장애점: 통합 기능에 동시 영향</text>
+<rect x="520" y="104" width="632" height="532" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="536" y="130" font-size="15" font-weight="700" fill="#047857" text-anchor="start">2. Distributed Search (분산 검색)</text>
+<text x="544" y="153" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="start">수집</text>
+<text x="748" y="153" font-size="13" font-weight="700" fill="#047857" text-anchor="start">Search Peers</text>
+<text x="1002" y="153" font-size="13" font-weight="700" fill="#4338CA" text-anchor="start">검색</text>
+<rect x="544" y="190" width="126" height="79" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="607" y="213" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">UF-01</text>
+<text x="607" y="233" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">업무 로그</text>
+<rect x="544" y="350" width="126" height="79" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="607" y="373" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">UF-02..N</text>
+<text x="607" y="393" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">outputs.conf</text>
+<rect x="748" y="178" width="176" height="88" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="836" y="201" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Indexer 1</text>
+<text x="836" y="221" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">idx-01</text>
+<text x="836" y="239" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">로컬 Bucket</text>
+<rect x="748" y="290" width="176" height="88" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="836" y="313" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Indexer 2</text>
+<text x="836" y="333" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">idx-02</text>
+<text x="836" y="351" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">로컬 Bucket</text>
+<rect x="748" y="402" width="176" height="88" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="836" y="425" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Indexer 3</text>
+<text x="836" y="445" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">idx-03</text>
+<text x="836" y="463" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">로컬 Bucket</text>
+<rect x="1002" y="286" width="126" height="104" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="1065" y="309" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Search Head</text>
+<text x="1065" y="329" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">sh-01</text>
+<text x="1065" y="347" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">집계·시각화</text>
+<rect x="1002" y="430" width="126" height="46" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="1065" y="448" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">사용자</text>
+<text x="1065" y="465" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">:8000</text>
+<path d="M1065 390 L1065 430" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#dist231-indigo)" marker-end="url(#dist231-indigo)"/>
+<path d="M670 230 L708 230 M708 222 L708 446" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M670 390 L708 390" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M708 222 L748 222" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#dist231-blue)"/>
+<path d="M708 334 L748 334" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#dist231-blue)"/>
+<path d="M708 446 L748 446" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#dist231-blue)"/>
+<rect x="676" y="272" width="68" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="710" y="290.5" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">AutoLB</text>
+<text x="710" y="303.5" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">:9997</text>
+<path d="M1002 338 L963 338 L963 222 L924 222" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#dist231-indigo)" marker-end="url(#dist231-indigo)"/>
+<path d="M963 334 L924 334" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#dist231-indigo)" marker-end="url(#dist231-indigo)"/>
+<path d="M963 338 L963 446 L924 446" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#dist231-indigo)" marker-end="url(#dist231-indigo)"/>
+<rect x="930" y="367" width="66" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="963" y="385.5" font-size="10" font-weight="500" fill="#4338CA" text-anchor="middle">검색</text>
+<text x="963" y="398.5" font-size="10" font-weight="500" fill="#4338CA" text-anchor="middle">:8089</text>
+<rect x="536" y="514" width="600" height="108" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="550" y="537" font-size="14" font-weight="700" fill="#047857" text-anchor="start">분산 구성의 장점과 남은 과제</text>
+<text x="550" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 계층 분리 및 Indexer 추가로 수평 확장 가능</text>
+<text x="550" y="577" font-size="12" font-weight="500" fill="#B45309" text-anchor="start">• AutoLB는 데이터 분산 전송이며 복제를 제공하지 않음</text>
+<text x="550" y="596" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">• Peer 장애 시 해당 데이터 검색 누락 가능 · SH 단일 장애점 잔존</text>
+</g></svg>
