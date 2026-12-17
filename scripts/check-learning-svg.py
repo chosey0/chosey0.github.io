@@ -29,6 +29,8 @@ expected = {
     "ch02-2-7-network-ports-and-tls-fig02.svg": (1200, 680),
     "ch02-2-8-multisite-cluster-fig01.svg": (1240, 740),
     "ch02-2-8-multisite-cluster-fig02.svg": (1200, 720),
+    "ch02-2-9-sidecar-architecture-fig01.svg": (1240, 720),
+    "ch02-2-9-sidecar-architecture-fig02.svg": (1200, 700),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):

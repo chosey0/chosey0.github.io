@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="side292-title side292-desc"><title id="side292-title">SHC Nascent · etcd 구성과 4대 운영 점검 원칙</title><desc id="side292-desc">7대 SHC 예시 · full 5대와 proxy 2대 · etcd 정족수와 SHC Captain 정족수는 별도</desc><defs><marker id="side292-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="side292-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="side292-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="side292-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="side292-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="side292-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="side292-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker></defs><rect x="1" y="1" width="1198" height="698" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">SHC Nascent · etcd 구성과 4대 운영 점검 원칙</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">7대 SHC 예시 · full 5대와 proxy 2대 · etcd 정족수와 SHC Captain 정족수는 별도</text>
+<rect x="48" y="100" width="1104" height="370" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="64" y="126" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">Search Head Cluster (7대 멤버 예시)</text>
+<rect x="72" y="152" width="668" height="234" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="88" y="178" font-size="15" font-weight="700" fill="#047857" text-anchor="start">full · etcd 서버 (최대 5대)</text>
+<text x="88" y="200" font-size="12" font-weight="500" fill="#047857" text-anchor="start">etcd_data 저장 · 복제 · Raft 합의 참여 · 정족수 3/5</text>
+<rect x="88" y="221" width="116" height="85" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="146" y="245" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-01</text>
+<text x="146" y="266" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent</text>
+<text x="146" y="286" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">etcd Server</text>
+<path d="M146 306 L146 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-green)" marker-end="url(#side292-green)"/>
+<rect x="218" y="221" width="116" height="85" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="276" y="245" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-02</text>
+<text x="276" y="266" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent</text>
+<text x="276" y="286" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">etcd Server</text>
+<path d="M276 306 L276 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-green)" marker-end="url(#side292-green)"/>
+<rect x="348" y="221" width="116" height="85" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="406" y="245" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-03</text>
+<text x="406" y="266" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent</text>
+<text x="406" y="286" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">etcd Server</text>
+<path d="M406 306 L406 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-green)" marker-end="url(#side292-green)"/>
+<rect x="478" y="221" width="116" height="85" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="536" y="245" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-04</text>
+<text x="536" y="266" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent</text>
+<text x="536" y="286" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">etcd Server</text>
+<path d="M536 306 L536 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-green)" marker-end="url(#side292-green)"/>
+<rect x="608" y="221" width="116" height="85" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="666" y="245" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-05</text>
+<text x="666" y="266" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent</text>
+<text x="666" y="286" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">etcd Server</text>
+<path d="M666 306 L666 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-green)" marker-end="url(#side292-green)"/>
+<path d="M146 329 L666 329" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="220" y="342" width="372" height="26" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="406" y="359" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">Raft 합의 및 상태 복제 (full 노드 간)</text>
+<rect x="816" y="152" width="312" height="234" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="832" y="178" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">proxy · etcd 게이트웨이</text>
+<text x="832" y="200" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="start">서버에 요청 전달 · 투표권 없음</text>
+<rect x="832" y="221" width="280" height="62" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="972" y="245" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-06 · nascent</text>
+<text x="972" y="266" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">etcd Gateway</text>
+<rect x="832" y="296" width="280" height="62" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="972" y="320" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">sh-07 · nascent</text>
+<text x="972" y="341" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">etcd Gateway</text>
+<path d="M816 321 L740 321" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#side292-blue)" marker-end="url(#side292-blue)"/>
+<rect x="744" y="276" width="68" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="778" y="290.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">요청</text>
+<text x="778" y="304.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">전달</text>
+<rect x="72" y="406" width="1056" height="44" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="88" y="424" font-size="12" font-weight="500" fill="#B45309" text-anchor="start">역할 기록: var/run/nascent/node_flavor.json · 백업: var/run/nascent/backup/ (기본 5분)</text>
+<text x="88" y="441" font-size="11" font-weight="500" fill="#334155" text-anchor="start">헬스: sup-pkg-nascent.log · SHC Captain 정족수 4/7 · KV Store 상태 별도 확인</text>
+<rect x="48" y="500" width="258" height="164" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="64" y="526" font-size="15" font-weight="700" fill="#BE123C" text-anchor="start">① 전체 프로세스 확인</text>
+<text x="64" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• pstree · 실행 계정</text>
+<text x="64" y="586" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 전체 리스너 및 경로 확인</text>
+<text x="64" y="614" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• EDR 경보는 출처 검증</text>
+<rect x="330" y="500" width="258" height="164" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="346" y="526" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">② 서비스 단위 제어</text>
+<text x="346" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 개별 강제 종료 지양</text>
+<text x="346" y="586" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 로그 확보 후 정상 제어</text>
+<text x="346" y="614" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• SHC는 순차 재시작</text>
+<rect x="612" y="500" width="258" height="164" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="628" y="526" font-size="15" font-weight="700" fill="#047857" text-anchor="start">③ non-root 운영</text>
+<text x="628" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• Storage는 non-root</text>
+<text x="628" y="586" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 지원 OS · 라이브러리</text>
+<text x="628" y="614" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 필요한 소유권만 점검</text>
+<rect x="894" y="500" width="258" height="164" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="910" y="526" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">④ 무결성 및 보안</text>
+<text x="910" y="558" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• manifest 일반 편집 금지</text>
+<text x="910" y="586" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 기능별 TLS · 포트 확인</text>
+<text x="910" y="614" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 보안 권고 및 패치 확인</text>
+</g></svg>

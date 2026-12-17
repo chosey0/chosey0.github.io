@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" role="img" aria-labelledby="side291-title side291-desc"><title id="side291-title">Splunk 10.x Sidecar 프로세스 구조 vs Kubernetes Sidecar</title><desc id="side291-desc">Splunk Enterprise 10.6의 기능별 보조 프로세스 제어와 동일 Pod 내 보조 컨테이너 배치 비교</desc><defs><marker id="side291-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="side291-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="side291-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="side291-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="side291-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="side291-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="side291-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker></defs><rect x="1" y="1" width="1238" height="718" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk 10.x Sidecar 프로세스 구조 vs Kubernetes Sidecar</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">Splunk Enterprise 10.6의 기능별 보조 프로세스 제어와 동일 Pod 내 보조 컨테이너 배치 비교</text>
+<rect x="48" y="100" width="728" height="572" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="64" y="126" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">1. Splunk Enterprise 10.x · Linux 호스트</text>
+<rect x="64" y="137" width="254" height="25" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="191" y="153" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">서비스 계정: splunk (non-root 권장)</text>
+<rect x="170" y="174" width="412" height="60" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+<text x="376" y="197" font-size="15" font-weight="700" fill="#4338CA" text-anchor="middle">splunkd · Tier 1</text>
+<text x="376" y="219" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">메인 데몬 · 관리 포트 :8089</text>
+<path d="M376 234 L376 271" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#side291-indigo)"/>
+<rect x="289" y="239" width="174" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="376" y="254.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">자식 프로세스 기동</text>
+<rect x="64" y="271" width="466" height="86" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="297" y="294" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">splunk-supervisor · Tier 2</text>
+<text x="297" y="316" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">[teleport_supervisor] · 기동 및 감시</text>
+<text x="297" y="337" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">상태 검사 · 메트릭 · 자동 재시작</text>
+<rect x="550" y="263" width="210" height="94" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="655" y="285" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">manifest.yaml</text>
+<text x="655" y="306" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">etc/packages/</text>
+<text x="655" y="326" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">10.6 기능 조건 평가</text>
+<text x="655" y="343" font-size="11" font-weight="500" fill="#BE123C" text-anchor="middle">일반 운영 시 읽기 전용</text>
+<path d="M550 310 L530 310" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#side291-gray)"/>
+<path d="M297 357 L297 392" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#side291-amber)"/>
+<rect x="185" y="362" width="224" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="297" y="377.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">조건을 충족한 패키지 기동</text>
+<rect x="64" y="392" width="696" height="207" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="80" y="418" font-size="15" font-weight="700" fill="#047857" text-anchor="start">Tier 3 · 기능별 Sidecar (실행 예시)</text>
+<rect x="80" y="433" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="186" y="457" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">postgres</text>
+<text x="186" y="479" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">PostgreSQL 스토리지</text>
+<rect x="306" y="433" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="412" y="457" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">nascent / etcd</text>
+<text x="412" y="479" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">SHC 분산 상태 관리</text>
+<rect x="532" y="433" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="638" y="457" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">ipc_broker</text>
+<text x="638" y="479" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">서비스 주소 할당·탐색</text>
+<rect x="80" y="510" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="186" y="534" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">cmp-orchestrator</text>
+<text x="186" y="556" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">SPL2 검색 및 모듈</text>
+<rect x="306" y="510" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="412" y="534" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">splunk-spotlight</text>
+<text x="412" y="556" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">운영 메트릭 수집</text>
+<rect x="532" y="510" width="212" height="65" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="638" y="534" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">kvstore-pdl</text>
+<text x="638" y="556" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">KV Store 데이터 관리</text>
+<rect x="64" y="615" width="696" height="40" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="78" y="631" font-size="12" font-weight="700" fill="#BE123C" text-anchor="start">주의: 이름에 splunk가 없는 프로세스도 존재</text>
+<text x="78" y="647" font-size="11" font-weight="500" fill="#334155" text-anchor="start">pstree · 실행 계정 · 전체 리스너 · 패키지 경로로 확인</text>
+<rect x="812" y="100" width="380" height="572" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="828" y="126" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">2. Kubernetes Sidecar 패턴</text>
+<rect x="828" y="145" width="348" height="330" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1002" y="169" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">Pod · 동일 네트워크</text>
+<rect x="844" y="189" width="316" height="82" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+<text x="1002" y="216" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">업무 앱 컨테이너</text>
+<text x="1002" y="239" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Web / API App</text>
+<text x="1002" y="256" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">로그 파일 기록</text>
+<path d="M1002 271 L1002 329" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-start="url(#side291-gray)" marker-end="url(#side291-gray)"/>
+<rect x="905" y="285" width="194" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1002" y="302" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">공유 볼륨 (예: emptyDir)</text>
+<rect x="844" y="329" width="316" height="82" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="1002" y="353" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">로그 수집 Sidecar 컨테이너</text>
+<text x="1002" y="375" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Universal Forwarder (예시)</text>
+<text x="1002" y="394" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">공유 로그 파일 모니터링</text>
+<text x="1002" y="450" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">관리 주체: kubelet</text>
+<path d="M1002 475 L1002 510" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#side291-blue)"/>
+<rect x="910" y="478" width="184" height="25" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1002" y="494" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">UF → S2S :9997</text>
+<rect x="828" y="510" width="348" height="43" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="1002" y="536" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">중앙 Splunk Indexer</text>
+<rect x="828" y="570" width="348" height="85" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="842" y="591" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">개념 구분</text>
+<text x="842" y="612" font-size="12" font-weight="500" fill="#334155" text-anchor="start">K8s: 보조 컨테이너 단위 관리</text>
+<text x="842" y="633" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Splunk: Supervisor가 OS 프로세스 관리</text>
+</g></svg>
