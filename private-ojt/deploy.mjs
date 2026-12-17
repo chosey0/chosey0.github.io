@@ -42,9 +42,9 @@ const secure = res => {
 };
 const chapters = readdirSync('assets/posts/06-ojt').map(name=>'/posts/06-ojt/'+name+'/');
 const images = readdirSync('assets/images/ojt').map(name=>'/images/ojt/'+name);
-assert.equal(chapters.length,12);
+assert.ok(chapters.length>=12,'Original and revised chapters must be present');
 assert.ok(chapters.includes('/posts/06-ojt/revised-01/'),'Missing revised post');
-assert.equal(images.length,19);
+assert.ok(images.length>=19,'Original diagrams must be present');
 const paths=['/category/06-ojt/', ...chapters, ...images];
 let auth;
 for(let i=0; i<8; i++) {
@@ -123,5 +123,5 @@ assert.equal(rejected.status,401,'Tampered session accepted');
 const robots=await request('/robots.txt');
 assert.equal(robots.status,200);
 assert.match(await robots.text(),/Disallow: \/\s*$/);
-console.log('Verified live authorization for all 32 protected content paths, anonymous GET/HEAD denial, alternate paths, token and cookie rejection, and security headers.');
+console.log('Verified live authorization for all '+paths.length+' protected content paths, anonymous GET/HEAD denial, alternate paths, token and cookie rejection, and security headers.');
 console.log('Owner sharing token configured and verified.');
