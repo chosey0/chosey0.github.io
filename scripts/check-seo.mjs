@@ -168,7 +168,28 @@ console.log('Verified all seven Splunk Learning chapters and published learning 
 
 // Verify all navigation instances against the same published post collection.
 const expectedCounts = expectedCategoryCounts(publishedPaths);
-assert.deepEqual(JSON.parse(read('category-counts.json')).counts, expectedCounts, 'Incorrect category counts manifest');
+const manifest = JSON.parse(read('category-counts.json'));
+assert.deepEqual(manifest.counts, expectedCounts, 'Incorrect category counts manifest');
+const sections = [...learningHtml.matchAll(/<section\b[^>]*id="chapter-(\d+)"[^>]*>([\s\S]*?)<\/section>/g)];
+assert.equal(sections.length, expectedChapters.length);
+const lessons = [];
+for (const [, id, content] of sections) {
+  const chapterLinks = [...content.matchAll(/href="(\/posts\/00-splunk-learning\/[^"]+\/)"/g)].map(match => match[1]);
+  assert.equal(manifest.chapterCounts[Number(id)], chapterLinks.length, 'Incorrect count for chapter ' + id);
+  const label = chapterLinks.length ? chapterLinks.length + '편' : '준비 중';
+  assert.ok(content.includes('>' + label + '</p>'), 'Missing chapter status: ' + id);
+  for (const path of chapterLinks) {
+    const html = read(path.slice(1) + 'index.html');
+    const selected = [...html.matchAll(/<a\b[^>]*class="learning-sidebar-chapter"[^>]*>/g)]
+      .filter(([tag]) => tag.includes('aria-current="location"'));
+    assert.equal(selected.length, 2, 'Expected one selected chapter in each menu: ' + path);
+    assert.ok(selected.every(([tag]) => tag.includes('#chapter-' + id + '"')), 'Incorrect chapter: ' + path);
+  }
+  lessons.push(...chapterLinks);
+}
+assert.equal(lessons.length, expectedCounts['00-splunk-learning']);
+assert.equal(learningHtml.match(/class="start-learning"[^>]*href="([^"]+)"/)?.[1], lessons[0]);
+console.log('Verified lesson entry point, chapter counts and selected navigation links.');
 const categoryPages = Object.keys(expectedCounts).map(slug => '/category/' + slug + '/');
 const navPages = new Set(['/', '/about/', ...categoryPages, ...urls.map(url => new URL(url).pathname), ...expectedTags.keys()]);
 for (const pathname of navPages) verifyCategoryNavigation(read(pathname.slice(1) + 'index.html'), pathname, expectedCounts);

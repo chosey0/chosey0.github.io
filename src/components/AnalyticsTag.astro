@@ -33,7 +33,7 @@ const siteOrigin = site.url;
         save(deniedAtKey, String(deniedAt));
       }
       function start() {
-        if (started) return;
+        if (choice !== 'granted' || started) return;
         started = true;
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -100,22 +100,12 @@ const siteOrigin = site.url;
             }
           }
           updateStatus();
-          if (panel instanceof HTMLDialogElement) panel.close();
-          else panel.hidden = true;
+          panel.close();
           if (value === 'denied' && started) location.reload();
         }
         function show() {
           updateStatus();
-          if (panel instanceof HTMLDialogElement) {
-            if (!panel.open) panel.showModal();
-          } else {
-            panel.hidden = false;
-          }
-        }
-        if (!open) {
-          new ResizeObserver(() => {
-            document.documentElement.style.setProperty('--banner-height', panel.parentElement.offsetHeight + 'px');
-          }).observe(panel.parentElement);
+          if (!panel.open) panel.showModal();
         }
         open?.addEventListener('click', show);
         panel.addEventListener('cancel', event => { event.preventDefault(); });
@@ -127,6 +117,19 @@ const siteOrigin = site.url;
         // A denial remains in effect until the visitor explicitly grants consent.
         const canPrompt = choice !== 'granted' &&
           (choice !== 'denied' || Date.now() - deniedAt >= retryDelay);
+        function syncChoice() {
+          const saved = readSaved(key);
+          if (saved !== choice && (saved === 'granted' || saved === 'denied' || saved === null)) {
+            if (started && saved !== 'granted') {
+              window.gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            location.reload();
+          }
+        }
+        window.addEventListener('pageshow', event => { if (event.persisted) syncChoice(); });
+        window.addEventListener('storage', event => {
+          if (event.key === key || event.key === null) syncChoice();
+        });
         if (canPrompt && !/^\/privacy\/?$/.test(location.pathname)) show();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connectControls, { once: true });

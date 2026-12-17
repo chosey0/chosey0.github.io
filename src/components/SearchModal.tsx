@@ -44,7 +44,8 @@ export default function SearchModal() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault(); show();
+        event.preventDefault();
+        if (!document.querySelector('dialog[open]:not(.search-dialog)')) show();
       }
     };
     window.addEventListener('keydown', onKey);

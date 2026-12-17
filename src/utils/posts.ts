@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { groupBy, orderBy } from 'es-toolkit';
 import { categories, type CategorySlug } from '../constants/categories';
-import { learningCategory } from '../constants/learning';
+import { learningCategory, learningChapters } from '../constants/learning';
 import { tagKey, tagSlug, uniqueTags } from './tags';
 
 export type Post = CollectionEntry<'posts'>;
@@ -28,10 +28,16 @@ export async function groupPosts() {
   return categories.map(category => ({ ...category, posts: grouped[category.slug] ?? [] }));
 }
 // Count the same published collection for every page, regardless of its active category.
-export async function getCategoryCounts(): Promise<Record<string, number>> {
+export async function getNavigationCounts() {
   const counts: Record<string, number> = Object.fromEntries(categories.map(category => [category.slug, 0]));
-  for (const post of await getPosts()) counts[post.data.category] = (counts[post.data.category] ?? 0) + 1;
-  return counts;
+  const chapterCounts: Record<number, number> = Object.fromEntries(learningChapters.map(chapter => [chapter.number, 0]));
+  for (const { data } of await getPosts()) {
+    counts[data.category] = (counts[data.category] ?? 0) + 1;
+    if (data.category === learningCategory && data.chapter) {
+      chapterCounts[data.chapter] = (chapterCounts[data.chapter] ?? 0) + 1;
+    }
+  }
+  return { counts, chapterCounts };
 }
 export async function getPostsByCategory(slug: CategorySlug): Promise<Post[]> {
   return (await getPosts()).filter(post => post.data.category === slug);

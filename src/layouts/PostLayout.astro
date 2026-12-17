@@ -23,7 +23,7 @@ const index = lessons.findIndex(lesson => lesson.id === post.id);
 const previous = lessons[index - 1];
 const next = lessons[index + 1];
 ---
-<BaseLayout ogImage={postOgPath(post.id)} title={post.data.title} description={post.data.description} article={{ publishedAt: post.data.publishedAt, updatedAt: post.data.updatedAt, tags: post.data.tags, category: categoryFor(post.data.category).title }}>
+<BaseLayout learningChapter={post.data.category === learningCategory ? post.data.chapter : undefined} ogImage={postOgPath(post.id)} title={post.data.title} description={post.data.description} article={{ publishedAt: post.data.publishedAt, updatedAt: post.data.updatedAt, tags: post.data.tags, category: categoryFor(post.data.category).title }}>
   <Breadcrumbs category={post.data.category} chapter={post.data.chapter}/>
   <article data-pagefind-body>
     <header class="article-header">

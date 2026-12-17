@@ -1,8 +1,8 @@
 ---
 import CategoryLinks from './CategoryLinks';
-interface Props { pathname: string; counts: Record<string, number> }
-const { pathname, counts } = Astro.props;
+import type { CategoryLinksProps } from './CategoryLinks';
+type Props = Omit<CategoryLinksProps, 'navigationId' | 'onNavigate'>;
 ---
 <aside class="desktop-sidebar">
-  <CategoryLinks client:load pathname={pathname} counts={counts} navigationId="desktop"/>
+  <CategoryLinks client:load {...Astro.props} navigationId="desktop"/>
 </aside>

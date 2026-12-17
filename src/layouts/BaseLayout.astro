@@ -6,7 +6,7 @@ import AnalyticsTag from '../components/AnalyticsTag.astro';
 import { seo } from '../constants/seo';
 import DesktopSidebar from '../components/DesktopSidebar.astro';
 import { site } from '../constants/site';
-import { getCategoryCounts } from '../utils/posts';
+import { getNavigationCounts } from '../utils/posts';
 import { defaultOgPath, OG_WIDTH, OG_HEIGHT } from '../utils/og';
 import '../styles/global.css';
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   ogImage?: string;
+  learningChapter?: number;
   article?: { publishedAt: Date; updatedAt?: Date; tags: string[]; category: string };
 }
 const { title, description = site.description, noindex = false, article, ogImage = defaultOgPath } = Astro.props;
@@ -41,8 +42,7 @@ const structuredData = article ? {
   url: canonical, description, inLanguage: 'ko',
 } : undefined;
 const jsonLd = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c');
-const counts = await getCategoryCounts();
-const privacyPage = /^\/privacy\/?$/.test(pathname);
+const navigation = await getNavigationCounts();
 ---
 <!doctype html>
 <html lang="ko">
@@ -88,13 +88,12 @@ const privacyPage = /^\/privacy\/?$/.test(pathname);
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문 바로가기</a>
-    <Header pathname={pathname} counts={counts}/>
+    <Header pathname={pathname} navigation={navigation} learningChapter={Astro.props.learningChapter}/>
     <div class="site-grid">
-      <DesktopSidebar pathname={pathname} counts={counts}/>
-      <main id="main-content" class="reading-column"><slot/><Footer/>{privacyPage && <AnalyticsConsent/>}</main>
+      <DesktopSidebar pathname={pathname} navigation={navigation} learningChapter={Astro.props.learningChapter}/>
+      <main id="main-content" class="reading-column"><slot/><Footer/><AnalyticsConsent/></main>
       <aside class="right-column"><slot name="toc"/></aside>
     </div>
-    {!privacyPage && <AnalyticsConsent/>}
     <script is:inline define:vars={{ blogOrigin: new URL(site.url).origin }}>
       const originalLinkAttributes = new WeakMap();
 

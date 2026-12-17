@@ -3,12 +3,12 @@ import Sidebar from './Sidebar';
 import SearchModal from './SearchModal';
 import ThemeToggle from './ThemeToggle';
 import { site } from '../constants/site';
-interface Props { pathname: string; counts: Record<string, number> }
-const { pathname, counts } = Astro.props;
+import type { CategoryLinksProps } from './CategoryLinks';
+type Props = Omit<CategoryLinksProps, 'navigationId' | 'onNavigate'>;
 ---
 <header class="site-header">
   <div class="header-inner">
-    <div class="header-left"><Sidebar client:load pathname={pathname} counts={counts}/><a href="/" class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span> chosey0</a></div>
+    <div class="header-left"><Sidebar client:load {...Astro.props}/><a href="/" class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span> chosey0</a></div>
     <div class="header-actions">
       <SearchModal client:load />
       <ThemeToggle client:load />

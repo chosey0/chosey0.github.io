@@ -1,4 +1,5 @@
 ---
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { categories, type Category } from '../../constants/categories';
@@ -13,13 +14,67 @@ const chapters = learningChapters.map(chapter => ({ ...chapter,
   posts: posts.filter(post => post.data.chapter === chapter.number)
     .sort((a, b) => (a.data.section ?? 0) - (b.data.section ?? 0)),
 }));
+const firstLesson = chapters.find(chapter => chapter.posts.length)?.posts[0];
 ---
 <BaseLayout title={category.title} description={category.description} noindex={posts.length === 0}>
-  <section class="page-heading"><p class="eyebrow">Splunk Engineer</p><h1>{category.title}</h1><p>{category.description}</p><p>게시글 {posts.length}편</p></section>
+  <section class="page-heading">
+    <p class="eyebrow">Splunk Engineer</p>
+    <h1>{category.title}</h1>
+    <p>{category.description}</p>
+    {isLearning ? <div class="learning-overview">
+      <p>총 {chapters.length}개 챕터 · 게시글 {posts.length}편</p>
+      {firstLesson && <a class="start-learning" href={postUrl(firstLesson)}>
+        처음부터 학습하기 <ArrowRight size={16} aria-hidden="true"/>
+      </a>}
+    </div> : <p>게시글 {posts.length}편</p>}
+  </section>
   {isLearning ? <>
     {chapters.map(chapter => <section class:list={['learning-chapter', { 'is-upcoming': !chapter.posts.length }]} id={chapterId(chapter.number)} aria-labelledby={chapterId(chapter.number) + '-title'}>
       <h2 id={chapterId(chapter.number) + '-title'}>#{String(chapter.number).padStart(2, '0')}. {chapter.title}</h2>
-      {chapter.posts.length ? <ol class="learning-post-list">{chapter.posts.map(post => <li><a href={postUrl(post)}><span>{chapter.number}.{post.data.section}</span>{post.data.title}</a><p>{post.data.description}</p></li>)}</ol> : <p class="learning-empty">준비 중</p>}
+      {chapter.posts.length ? <>
+        <p class="chapter-count">{chapter.posts.length}편</p>
+        <ol class="learning-post-list">
+          {chapter.posts.map(post => <li>
+            <a href={postUrl(post)} aria-label={chapter.number + '.' + post.data.section + ' ' + post.data.title}>
+              <span>{chapter.number}.{post.data.section}</span>
+              <strong>{post.data.title}</strong>
+              <ChevronRight size={16} aria-hidden="true"/>
+              <p>{post.data.description}</p>
+            </a>
+          </li>)}
+        </ol>
+      </> : <p class="learning-empty">준비 중</p>}
     </section>)}
   </> : posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}
 </BaseLayout>
+
+<style>
+  .learning-overview {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 4px 16px; margin-top: 16px; font-size: .88rem;
+  }
+  .start-learning {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+    color: var(--accent); font-size: .94rem; font-weight: 650;
+  }
+  .start-learning:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .learning-chapter:not(.is-upcoming) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+    gap: 4px 12px; margin-top: 28px; padding-bottom: 8px;
+  }
+  .chapter-count { color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
+  .learning-post-list { grid-column: 1 / -1; }
+  .learning-post-list a {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline; gap: 5px 12px; padding: 16px 0; line-height: 1.5;
+  }
+  .learning-post-list strong { font-size: 1.03rem; font-weight: 650; }
+  .learning-post-list p { grid-column: 2 / -1; font-weight: 400; line-height: 1.7; }
+  .learning-post-list :global(svg) { align-self: center; color: var(--muted); }
+  .learning-post-list a:is(:hover, :focus-visible),
+  .learning-post-list a:is(:hover, :focus-visible) :global(svg) { color: var(--accent); }
+  @media (max-width: 580px) {
+    .learning-post-list a { column-gap: 8px; }
+    .learning-post-list p { grid-column: 1 / -1; }
+  }
+</style>
