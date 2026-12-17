@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="p22-title p22-desc">
+<title id="p22-title">Splunk Enterprise vs Splunk Cloud Platform 운영 책임 비교</title><desc id="p22-desc">자체 구축형(Self-Managed)과 관리형 SaaS 간 인프라·플랫폼·데이터 운영 책임 경계</desc>
+<defs><marker id="p22-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="p22-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="p22-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="p22-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="p22-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="p22-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="p22-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="618" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Enterprise vs Splunk Cloud Platform 운영 책임 비교</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">자체 구축형(Self-Managed)과 관리형 SaaS 간 인프라·플랫폼·데이터 운영 책임 경계</text>
+<rect x="718" y="97" width="202" height="28" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="819" y="115" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">고객 관리 영역</text>
+<rect x="932" y="97" width="204" height="28" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="1034" y="115" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">Splunk 관리 영역</text>
+<text x="64" y="150" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Enterprise — 자체 구축형</text>
+<text x="636" y="150" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Cloud Platform — SaaS</text>
+<rect x="64" y="164" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="185" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">데이터 활용 및 분석</text>
+<text x="79" y="204" font-size="12" font-weight="500" fill="#334155" text-anchor="start">SPL · 대시보드 · 알림 · RBAC</text>
+<rect x="636" y="164" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="651" y="185" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">데이터 활용 및 분석</text>
+<text x="651" y="204" font-size="12" font-weight="500" fill="#334155" text-anchor="start">SPL · 대시보드 · 알림 · RBAC</text>
+<rect x="64" y="232" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="253" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">데이터 수집 에이전트</text>
+<text x="79" y="272" font-size="12" font-weight="500" fill="#334155" text-anchor="start">고객 관리형 Forwarder UF/HF 및 수집 경로</text>
+<rect x="636" y="232" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="651" y="253" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">데이터 수집 에이전트</text>
+<text x="651" y="272" font-size="12" font-weight="500" fill="#334155" text-anchor="start">고객 관리형 Forwarder UF/HF 및 수집 경로</text>
+<rect x="64" y="300" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="321" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">앱 및 지식 객체 관리</text>
+<text x="79" y="340" font-size="12" font-weight="500" fill="#334155" text-anchor="start">SSH / .conf 직접 편집</text>
+<rect x="636" y="300" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="651" y="321" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">앱 및 지식 객체 관리</text>
+<text x="651" y="340" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Web UI / ACS API / 지원되는 App</text>
+<rect x="64" y="368" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="389" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">Splunk 클러스터 운영</text>
+<text x="79" y="408" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Indexer Cluster · SHC · 업그레이드</text>
+<rect x="636" y="368" width="500" height="56" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="651" y="389" font-size="14" font-weight="700" fill="#047857" text-anchor="start">Splunk 클러스터 운영</text>
+<text x="651" y="408" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Indexer Cluster · SHC · 업그레이드</text>
+<rect x="64" y="436" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="457" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">OS 패치 및 보안 유지보수</text>
+<text x="79" y="476" font-size="12" font-weight="500" fill="#334155" text-anchor="start">OS · 보안 패치 · 백업 정책</text>
+<rect x="636" y="436" width="500" height="56" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="651" y="457" font-size="14" font-weight="700" fill="#047857" text-anchor="start">OS 패치 및 보안 유지보수</text>
+<text x="651" y="476" font-size="12" font-weight="500" fill="#334155" text-anchor="start">OS · 보안 패치 · 백업 정책</text>
+<rect x="64" y="504" width="500" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="79" y="525" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">물리·클라우드 인프라</text>
+<text x="79" y="544" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서버 · 스토리지 · 네트워크 · 서비스 가용성</text>
+<rect x="636" y="504" width="500" height="56" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="651" y="525" font-size="14" font-weight="700" fill="#047857" text-anchor="start">물리·클라우드 인프라</text>
+<text x="651" y="544" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서버 · 스토리지 · 네트워크 · 서비스 가용성</text>
+<text x="600" y="584" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">개념적 책임 구분 — 고객 관리형 구성 요소와 실제 계약·기능 범위는 별도 확인</text>
+</g></svg>

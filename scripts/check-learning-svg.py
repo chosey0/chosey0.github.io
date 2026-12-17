@@ -1,0 +1,42 @@
+"""Validate standalone SVG assets referenced by the Splunk Learning series."""
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+NS = "{http://www.w3.org/2000/svg}"
+POSTS = ROOT / "src/content/posts/00-splunk-learning"
+expected = {
+    "ch01-1-2-splunk-products-fig01.svg": (1200, 680),
+    "ch01-1-2-splunk-products-fig02.svg": (1200, 620),
+    "ch01-1-3-splunk-data-flow-fig01.svg": (1200, 620),
+    "ch01-1-3-splunk-data-flow-fig02.svg": (1200, 600),
+    "ch01-1-4-splunk-environment-fig01.svg": (1200, 620),
+    "ch01-1-4-splunk-environment-fig02.svg": (1200, 660),
+}
+referenced = set()
+for post in sorted(POSTS.glob("*.md")):
+    content = post.read_text(encoding="utf-8")
+    for url in re.findall(r"!\[[^\]]*\]\((/images/splunk/[^)]+\.svg)\)", content):
+        path = ROOT / ("public" + url)
+        assert path.is_file(), f"{post.name}: missing {url}"
+        root = ET.parse(path).getroot()
+        assert root.tag == NS + "svg", f"{path.name}: invalid SVG namespace"
+        assert root.get("viewBox"), f"{path.name}: missing viewBox"
+        assert root.get("width") and root.get("height"), f"{path.name}: missing dimensions"
+        if path.name in expected:
+            width, height = expected[path.name]
+            assert root.get("viewBox") == f"0 0 {width} {height}", path.name
+            assert root.get("width") == str(width) and root.get("height") == str(height), path.name
+        ids = [el.get("id") for el in root.iter() if el.get("id")]
+        assert len(ids) == len(set(ids)), f"{path.name}: duplicate IDs"
+        markers = {el.get("id") for el in root.iter(NS + "marker")}
+        for el in root.iter():
+            for attr in ("marker-start", "marker-mid", "marker-end"):
+                if value := el.get(attr):
+                    match = re.fullmatch(r"url\(#([^()]+)\)", value)
+                    assert match and match.group(1) in markers, f"{path.name}: unresolved marker {value}"
+        referenced.add(path.name)
+        print(f"VALID {path.relative_to(ROOT)}")
+assert set(expected).issubset(referenced), f"Missing required references: {set(expected)-referenced}"
+print(f"Validated {len(referenced)} unique learning SVGs.")

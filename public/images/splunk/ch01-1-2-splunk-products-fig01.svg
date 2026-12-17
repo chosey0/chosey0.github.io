@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="p21-title p21-desc">
+<title id="p21-title">Splunk 제품군 계층 및 솔루션 연계 구조</title><desc id="p21-desc">코어 플랫폼(Enterprise · Cloud Platform)과 보안·IT 운영·관측성 솔루션의 역할 구분</desc>
+<defs><marker id="p21-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="p21-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="p21-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="p21-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="p21-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="p21-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="p21-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="678" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk 제품군 계층 및 솔루션 연계 구조</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">코어 플랫폼(Enterprise · Cloud Platform)과 보안·IT 운영·관측성 솔루션의 역할 구분</text>
+<rect x="48" y="114" width="772" height="112" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="140" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">보안 자동 대응 (독립 · 연계형)</text>
+<rect x="64" y="151" width="740" height="61" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="78" y="174" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Splunk SOAR</text>
+<text x="78" y="194" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Playbook 기반 초동 조치 자동화 · 방화벽/EDR API 연동</text>
+<path d="M234 226 V278" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#p21-amber)" marker-end="url(#p21-amber)"/>
+<rect x="250" y="239" width="306" height="26" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="403" y="256" font-size="12" font-weight="500" fill="#B45309" text-anchor="middle">Finding 전달 / 조치 결과 반영</text>
+<rect x="48" y="278" width="374" height="138" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="64" y="304" font-size="15" font-weight="700" fill="#BE123C" text-anchor="start">보안 프리미엄 솔루션 (SIEM)</text>
+<rect x="64" y="316" width="342" height="84" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<text x="78" y="339" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Enterprise Security (ES)</text>
+<text x="78" y="359" font-size="12" font-weight="500" fill="#334155" text-anchor="start">위험 기반 탐지(RBA) · 상관 분석</text>
+<text x="78" y="376" font-size="12" font-weight="500" fill="#334155" text-anchor="start">CIM 기반 데이터 정규화</text>
+<rect x="446" y="278" width="374" height="138" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="462" y="304" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">IT 운영 프리미엄 솔루션 (AIOps)</text>
+<rect x="462" y="316" width="342" height="84" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="476" y="339" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Splunk ITSI</text>
+<text x="476" y="359" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서비스 단위 KPI · Glass Table</text>
+<text x="476" y="376" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Episode Review · 이벤트 집계</text>
+<path d="M235 460 V416" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p21-green)"/>
+<path d="M633 460 V416" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p21-green)"/>
+<rect x="345" y="426" width="176" height="25" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="433" y="442.5" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">코어 플랫폼 기반</text>
+<rect x="48" y="460" width="772" height="172" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="64" y="486" font-size="15" font-weight="700" fill="#047857" text-anchor="start">코어 데이터 플랫폼 (Core Platform)</text>
+<rect x="64" y="500" width="354" height="112" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="78" y="523" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Enterprise</text>
+<text x="78" y="543" font-size="12" font-weight="500" fill="#334155" text-anchor="start">온프레미스 · 자체 클라우드 VM</text>
+<text x="78" y="560" font-size="12" font-weight="500" fill="#334155" text-anchor="start">직접 운영 · 세밀한 설정 제어</text>
+<text x="78" y="577" font-size="12" font-weight="500" fill="#334155" text-anchor="start">폐쇄망 구축 가능(조건 확인)</text>
+<rect x="446" y="500" width="358" height="112" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="460" y="523" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Cloud Platform</text>
+<text x="460" y="543" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Splunk 관리형 SaaS</text>
+<text x="460" y="560" font-size="12" font-weight="500" fill="#334155" text-anchor="start">인프라·클러스터 운영 부담 감소</text>
+<text x="460" y="577" font-size="12" font-weight="500" fill="#334155" text-anchor="start">고객의 수집·권한 관리는 별도</text>
+<rect x="868" y="114" width="284" height="518" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="884" y="140" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">독립 SaaS 관측성</text>
+<rect x="884" y="151" width="252" height="78" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="898" y="174" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Observability Cloud</text>
+<text x="898" y="194" font-size="12" font-weight="500" fill="#334155" text-anchor="start">OpenTelemetry 기반 관측성</text>
+<rect x="884" y="245" width="252" height="77" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="898" y="268" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">Infrastructure Monitoring</text>
+<text x="898" y="288" font-size="12" font-weight="500" fill="#334155" text-anchor="start">호스트 · K8s 메트릭</text>
+<rect x="884" y="334" width="252" height="77" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="898" y="357" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">APM (분산 트레이싱)</text>
+<text x="898" y="377" font-size="12" font-weight="500" fill="#334155" text-anchor="start">수집된 스팬 기반 병목 추적</text>
+<rect x="884" y="423" width="252" height="77" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="898" y="446" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">RUM &amp; Synthetics</text>
+<text x="898" y="466" font-size="12" font-weight="500" fill="#334155" text-anchor="start">사용자 체감 성능 · 가용성</text>
+<rect x="884" y="512" width="252" height="101" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="898" y="535" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">Log Observer Connect</text>
+<text x="898" y="555" font-size="12" font-weight="500" fill="#334155" text-anchor="start">코어 플랫폼 로그 연계 조회</text>
+<text x="898" y="572" font-size="12" font-weight="500" fill="#334155" text-anchor="start">연결 및 권한 설정 필요</text>
+<path d="M820 558 H868" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-start="url(#p21-blue)" marker-end="url(#p21-blue)"/>
+<rect x="823" y="511" width="42" height="37" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="844" y="526.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">로그</text>
+<text x="844" y="539.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">연계</text>
+</g></svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="p41-title p41-desc">
+<title id="p41-title">Splunk Web 기본 사용 환경과 App · Knowledge Object · Role 관계</title><desc id="p41-desc">사용자 권한과 App 작업 공간, 지식 객체 공유 범위 및 인덱스 접근의 관계</desc>
+<defs><marker id="p41-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="p41-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="p41-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="p41-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="p41-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="p41-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="p41-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="618" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Web 기본 사용 환경과 App · Knowledge Object · Role 관계</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">사용자 권한과 App 작업 공간, 지식 객체 공유 범위 및 인덱스 접근의 관계</text>
+<rect x="48" y="104" width="282" height="428" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="130" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">1. 사용자 및 기본 Role (RBAC)</text>
+<rect x="64" y="152" width="250" height="100" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="78" y="175" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">admin</text>
+<text x="78" y="195" font-size="12" font-weight="500" fill="#334155" text-anchor="start">시스템 설정 · Index 관리</text>
+<text x="78" y="212" font-size="12" font-weight="500" fill="#334155" text-anchor="start">사용자 및 Role 관리</text>
+<rect x="64" y="268" width="250" height="100" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="78" y="291" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">power</text>
+<text x="78" y="311" font-size="12" font-weight="500" fill="#334155" text-anchor="start">공유 지식 객체 관리</text>
+<text x="78" y="328" font-size="12" font-weight="500" fill="#334155" text-anchor="start">예약 검색 등 추가 기능</text>
+<rect x="64" y="384" width="250" height="100" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="78" y="407" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">user</text>
+<text x="78" y="427" font-size="12" font-weight="500" fill="#334155" text-anchor="start">허용된 Index 검색</text>
+<text x="78" y="444" font-size="12" font-weight="500" fill="#334155" text-anchor="start">개인 분석 객체 생성</text>
+<rect x="396" y="104" width="448" height="428" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="412" y="130" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">2. Splunk Web &amp; App 작업 공간 (:8000)</text>
+<rect x="412" y="151" width="416" height="100" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="426" y="174" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">App: Search &amp; Reporting (기본)</text>
+<rect x="424" y="201" width="92" height="28" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="470" y="218.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">검색(SPL)</text>
+<rect x="524" y="201" width="92" height="28" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="570" y="218.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Reports</text>
+<rect x="624" y="201" width="92" height="28" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="670" y="218.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Alerts</text>
+<rect x="724" y="201" width="92" height="28" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="770" y="218.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Dashboards</text>
+<rect x="412" y="268" width="416" height="82" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="426" y="291" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">App: 보안 / 인프라 전용 App</text>
+<rect x="424" y="307" width="181" height="27" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="514.5" y="324.5" font-size="12" font-weight="500" fill="#4338CA" text-anchor="middle">전용 대시보드</text>
+<rect x="618" y="307" width="198" height="27" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="717" y="324.5" font-size="12" font-weight="500" fill="#4338CA" text-anchor="middle">Add-on(TA) 설정</text>
+<rect x="412" y="367" width="416" height="145" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="428" y="393" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">Knowledge Objects (재사용 분석 자산)</text>
+<rect x="424" y="410" width="125" height="30" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="486.5" y="429" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">Private (본인)</text>
+<rect x="557" y="410" width="125" height="30" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="619.5" y="429" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">App (공유)</text>
+<rect x="690" y="410" width="125" height="30" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="752.5" y="429" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">Global (전역)</text>
+<text x="426" y="475" font-size="12" font-weight="500" fill="#334155" text-anchor="start">공유 범위와 읽기·쓰기 권한을 함께 적용</text>
+<rect x="910" y="104" width="242" height="428" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="926" y="130" font-size="15" font-weight="700" fill="#047857" text-anchor="start">3. 저장소 (Indexes)</text>
+<rect x="926" y="152" width="210" height="100" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="940" y="175" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">index=web_idx</text>
+<text x="940" y="195" font-size="12" font-weight="500" fill="#334155" text-anchor="start">웹 접근·오류 이벤트</text>
+<rect x="926" y="268" width="210" height="100" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="940" y="291" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">index=sec_idx</text>
+<text x="940" y="311" font-size="12" font-weight="500" fill="#334155" text-anchor="start">방화벽·인증 이벤트</text>
+<rect x="926" y="384" width="210" height="100" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="940" y="407" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">index=_internal</text>
+<text x="940" y="427" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Splunk 자체 운영 로그</text>
+<path d="M330 318 H396" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p41-amber)"/>
+<path d="M844 318 H910" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#p41-indigo)" marker-end="url(#p41-indigo)"/>
+<rect x="333" y="263" width="60" height="40" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="363" y="280" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">권한</text>
+<text x="363" y="293" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">공유 범위</text>
+<rect x="847" y="263" width="60" height="40" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="877" y="280" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">허용</text>
+<text x="877" y="293" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Index 질의</text>
+<rect x="48" y="550" width="1104" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="600" y="573" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Role은 Capability와 Index 접근을 제어하며, App 컨텍스트와 객체 권한은 분석 자산 사용 범위에 영향을 준다.</text>
+</g></svg>

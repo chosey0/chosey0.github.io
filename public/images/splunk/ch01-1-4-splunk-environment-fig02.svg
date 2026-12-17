@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="p42-title p42-desc">
+<title id="p42-title">Splunk 단일 이벤트 해부도: 대표 기본·내부 필드 6종</title><desc id="p42-desc">기본 메타데이터 3종과 내부 핵심 필드 3종 — index 등 다른 기본 필드도 존재한다.</desc>
+<defs><marker id="p42-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="p42-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="p42-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="p42-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="p42-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="p42-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="p42-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="658" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk 단일 이벤트 해부도: 대표 기본·내부 필드 6종</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">기본 메타데이터 3종과 내부 핵심 필드 3종 — index 등 다른 기본 필드도 존재한다.</text>
+<rect x="64" y="104" width="344" height="116" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="80" y="130" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">host</text>
+<text x="80" y="158" font-size="12" font-weight="500" fill="#334155" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">web-01.example.com</text>
+<text x="80" y="188" font-size="12" font-weight="500" fill="#334155" text-anchor="start">설정으로 식별되는 데이터 원천</text>
+<path d="M236 220 V268" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-blue)"/>
+<rect x="428" y="104" width="344" height="116" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="444" y="130" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">source</text>
+<text x="444" y="158" font-size="12" font-weight="500" fill="#334155" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">/var/log/nginx/access.log</text>
+<text x="444" y="188" font-size="12" font-weight="500" fill="#334155" text-anchor="start">수집된 파일 경로 또는 입력 출처</text>
+<path d="M600 220 V268" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-blue)"/>
+<rect x="792" y="104" width="344" height="116" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="808" y="130" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">sourcetype</text>
+<text x="808" y="158" font-size="12" font-weight="500" fill="#334155" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">lab:nginx:access</text>
+<text x="808" y="188" font-size="12" font-weight="500" fill="#334155" text-anchor="start">포맷 분류와 파싱 규칙 연결 키</text>
+<path d="M964 220 V268" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-blue)"/>
+<rect x="520" y="230" width="160" height="26" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="600" y="247" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">메타데이터 부착</text>
+<rect x="64" y="268" width="1072" height="88" rx="10" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
+<text x="80" y="293" font-size="14" font-weight="700" fill="#E2E8F0" text-anchor="start">인덱싱된 단일 Event (_raw)</text>
+<text x="80" y="329" font-size="13" font-weight="500" font-family="'JetBrains Mono', 'Fira Code', monospace" fill="#F8FAFC"><tspan>203.0.113.14 - - </tspan><tspan fill="#FDE68A">[17/Dec/2026:14:15:02 +0900]</tspan><tspan> &quot;POST /api/v1/checkout HTTP/1.1&quot; 503 412 1.842</tspan></text>
+<rect x="64" y="404" width="344" height="132" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="80" y="431" font-size="15" font-weight="700" fill="#047857" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">_raw</text>
+<text x="80" y="461" font-size="12" font-weight="500" fill="#334155" text-anchor="start">저장된 이벤트 텍스트</text>
+<text x="80" y="491" font-size="12" font-weight="500" fill="#334155" text-anchor="start">검색 시 필드 추출(rex 등)의 대상</text>
+<rect x="428" y="404" width="344" height="132" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="444" y="431" font-size="15" font-weight="700" fill="#047857" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">_time</text>
+<text x="444" y="461" font-size="12" font-weight="500" fill="#334155" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">2026-12-17 14:15:02 +0900</text>
+<text x="444" y="491" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이벤트 시각 · 검색 시간 범위 기준</text>
+<rect x="792" y="404" width="344" height="132" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="808" y="431" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">_indextime</text>
+<text x="808" y="461" font-size="12" font-weight="500" fill="#334155" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">2026-12-17 14:15:04 +0900</text>
+<text x="808" y="491" font-size="12" font-weight="500" fill="#334155" text-anchor="start">인덱싱 시각 · Epoch 초 기반</text>
+<path d="M236 356 V404" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-green)"/>
+<path d="M346 356 V376 H600 V404" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-amber)"/>
+<path d="M964 356 V404" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p42-indigo)"/>
+<rect x="64" y="564" width="528" height="60" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="80" y="587" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">수집 지연 진단</text>
+<text x="80" y="608" font-size="12" font-weight="500" fill="#334155" text-anchor="start">_indextime − _time이 크면 수집·전송 지연 등 조사</text>
+<rect x="608" y="564" width="528" height="60" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="624" y="587" font-size="14" font-weight="700" fill="#B45309" text-anchor="start">타임존 / OS 시계 진단</text>
+<text x="624" y="608" font-size="12" font-weight="500" fill="#334155" text-anchor="start">약 9시간 차이 → TZ 해석 및 NTP 상태 확인</text>
+</g></svg>

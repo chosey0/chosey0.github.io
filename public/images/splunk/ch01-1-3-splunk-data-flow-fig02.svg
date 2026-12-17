@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="p32-title p32-desc">
+<title id="p32-title">Index-time 확정 항목 vs Search-time 동적 해석 (Schema-on-Read)</title><desc id="p32-desc">저장 시점에 확정되는 구조와 검색 시점에 유연하게 재해석되는 분석 요소의 경계</desc>
+<defs><marker id="p32-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="p32-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="p32-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="p32-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="p32-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="p32-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="p32-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="598" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Index-time 확정 항목 vs Search-time 동적 해석 (Schema-on-Read)</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">저장 시점에 확정되는 구조와 검색 시점에 유연하게 재해석되는 분석 요소의 경계</text>
+<rect x="48" y="94" width="1104" height="60" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+<text x="64" y="114" font-size="12" font-weight="700" fill="#E2E8F0" text-anchor="start">예시 원본 로그</text>
+<text x="64" y="139" font-size="13" font-weight="500" fill="#F8FAFC" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">203.0.113.14 - - [17/Dec/2026:14:15:02 +0900] &quot;POST /api/v1/checkout HTTP/1.1&quot; 503 412 1.842</text>
+<rect x="48" y="178" width="528" height="324" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="64" y="204" font-size="15" font-weight="700" fill="#047857" text-anchor="start">Index-time (저장 시점 확정)</text>
+<rect x="624" y="178" width="528" height="324" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="640" y="204" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">Search-time (검색 시점 해석)</text>
+<rect x="64" y="216" width="272" height="27" rx="7" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<text x="200" y="233.5" font-size="12" font-weight="500" fill="#BE123C" text-anchor="middle">기존 인덱싱 결과 자동 수정 불가</text>
+<rect x="640" y="216" width="292" height="27" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="786" y="233.5" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">새 검색에서 추출 규칙 적용 가능</text>
+<rect x="64" y="251" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="78" y="270" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">이벤트 경계 확정</text>
+<text x="78" y="289" font-size="12" font-weight="500" fill="#334155" text-anchor="start">한 줄 또는 멀티라인을 하나의 이벤트로 분리</text>
+<rect x="64" y="310" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="78" y="329" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">타임스탬프 확정</text>
+<text x="78" y="348" font-size="12" font-weight="500" fill="#334155" text-anchor="start">_time = 2026-12-17 14:15:02 +0900</text>
+<rect x="64" y="369" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="78" y="388" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">기본 메타데이터와 저장 텍스트</text>
+<text x="78" y="407" font-size="12" font-weight="500" fill="#334155" text-anchor="start">host · source · sourcetype · _raw</text>
+<rect x="64" y="428" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="78" y="447" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">저장 전 필요한 변환</text>
+<text x="78" y="466" font-size="12" font-weight="500" fill="#334155" text-anchor="start">마스킹 · 폐기 · 인덱스 라우팅</text>
+<rect x="640" y="251" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="654" y="270" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">동적 필드 추출</text>
+<text x="654" y="289" font-size="12" font-weight="500" fill="#334155" text-anchor="start">status=503 · http_method=POST · uri_path</text>
+<rect x="640" y="310" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="654" y="329" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">필드 별칭과 계산 필드</text>
+<text x="654" y="348" font-size="12" font-weight="500" fill="#334155" text-anchor="start">resp_ms = response_time * 1000</text>
+<rect x="640" y="369" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="654" y="388" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">외부 데이터 보강 (Lookup)</text>
+<text x="654" y="407" font-size="12" font-weight="500" fill="#334155" text-anchor="start">503 → Service Unavailable</text>
+<rect x="640" y="428" width="496" height="52" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="654" y="447" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">포맷 변경 대응</text>
+<text x="654" y="466" font-size="12" font-weight="500" fill="#334155" text-anchor="start">trace_id 추가 후 추출·파싱 규칙 점검</text>
+<path d="M576 339 H624" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#p32-green)"/>
+<rect x="579" y="293" width="42" height="38" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="600" y="308.5" font-size="10" font-weight="500" fill="#047857" text-anchor="middle">저장</text>
+<text x="600" y="321.5" font-size="10" font-weight="500" fill="#047857" text-anchor="middle">이벤트</text>
+<rect x="48" y="526" width="1104" height="42" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="600" y="551" font-size="13" font-weight="500" fill="#334155" text-anchor="middle">설계 원칙: 저장 전 필수 처리는 Index-time에, 유연한 필드 해석은 Search-time에 배치한다.</text>
+</g></svg>

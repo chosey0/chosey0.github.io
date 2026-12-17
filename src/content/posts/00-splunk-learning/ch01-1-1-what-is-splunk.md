@@ -1,12 +1,12 @@
 ---
 title: "[Splunk 1.1] Splunk란 무엇인가?"
 description: "현대 IT 인프라에서 발생하는 머신 데이터의 특징과 Splunk의 등장 목적, 기존 로그 관리 방식과의 구조적 차이를 정리한다."
-publishedAt: "2026-12-17T10:41:35+09:00"
+publishedAt: "2026-12-17T10:55:47+09:00"
 category: 00-splunk-learning
 chapter: 1
 section: 1
 tags: ["Splunk", "MachineData", "LogManagement", "SchemaOnRead", "ITOperations"]
-draft: true
+draft: false
 ---
 
 ## 개요
@@ -142,8 +142,8 @@ Splunk는 강력한 머신 데이터 플랫폼이지만 모든 워크로드를 �
 Splunk는 여러 인프라에 흩어져 발생하는 머신 데이터를 수집·색인하고, `Schema-on-Read` 방식으로 유연하게 검색·분석한다. 단순한 로그 보관을 넘어 IT 운영, 보안 관제, 서비스 분석을 시계열 데이터에 기반하여 수행할 수 있는 플랫폼이라는 점을 이해하는 것이 Splunk 학습의 출발점이다. 다음 편에서는 Splunk 플랫폼이 실제로 어떤 제품군과 솔루션으로 확장되는지 살펴본다.
 
 - **이전 편:** 시리즈 첫 번째 글
-- **다음 편:** `[Splunk 1.2] Splunk 제품군 및 주요 솔루션` (작성 예정)
-- **관련 글:** `[Splunk 1.3] Splunk 데이터 처리 흐름` (작성 예정)
+- **다음 편:** [[Splunk 1.2] Splunk 제품군 및 주요 솔루션](/posts/00-splunk-learning/ch01-1-2-splunk-products-and-solutions/)
+- **관련 글:** [[Splunk 1.3] Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
 
 ## 참고 자료
 
