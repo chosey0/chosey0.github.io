@@ -78,7 +78,20 @@ for(const path of paths){
   const body=await allowed.text();
   assert.ok(body.length>100,'Empty protected content');
   if(path.endsWith('.svg')) assert.match(body,/<svg\b/i);
-  else assert.match(body,/<html\b/i);
+  else {
+    assert.match(body,/<html\b/i);
+    assert.match(body,/class="topbar"/,'Missing shared UI');
+    assert.doesNotMatch(body,/<script\b/i,'Unexpected script on protected content page');
+    if(path==='/category/06-ojt/'){
+      const cardLinks=[...body.matchAll(/class="chapter-card" href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(cardLinks,[...chapters].sort().reverse(),'Incorrect latest-first chapter cards');
+    } else {
+      assert.match(body,/class="article-head"/);
+      assert.match(body,/class="toc-side"/);
+      assert.match(body,/class="pager"/);
+      for(const [,id] of body.matchAll(/href="#(section-\d+)"/g)) assert.ok(body.includes('id="'+id+'"'),'Broken TOC link');
+    }
+  }
 }
 for(const path of ['/category/06-ojt/index.html',chapters[0]+'index.html',images[0]+'?cachebust=1']){
   const anonymous=await request(path);

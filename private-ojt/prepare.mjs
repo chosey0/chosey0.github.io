@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, exis
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { escape, indexPage, articlePage } from './ui.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here,'..');
 const content = join(here,'content');
@@ -22,30 +23,49 @@ if (args[0] === '--recover') {
   for(const p of [...postPaths,...imagePaths]) write(join(content,p.startsWith('src/')?'posts':'images',p.split('/').at(-1)),git('show',args[1]+':'+p));
 } else if (args.length) throw Error('Unknown option');
 if(existsSync(assets)) throw Error('Remove or move the old private build directory before regenerating.');
-const escape = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chapters=readdirSync(chapterDir).filter(x=>/^\d+-[\w-]+\.md$/.test(x)).sort().reverse().map(name=>{
+const chapters=readdirSync(chapterDir).filter(x=>/^\d+-[\w-]+\.md$/.test(x)).map(name=>{
   const source=readFileSync(join(chapterDir,name),'utf8');
   const match=/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source);
   if(!match)throw Error('Missing metadata: '+name);
-  const title=JSON.parse(/^title:\s*(.+)$/m.exec(match[1])[1]);
+  const meta=key=>{const found=match[1].split(/\r?\n/).find(line=>line.startsWith(key+':'));return found?JSON.parse(found.slice(key.length+1).trim()):undefined;};
+  const title=meta('title');
   const id=name.slice(0,-3);
-  return {title,id,body:match[2]};
-});
-if(!chapters.length)throw Error('No chapters found');
-const css=':root{color-scheme:light dark}body{font:16px/1.75 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.2rem}h1,h2,h3{line-height:1.35}a{color:#16836a}pre{overflow:auto;padding:1rem;background:#182539;color:#f1f5f9;border-radius:8px}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{padding:.5rem;border:1px solid #8994a2}nav{border-bottom:1px solid #8994a2;padding-bottom:1rem}li{margin:.5rem 0}';
-const page=(title,body)=>'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>'+escape(title)+'</title><style>'+css+'</style></head><body><nav><a href="/category/06-ojt/">OJT</a></nav><main><h1>'+escape(title)+'</h1>'+body+'</main></body></html>';
+  const number=Number(id.split('-')[0]);
+  const label=String(number).padStart(2,'0');
+  const description=meta('description'),publishedAt=meta('publishedAt'),updatedAt=meta('updatedAt'),tags=meta('tags');
+  if(typeof title!=='string'||!title.startsWith('[OJT '+label+'] ')||typeof description!=='string'||!Number.isFinite(Date.parse(publishedAt))||!Array.isArray(tags)||tags.some(t=>typeof t!=='string'))throw Error('Invalid chapter metadata: '+name);
+  return {title,id,number,label,shortTitle:title.replace(/^\[OJT \d+\] /,''),description,publishedAt,updatedAt,tags,body:match[2]};
+}).sort((a,b)=>b.number-a.number);
+if(!chapters.length||new Set(chapters.map(c=>c.number)).size!==chapters.length)throw Error('Missing or duplicate chapters');
 const known=new Set(chapters.map(c=>c.id));
 const images=readdirSync(imageDir).filter(x=>/^[\w-]+\.svg$/.test(x));
 const imageNames=new Set(images);
 for(const c of chapters){
   for(const match of c.body.matchAll(/\]\(\/posts\/06-ojt\/([^/)]+)\/\)/g)) if(!known.has(match[1]))throw Error('Broken chapter link: '+match[1]);
   for(const match of c.body.matchAll(/\]\(\/images\/ojt\/([^/)]+)\)/g)) if(!imageNames.has(match[1]))throw Error('Missing image: '+match[1]);
-  // The input is trusted owner-authored Markdown; never accept visitor HTML.
-  const renderer = new marked.Renderer();
-  renderer.html = token => escape(token.text);
-  write(join(assets,'posts','06-ojt',c.id,'index.html'),page(c.title,marked.parse(c.body,{renderer})));
+  // Render Markdown without visitor-controlled HTML or client-side dependencies.
+  const toc=[];
+  const renderer=new marked.Renderer();
+  const baseTable=renderer.table, baseParagraph=renderer.paragraph;
+  renderer.html=token=>escape(token.text);
+  renderer.heading=function(token){
+    const id='section-'+(toc.length+1);
+    toc.push({id,depth:token.depth,text:token.text.replace(/`|\*\*/g,'')});
+    return '<h'+token.depth+' id="'+id+'">'+this.parser.parseInline(token.tokens)+'</h'+token.depth+'>\n';
+  };
+  renderer.code=function(token){
+    const language=(token.lang||'text').trim().split(/\s+/)[0];
+    return '<div class="code-block"><div class="code-label">'+escape(language.toUpperCase())+'</div><pre tabindex="0"><code>'+escape(token.text)+'</code></pre></div>\n';
+  };
+  renderer.table=function(token){return '<div class="table-scroll" tabindex="0" role="region" aria-label="표">'+baseTable.call(this,token)+'</div>\n';};
+  renderer.paragraph=function(token){
+    const p=baseParagraph.call(this,token);
+    return /^\*\*기본 절차/.test(token.raw)?'<div class="procedure">'+p+'</div>':p;
+  };
+  const html=marked.parse(c.body,{renderer});
+  write(join(assets,'posts','06-ojt',c.id,'index.html'),articlePage(c,chapters,html,toc));
 }
-write(join(assets,'category','06-ojt','index.html'),page('OJT', '<ol>'+chapters.map(c=>'<li><a href="/posts/06-ojt/'+c.id+'/">'+escape(c.title)+'</a></li>').join('')+'</ol>'));
+write(join(assets,'category','06-ojt','index.html'),indexPage(chapters,images.length));
 mkdirSync(join(assets,'images','ojt'),{recursive:true});
 for(const name of images)copyFileSync(join(imageDir,name),join(assets,'images','ojt',name));
 console.log('Prepared '+chapters.length+' private chapters and '+images.length+' private SVGs.');

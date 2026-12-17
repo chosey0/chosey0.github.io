@@ -41,6 +41,10 @@ wrangler secret put OJT_TOKEN_SHA256
 
 Paste the hash (second line) at the secret prompt. Do not place either value in source files, shell arguments, logs, or public messages. The sharing link uses the actual deployed HTTPS Worker origin followed by `/#token=<FIRST_LINE_TOKEN>`. The fragment is exchanged via a same-origin POST for a signed HttpOnly session cookie valid for 24 hours. The browser removes the fragment. All content and diagrams require a valid session. Rotating the token hash invalidates previous links and sessions. Share the link only through trusted channels.
 
+## UI layout
+
+The private UI uses a self-contained, responsive documentation layout in `ui.mjs`. The overview lists chapters newest-first; the sidebar and previous/next links follow learning order. Article headings generate a table of contents, code blocks show language labels, and tables scroll on narrow screens. The palette follows the public blog's green accent and the browser's light/dark preference. No external fonts, analytics, or authenticated-page JavaScript are needed. The unauthenticated login uses the same visual style without exposing protected article information.
+
 ## 3. Verify before sharing
 
 Run the included local unit tests (`npm test`). After deployment, verify with a separate browser profile and with direct HTTP requests: anonymous article, category, SVG and HEAD requests return 401 (root and category may return only a generic login page); a valid link reveals the private category with all expected chapters and images; tampered tokens and cookies fail; responses include no-store and noindex headers; changing the hash invalidates the old session. Check the public GitHub Pages sitemap, old OJT pages, images, and OG URLs are absent. No public analytics or search index is used in the private site. Inspect the Cloudflare deployment configuration to ensure every route executes the Worker.

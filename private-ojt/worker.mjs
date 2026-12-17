@@ -1,3 +1,4 @@
+import { loginPage } from './ui.mjs';
 // Server-side bearer-link exchange and per-request access control.
 // OJT_TOKEN_SHA256 must be the lowercase SHA-256 of a random 32-byte base64url token.
 const enc = new TextEncoder();
@@ -44,7 +45,7 @@ function denied(status = 401) {
 }
 function login() {
   const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
-  const html = '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Restricted access</title><style>body{font-family:system-ui,sans-serif;max-width:35rem;margin:12vh auto;padding:1rem;color:#172b42}p{line-height:1.7}</style><h1>제한된 페이지</h1><p id="status">유효한 비밀 링크가 필요합니다.</p><script nonce="' + nonce + '">(async()=>{const p=new URLSearchParams(location.hash.slice(1));const t=p.get("token");history.replaceState(null,"",location.pathname);if(!t)return;const s=document.getElementById("status");s.textContent="접근 권한 확인 중";try{const r=await fetch("/_access",{method:"POST",headers:{"Content-Type":"text/plain"},body:t,credentials:"same-origin",cache:"no-store"});if(r.ok){location.replace("/category/06-ojt/");return;}}catch{}s.textContent="유효하지 않거나 만료된 링크입니다.";})();</script></html>';
+  const html = loginPage(nonce);
   return protect(new Response(html,{status:401,headers:{'Content-Type':'text/html; charset=utf-8'}}),nonce);
 }
 export default {

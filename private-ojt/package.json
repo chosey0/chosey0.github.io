@@ -10,7 +10,7 @@
   },
   "scripts": {
     "prepare-content": "node prepare.mjs",
-    "test": "node --test worker.test.mjs",
+    "test": "node --test worker.test.mjs ui.test.mjs",
     "deploy": "node deploy.mjs"
   },
   "devDependencies": {
