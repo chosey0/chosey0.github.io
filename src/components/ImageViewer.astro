@@ -227,7 +227,7 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
     margin: auto;
     width: calc(100% - 40px);
     height: calc(100dvh - 40px);
-    max-width: none;
+    max-width: clamp(1240px, 90%, 1440px);
     max-height: none;
     padding: 0;
     border-radius: 12px;
@@ -248,7 +248,7 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
   .zoomed { cursor: grab; }
   .zoomed:active { cursor: grabbing; }
   @media (max-width: 640px), (max-height: 480px) {
-    .image-viewer { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .image-viewer { width: 100%; max-width: none; height: 100dvh; border: 0; border-radius: 0; }
     .controls { justify-content: space-between; gap: 0; padding: 4px; }
     .caption { display: none; }
   }
