@@ -13,7 +13,7 @@ draft: false
 
 분산 검색 환경에서 수집 대상 서버가 수백 대로 늘어나고 Indexer와 Search Head가 클러스터로 확장되면 중앙 설정 배포, 데이터 복제 조율, 라이선스 관리와 상태 점검이 필요해진다. 각 데이터 처리 노드에 개별 접속해 설정을 수정하는 방식은 누락과 설정 불일치의 위험을 높인다.
 
-이 글에서는 분산 환경의 제어 계층(Control Plane)을 구성하는 **관리 서버 5종(Deployment Server, Cluster Manager, Deployer, License Manager, Monitoring Console)**의 역할과 통신 구조, 배포 절차, 노드 조합 및 장애 영향을 살펴본다.
+이 글에서는 분산 환경의 제어 계층(Control Plane)을 구성하는 <strong>관리 서버 5종(Deployment Server, Cluster Manager, Deployer, License Manager, Monitoring Console)</strong>의 역할과 통신 구조, 배포 절차, 노드 조합 및 장애 영향을 살펴본다.
 
 Splunk Enterprise 10.x, 특히 10.6 문서를 중심으로 설명한다. 10.0부터 Deployment Server는 **Agent Management**, Deployment Client는 **Agent**라는 명칭으로 변경되었다. 기존 CLI와 설정 파일에는 종전 용어가 남아 있으므로 이 글에서는 실무에서 익숙한 DS 명칭을 병기한다. 호스트명과 구성은 학습용 가상 예시다.
 
@@ -33,7 +33,7 @@ Splunk Enterprise 10.x, 특히 10.6 문서를 중심으로 설명한다. 10.0부
 
 ### 2.1. Deployment Server (DS) — 중앙 설정 배포 서버
 
-**Deployment Server(Agent Management)**는 여러 UF, HF 및 지원되는 비클러스터 Enterprise 인스턴스에 App과 설정을 배포하는 역할이다. Forwarder 설정 배포에 주로 활용한다.
+<strong>Deployment Server(Agent Management)</strong>는 여러 UF, HF 및 지원되는 비클러스터 Enterprise 인스턴스에 App과 설정을 배포하는 역할이다. Forwarder 설정 배포에 주로 활용한다.
 
 - **필요한 이유:** 업무 서버 300대에 새로운 로그 경로를 추가할 때 중앙에서 변경 사항을 관리할 수 있다.
 - **핵심 단위:** Server Class는 클라이언트 그룹과 배포 App을 연결한다. 호스트명, IP, 머신 유형 등 매칭 조건을 `serverclass.conf` 또는 관리 UI에서 구성하고 배포할 App을 기본적으로 `$SPLUNK_HOME/etc/deployment-apps/`에 배치한다.
