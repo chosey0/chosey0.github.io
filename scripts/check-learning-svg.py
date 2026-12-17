@@ -39,6 +39,8 @@ expected = {
     "ch03-3-3-file-monitor-fig02.svg": (1240, 720),
     "ch03-3-4-scripted-input-fig01.svg": (1240, 660),
     "ch03-3-4-scripted-input-fig02.svg": (1240, 700),
+    "ch05-5-1-conf-precedence-fig01.svg": (1200, 660),
+    "ch05-5-1-conf-precedence-fig02.svg": (1240, 760),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):
