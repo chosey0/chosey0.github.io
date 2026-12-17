@@ -133,3 +133,18 @@ for (const [tag, expected] of expectedTags) {
   assert.deepEqual(readPostCards(tag.slice(1) + 'index.html'), homeCards.filter(card => expected.has(card.href)), 'Tag listing order differs from homepage: ' + tag);
 }
 console.log('Verified restricted content is excluded from public build paths and listings.');
+
+// The learning category has seven stable, ordered chapter sections, even when empty.
+const learningPath = '/category/00-splunk-learning/';
+const learningHtml = read(learningPath.slice(1) + 'index.html');
+const expectedChapters = ['Splunk Summary', 'Server Configuration & Instance Architecture', 'Data Collection & Parsing', 'Splunk Storage', 'Splunk Configuration', 'SPL', 'Dashboard'];
+const actualChapters = [...learningHtml.matchAll(/<h2[^>]*id="chapter-(\d{2})-title"[^>]*>Chapter \d{2}\. ([\s\S]*?)<\/h2>/g)];
+assert.deepEqual(actualChapters.map(match => match[1]), expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
+assert.deepEqual(actualChapters.map(match => match[2].replace(/&amp;/g, '&').trim()), expectedChapters);
+for (const [id] of actualChapters.map(match => [match[1]])) {
+  assert.ok(learningHtml.includes('href="#chapter-' + id + '"'));
+  assert.ok(learningHtml.includes('id="chapter-' + id + '"'));
+}
+assert.ok(read('index.html').includes('href="' + learningPath + '"'), 'Missing learning category navigation');
+assert.deepEqual(links(learningHtml, 'posts'), new Set(publishedPaths.filter(path => path.startsWith('/posts/00-splunk-learning/'))));
+console.log('Verified all seven Splunk Learning chapters and published learning links.');

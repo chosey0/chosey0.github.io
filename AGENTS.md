@@ -55,6 +55,7 @@ Choose exactly one category according to the article's primary purpose. Use tags
 
 | Category and slug | Scope | Recommended article structure |
 | --- | --- | --- |
+| 00. Splunk Learning (`00-splunk-learning`) | Structured public Splunk learning series across seven chapters | Overview; technical principle; examples; validation; caveats; references |
 | 01. IT Fundamentals (`01-it-fundamentals`) | Linux, vi, networking, regular expressions, log formats, Syslog, SIEM, and related IT foundations | Overview; concept; explanation; practical examples; common mistakes; references |
 | 02. Splunk (`02-splunk`) | Architecture, data flow, SPL, configuration files, deployment, administration, clustering, troubleshooting, and optimization | Overview; technical principle; configuration or usage; examples; validation; caveats; references |
 | 03. Hands-on Labs (`03-hands-on-labs`) | Reproducible exercises, lab environments, technical experiments, practice questions, and certification preparation | Objective; prerequisites; setup and sample data; tasks; collapsed solutions and verification; lessons; references |
@@ -96,6 +97,7 @@ This example uses English for illustration; write actual posts in the language r
 - Use the actual original publication timestamp in ISO 8601 format with an explicit time zone, so posts published on the same day appear in chronological order. Do not reset it on edits. When migrating date-only metadata, preserve the original date and use verified first-publication history as the best available timestamp; do not invent an order within the same commit. The shared listing order is descending publication time, with post ID ascending for exact ties. Use `updatedAt` for substantive revisions when appropriate; it must be on or after `publishedAt`.
 - `tags` defaults to an empty array; `draft` defaults to false. Drafts are excluded from the generated public site but remain visible in the public repository.
 - Follow the schema in `src/content.config.ts`. Do not manually maintain duplicate metadata in generated output.
+- Splunk Learning series posts must use `category: 00-splunk-learning` and numeric `chapter` (1–7) and `section` (positive integer) fields. Each published chapter/section pair must be unique. The learning category page orders posts by chapter and section; the homepage, other categories, and tags retain their existing chronological order. The canonical chapter definitions live in `src/constants/learning.ts`.
 
 ### Tags
 

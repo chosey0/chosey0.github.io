@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { groupBy, orderBy } from 'es-toolkit';
 import { categories, type CategorySlug } from '../constants/categories';
+import { learningCategory } from '../constants/learning';
 import { tagKey, tagSlug, uniqueTags } from './tags';
 
 export type Post = CollectionEntry<'posts'>;
@@ -9,9 +10,15 @@ export function postUrl(post: Post): string {
 }
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('posts');
+  const learningSections = new Set<string>();
   for (const post of posts) {
     if (post.id.split('/')[0] !== post.data.category) {
       throw new Error('Post directory must match category: ' + post.id);
+    }
+    if (post.data.category === learningCategory && !post.data.draft) {
+      const section = `${post.data.chapter}.${post.data.section}`;
+      if (learningSections.has(section)) throw new Error('Duplicate Splunk Learning section: ' + section);
+      learningSections.add(section);
     }
   }
   return orderBy(posts.filter(post => !post.data.draft), [post => post.data.publishedAt.getTime(), post => post.id], ['desc', 'asc']);

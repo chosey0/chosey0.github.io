@@ -1,5 +1,10 @@
 export const categories = [
   {
+    "slug": "00-splunk-learning",
+    "title": "00. Splunk Learning",
+    "description": "Splunk의 개요부터 아키텍처, 수집, 저장소, 설정, SPL 및 Dashboard까지 챕터 순서대로 학습합니다."
+  },
+  {
     "slug": "01-it-fundamentals",
     "title": "01. IT Fundamentals",
     "description": "Linux, 네트워크, 정규표현식, 로그 및 SIEM의 기초 지식을 정리합니다."

@@ -8,7 +8,7 @@ tags: [Astro, Markdown, GitHub Pages]
 
 ## 글 작성 방법
 
-`src/content/posts/<category>/<title>.md` 또는 `.mdx` 파일을 생성합니다. 각 파일의 상단에는 제목, 설명, 카테고리, 발행 시각, 태그를 지정합니다. `publishedAt`에는 시간대가 포함된 최초 발행 시각을 기록합니다. 게시글 목록은 이 값을 기준으로 최신순으로 표시합니다.
+`src/content/posts/<category>/<title>.md` 또는 `.mdx` 파일을 생성합니다. 각 파일의 상단에는 제목, 설명, 카테고리, 발행 시각, 태그를 지정합니다. `publishedAt`에는 시간대가 포함된 최초 발행 시각을 기록합니다. 게시글 목록은 이 값을 기준으로 최신순으로 표시합니다. `00. Splunk Learning` 카테고리는 챕터별 학습 순서대로 표시합니다. 해당 연재 글에는 `category: 00-splunk-learning`, `chapter: 1`, `section: 1`처럼 숫자 챕터 및 절 번호를 추가합니다.
 
 ```yaml
 ---
@@ -31,6 +31,7 @@ tags: [SPL, stats]
 
 | 카테고리 | 내용 |
 | --- | --- |
+| 00. Splunk Learning | Splunk 개요부터 Dashboard까지 7개 챕터로 구성한 연재 학습 글을 정리합니다. |
 | 01. IT Fundamentals | Linux, 네트워크, 정규표현식, 로그 및 SIEM의 기초 지식을 정리합니다. |
 | 02. Splunk | Splunk 아키텍처, SPL, 설정 파일, 구축, 운영 및 장애 해결 방법을 정리합니다. |
 | 03. Hands-on Labs | 실습 환경, 재현 절차, 기술 검증, 실행 결과 및 자격증 준비를 기록합니다. |

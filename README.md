@@ -18,6 +18,7 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 
 | 카테고리 | 작성 목적 |
 | --- | --- |
+| 00. Splunk Learning (`00-splunk-learning`) | Splunk의 7개 챕터를 순서대로 학습하는 연재 글을 정리합니다. |
 | 01. IT Fundamentals (`01-it-fundamentals`) | Linux, 네트워크, 정규표현식, 로그 및 SIEM의 기초 지식을 정리합니다. |
 | 02. Splunk (`02-splunk`) | Splunk 아키텍처, SPL, 설정 파일, 구축, 운영 및 장애 해결 방법을 정리합니다. |
 | 03. Hands-on Labs (`03-hands-on-labs`) | 실습 환경, 재현 절차, 기술 검증, 실행 결과 및 자격증 준비를 기록합니다. |
@@ -27,7 +28,7 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 
 글의 주된 목적에 따라 카테고리를 하나 선택하고, Linux, SPL, OJT, Project, Technical Support, Troubleshooting 등의 세부 주제는 태그로 관리한다.
 
-게시글 목록은 최초 발행 시각을 기준으로 최신순으로 표시한다. 발행 시각이 같으면 게시글 ID 오름차순으로 정렬한다.
+게시글 목록은 최초 발행 시각을 기준으로 최신순으로 표시한다. 발행 시각이 같으면 게시글 ID 오름차순으로 정렬한다. `00. Splunk Learning` 카테고리 페이지는 예외로 챕터 번호(1~7)와 절 번호 순서로 표시한다. 연재 글은 `src/content/posts/00-splunk-learning/`에 작성하고 front matter에 `category: 00-splunk-learning`, `chapter: 1`, `section: 1`처럼 숫자 메타데이터를 지정한다. 챕터 이름과 순서는 `src/constants/learning.ts`에서 관리한다.
 
 태그는 게시물 목록과 본문에서 클릭할 수 있는 배지로 표시한다. 마우스 오버 및 키보드 포커스 시 기술별 색상이 강조되며, `/tags/<slug>/`에는 해당 태그가 지정된 모든 공개 글을 최신순으로 표시한다. 대소문자와 유니코드 정규화만 통일하여 완전 일치로 검색하며, 새로운 태그 페이지는 빌드 시 자동 생성된다. 태그 결과 페이지는 중복 목록 색인을 줄이기 위해 noindex로 처리하고 사이트맵에서 제외한다.
 
