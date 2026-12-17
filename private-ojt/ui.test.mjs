@@ -27,3 +27,12 @@ test('unauthenticated login exposes no chapter metadata or protected assets',()=
   assert.match(html,/history\.replaceState/);
   assert.doesNotMatch(html,/Fixture|\/posts\/06-ojt\/|\/images\/ojt\//);
 });
+
+test('generic denial document uses a prominent 401 and does not expose routes or scripts',()=>{
+  const html=loginPage();
+  assert.match(html,/<div class="error-code" aria-label="HTTP 401">401<\/div>/);
+  assert.match(html,/<h1>Access denied<\/h1>/);
+  assert.match(html,/name="referrer" content="no-referrer"/);
+  assert.doesNotMatch(html,/<script\b|\/posts\/06-ojt\/|\/images\/ojt\/|Fixture/);
+  assert.match(html,/prefers-color-scheme:dark/);
+});

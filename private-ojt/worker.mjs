@@ -43,9 +43,9 @@ function protect(response, nonce) {
 function denied(status = 401) {
   return protect(new Response('Access denied', {status, headers:{'Content-Type':'text/plain; charset=utf-8'}}));
 }
-function login() {
-  const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
-  const html = loginPage(nonce);
+function login({ exchange = false, head = false } = {}) {
+  const nonce = exchange && !head ? hex(crypto.getRandomValues(new Uint8Array(16))) : undefined;
+  const html = head ? null : loginPage(nonce);
   return protect(new Response(html,{status:401,headers:{'Content-Type':'text/html; charset=utf-8'}}),nonce);
 }
 export default {
@@ -81,7 +81,15 @@ export default {
     }
     if (method !== 'GET' && method !== 'HEAD') return denied(405);
     if (!(await sessionValid(request,secret))) {
-      return method === 'GET' && (url.pathname === '/' || url.pathname === '/category/06-ojt/') ? login() : denied();
+      // All document paths show the same generic denial; do not reveal whether a chapter exists.
+      // SVG and other asset requests keep a plain denial, never an HTML payload.
+      const last = url.pathname.split('/').at(-1);
+      const documentPath = !last.includes('.') || last.endsWith('.html');
+      if (documentPath) {
+        const exchange = url.pathname === '/' || url.pathname === '/category/06-ojt/';
+        return login({exchange, head: method === 'HEAD'});
+      }
+      return denied();
     }
     if (url.pathname === '/') return protect(new Response(null,{status:302,headers:{Location:'/category/06-ojt/'}}));
     // Do not forward cookies or arbitrary client headers to the asset service.

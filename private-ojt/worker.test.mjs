@@ -39,3 +39,28 @@ test('valid exchange grants access; bad token, cross-origin, tampered and rotate
   assert.equal((await worker.fetch(req('/images/ojt/example.svg',{headers:{Cookie:changed}}),env)).status,401);
   assert.equal((await worker.fetch(req('/images/ojt/example.svg',{headers:{Cookie:cookie}}),{...env,OJT_TOKEN_SHA256:'0'.repeat(64)})).status,401);
 });
+
+test('anonymous document requests have a generic HTML 401 while SVG and API remain plain',async()=>{
+  const existing=await worker.fetch(req('/posts/06-ojt/example/'),env);
+  const unknown=await worker.fetch(req('/not-an-existing-document/'),env);
+  assert.equal(existing.status,401);
+  assert.equal(unknown.status,401);
+  assert.match(existing.headers.get('content-type'),/^text\/html/);
+  assert.match(existing.headers.get('content-security-policy'),/script-src 'none'/);
+  const html=await existing.text();
+  assert.equal(html,await unknown.text());
+  assert.match(html,/<h1>Access denied<\/h1>/);
+  assert.doesNotMatch(html,/<script\b|PROTECTED CONTENT/);
+  const head=await worker.fetch(req('/posts/06-ojt/example/',{method:'HEAD'}),env);
+  assert.equal(head.status,401);
+  assert.equal(await head.text(),'');
+  const svg=await worker.fetch(req('/images/ojt/example.svg'),env);
+  assert.match(svg.headers.get('content-type'),/^text\/plain/);
+  assert.equal(await svg.text(),'Access denied');
+  const api=await worker.fetch(req('/_access',{method:'POST',headers:{Origin:origin,'Content-Type':'text/plain'},body:'invalid'}),env);
+  assert.equal(api.status,401);
+  assert.match(api.headers.get('content-type'),/^text\/plain/);
+  const root=await worker.fetch(req('/'),env);
+  assert.match(await root.text(),/class="error-code"/);
+  assert.match(root.headers.get('content-security-policy'),/script-src 'nonce-/);
+});

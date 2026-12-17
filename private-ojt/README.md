@@ -43,7 +43,7 @@ Paste the hash (second line) at the secret prompt. Do not place either value in 
 
 ## UI layout
 
-The private UI uses a self-contained, responsive documentation layout in `ui.mjs`. The overview lists chapters newest-first; the sidebar and previous/next links follow learning order. Article headings generate a table of contents, code blocks show language labels, and tables scroll on narrow screens. The palette follows the public blog's green accent and the browser's light/dark preference. No external fonts, analytics, or authenticated-page JavaScript are needed. The unauthenticated login uses the same visual style without exposing protected article information.
+The private UI uses a self-contained, responsive documentation layout in `ui.mjs`. The overview lists chapters newest-first; the sidebar and previous/next links follow learning order. Article headings generate a table of contents, code blocks show language labels, and tables scroll on narrow screens. The palette follows the public blog's green accent and the browser's light/dark preference. No external fonts, analytics, or authenticated-page JavaScript are needed. Unauthenticated browser documents use a minimal centered 401 error screen inspired by GitHub Pages' error layout, without article metadata or navigation to protected content. The root and category entry retain the nonce-protected token exchange. SVG and API errors return plain text. All error responses retain their original HTTP status and security headers.
 
 ## 3. Verify before sharing
 

@@ -65,30 +65,47 @@ const bad=await request('/_access',{
   method:'POST',headers:{Origin:origin,'Content-Type':'text/plain'},body:randomBytes(32).toString('base64url')
 });
 assert.equal(bad.status,401,'Incorrect token was accepted');
+// Assets and Worker versions can propagate at different speeds. Retry only stale
+// presentation responses, and keep authenticated page content out of CI errors.
+async function readCurrentPage(path, options, isCurrent) {
+  for(let i=0;i<8;i++){
+    const response=await request(path,options);
+    const body=await response.text();
+    if(isCurrent(body,response)) return {response,body};
+    if(i<7) await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+  throw Error('Expected UI did not reach the live endpoint during deployment verification.');
+}
+const root=await readCurrentPage('/',{},(body,response)=>response.status===401&&body.includes('class="error-code"')&&body.includes('<h1>Access denied</h1>'));
+secure(root.response);
+assert.ok(/script-src 'nonce-/.test(root.response.headers.get('content-security-policy')||''),'Missing login nonce policy');
 for(const path of paths){
   for(const method of ['GET','HEAD']){
     const anonymous=await request(path,{method});
     assert.equal(anonymous.status,401,'Anonymous content request was not denied');
     secure(anonymous);
-    await anonymous.body?.cancel();
+    if(method==='GET'&&!path.endsWith('.svg')){
+      assert.ok(/text\/html/i.test(anonymous.headers.get('content-type')||''),'Missing error page media type');
+      const deniedBody=await anonymous.text();
+      assert.ok(deniedBody.includes('class="error-code"')&&deniedBody.includes('<h1>Access denied</h1>'),'Missing generic denial UI');
+      assert.ok(!deniedBody.includes('class="topbar"'),'Unauthorized document exposed protected UI');
+    } else await anonymous.body?.cancel();
   }
-  const allowed=await request(path,{headers:{Cookie:cookie}});
-  assert.equal(allowed.status,200,'Authenticated content request failed');
+  const {response:allowed,body}=await readCurrentPage(path,{headers:{Cookie:cookie}},(body,response)=>response.status===200&&(path.endsWith('.svg')?/<svg\b/i.test(body):body.includes('class="topbar"')));
   secure(allowed);
-  const body=await allowed.text();
   assert.ok(body.length>100,'Empty protected content');
-  if(path.endsWith('.svg')) assert.match(body,/<svg\b/i);
+  if(path.endsWith('.svg')) assert.ok(/<svg\b/i.test(body),'Missing SVG');
   else {
-    assert.match(body,/<html\b/i);
-    assert.match(body,/class="topbar"/,'Missing shared UI');
-    assert.doesNotMatch(body,/<script\b/i,'Unexpected script on protected content page');
+    assert.ok(/<html\b/i.test(body),'Missing HTML');
+    assert.ok(body.includes('class="topbar"'),'Missing shared UI');
+    assert.ok(!/<script\b/i.test(body),'Unexpected script on protected content page');
     if(path==='/category/06-ojt/'){
       const cardLinks=[...body.matchAll(/class="chapter-card" href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(cardLinks,[...chapters].sort().reverse(),'Incorrect latest-first chapter cards');
+      assert.ok(JSON.stringify(cardLinks)===JSON.stringify([...chapters].sort().reverse()),'Incorrect latest-first chapter cards');
     } else {
-      assert.match(body,/class="article-head"/);
-      assert.match(body,/class="toc-side"/);
-      assert.match(body,/class="pager"/);
+      assert.ok(body.includes('class="article-head"'),'Missing article heading');
+      assert.ok(body.includes('class="toc-side"'),'Missing table of contents');
+      assert.ok(body.includes('class="pager"'),'Missing chapter navigation');
       for(const [,id] of body.matchAll(/href="#(section-\d+)"/g)) assert.ok(body.includes('id="'+id+'"'),'Broken TOC link');
     }
   }
