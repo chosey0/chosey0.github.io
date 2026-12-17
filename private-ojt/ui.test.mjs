@@ -39,3 +39,18 @@ test('generic denial document uses a prominent 401 and does not expose routes or
   assert.doesNotMatch(html,/<script\b|\/posts\/06-ojt\/|\/images\/ojt\/|Fixture/);
   assert.match(html,/prefers-color-scheme:dark/);
 });
+
+test('revised series starts separately and preserves original learning links',()=>{
+  const revised={...chapters[0],id:'revised-01',series:'revised',title:'[Splunk OJT #1] Fixture revised'};
+  const all=[...chapters,revised];
+  const index=indexPage(all);
+  const rows=[...index.matchAll(/class="chapter-row" href="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(rows,[chapterUrl(revised),...chapters.slice().reverse().map(chapterUrl)]);
+  assert.ok(index.includes('href="'+chapterUrl(revised)+'">01부터 학습하기'));
+  const article=articlePage(revised,all,'<h2 id="section-1">Fixture</h2>',[{id:'section-1',text:'Fixture',depth:2}]);
+  assert.ok(article.includes('<h1>[Splunk OJT #1] Fixture revised</h1>'));
+  assert.ok(!article.includes(chapterUrl(chapters[1])));
+  const original=articlePage(chapters[0],all,'<h2>Fixture</h2>',[]);
+  assert.ok(original.includes(chapterUrl(chapters[1])));
+  assert.ok(!original.includes(chapterUrl(revised)));
+});

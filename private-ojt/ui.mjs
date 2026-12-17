@@ -56,19 +56,21 @@ h1{font-size:clamp(26px,4vw,34px);font-weight:700;line-height:1.35;letter-spacin
 function page(title,body) {
   return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>'+escape(title)+' | chosey0 OJT</title><style>'+css+'</style></head><body id="top" data-layout="minimal"><a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><div class="top-inner"><a class="brand" href="'+categoryUrl+'">chosey0 <span>/ OJT</span></a><nav class="top-actions" aria-label="사이트 이동"><a href="https://chosey0.github.io/" rel="noreferrer">공개 블로그 ↗</a></nav></div></header><main class="main" id="main">'+body+'<footer class="footer"><span>chosey0</span><a href="#top">맨 위로 ↑</a></footer></main></body></html>';
 }
+export const seriesOf=c=>c.series||'original';
+export const indexOrder=chapters=>[...chapters].sort((a,b)=>(seriesOf(b)==='revised')-(seriesOf(a)==='revised')||b.number-a.number);
 export function indexPage(chapters) {
-  const sorted=[...chapters].sort((a,b)=>b.number-a.number);
-  const first=sorted.at(-1);
-  const rows=sorted.map(c=>'<li><a class="chapter-row" href="'+chapterUrl(c)+'"><span class="chapter-num">'+c.label+'</span><div><h2>'+escape(c.shortTitle)+'</h2><p>'+escape(c.description)+'</p></div></a></li>').join('');
+  const sorted=indexOrder(chapters);
+  const first=sorted.filter(c=>seriesOf(c)===(sorted.some(c=>seriesOf(c)==='revised')?'revised':'original')).at(-1);
+  const rows=sorted.map(c=>'<li><a class="chapter-row" href="'+chapterUrl(c)+'"><span class="chapter-num">'+(seriesOf(c)==='revised'?'#'+c.number:c.label)+'</span><div><h2>'+escape(seriesOf(c)==='revised'?c.title:c.shortTitle)+'</h2><p>'+escape(c.description)+'</p></div></a></li>').join('');
   return page('OJT','<header class="index-head"><h1>Splunk OJT</h1><p>신입 엔지니어 교육 및 학습 기록</p></header><div class="list-meta"><span>게시글 '+chapters.length+'편 · 최신순</span><a href="'+chapterUrl(first)+'">01부터 학습하기 →</a></div><ol class="chapter-list" aria-label="전체 게시글">'+rows+'</ol>');
 }
 const tags=c=>'<ul class="tags" aria-label="관련 태그">'+c.tags.filter(t=>t!=='OJT').map(t=>'<li class="tag">#'+escape(t)+'</li>').join('')+'</ul>';
 const tocList=items=>'<ol class="toc-list">'+items.filter(h=>h.depth<=3).map(h=>'<li'+(h.depth===3?' class="sub"':'')+'><a href="#'+h.id+'">'+escape(h.text)+'</a></li>').join('')+'</ol>';
 export function articlePage(chapter,chapters,html,toc) {
-  const sorted=[...chapters].sort((a,b)=>a.number-b.number);
+  const sorted=chapters.filter(c=>seriesOf(c)===seriesOf(chapter)).sort((a,b)=>a.number-b.number);
   const idx=sorted.findIndex(c=>c.id===chapter.id);
   const prev=sorted[idx-1],next=sorted[idx+1];
-  const body='<a class="back" href="'+categoryUrl+'">← OJT 목록</a><header class="article-head"><p class="eyebrow">OJT '+chapter.label+'</p><h1>'+escape(chapter.shortTitle)+'</h1><p class="summary">'+escape(chapter.description)+'</p><div class="article-meta"><span>발행 <time datetime="'+escape(chapter.publishedAt)+'">'+escape(chapter.publishedAt.slice(0,10))+'</time></span>'+(chapter.updatedAt?'<span>수정 <time datetime="'+escape(chapter.updatedAt)+'">'+escape(chapter.updatedAt.slice(0,10))+'</time></span>':'')+'</div>'+tags(chapter)+'</header>'+(toc.length?'<details class="toc"><summary>목차</summary>'+tocList(toc)+'</details>':'')+'<article class="prose">'+html+'</article><nav class="pager" aria-label="이전 및 다음 학습">'+(prev?'<a href="'+chapterUrl(prev)+'"><small>← 이전 학습 · '+prev.label+'</small><strong>'+escape(prev.shortTitle)+'</strong></a>':'<a href="'+categoryUrl+'"><small>← 교육 과정</small><strong>전체 게시글</strong></a>')+(next?'<a class="next" href="'+chapterUrl(next)+'"><small>다음 학습 · '+next.label+' →</small><strong>'+escape(next.shortTitle)+'</strong></a>':'<a class="next" href="'+categoryUrl+'"><small>교육 과정 →</small><strong>전체 게시글</strong></a>')+'</nav>';
+  const body='<a class="back" href="'+categoryUrl+'">← OJT 목록</a><header class="article-head"><p class="eyebrow">OJT '+chapter.label+'</p><h1>'+escape(seriesOf(chapter)==='revised'?chapter.title:chapter.shortTitle)+'</h1><p class="summary">'+escape(chapter.description)+'</p><div class="article-meta"><span>발행 <time datetime="'+escape(chapter.publishedAt)+'">'+escape(chapter.publishedAt.slice(0,10))+'</time></span>'+(chapter.updatedAt?'<span>수정 <time datetime="'+escape(chapter.updatedAt)+'">'+escape(chapter.updatedAt.slice(0,10))+'</time></span>':'')+'</div>'+tags(chapter)+'</header>'+(toc.length?'<details class="toc"><summary>목차</summary>'+tocList(toc)+'</details>':'')+'<article class="prose">'+html+'</article><nav class="pager" aria-label="이전 및 다음 학습">'+(prev?'<a href="'+chapterUrl(prev)+'"><small>← 이전 학습 · '+prev.label+'</small><strong>'+escape(prev.shortTitle)+'</strong></a>':'<a href="'+categoryUrl+'"><small>← 교육 과정</small><strong>전체 게시글</strong></a>')+(next?'<a class="next" href="'+chapterUrl(next)+'"><small>다음 학습 · '+next.label+' →</small><strong>'+escape(next.shortTitle)+'</strong></a>':'<a class="next" href="'+categoryUrl+'"><small>교육 과정 →</small><strong>전체 게시글</strong></a>')+'</nav>';
   return page(chapter.title,body);
 }
 

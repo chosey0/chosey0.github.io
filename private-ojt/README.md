@@ -8,12 +8,13 @@ Repository Actions secrets:
 - `CLOUDFLARE_API_TOKEN` (account-scoped Worker deployment permissions)
 - `CLOUDFLARE_ACCOUNT_ID`
 - `OJT_ACCESS_TOKEN` (owner-generated 32 random bytes encoded as 43 base64url characters)
+- `OJT_REVISED_POST_01` (complete UTF-8 Markdown including front matter; temporary private source delivery for the first revised article; do not commit it to this public repository)
 
 The workflow runs on changes to this directory or its own workflow file on main, or on manual dispatch. The initial bootstrap used a disposable token. Subsequent deployments require the owner’s `OJT_ACCESS_TOKEN`; a missing or malformed secret aborts deployment before replacing the live Worker. Update the secret and run the workflow to rotate the sharing link.
 
 The deploy script passes only the token hash to Cloudflare, using a temporary mode-0600 file that it deletes after use. Neither the token nor the session cookie is printed, stored in Git, or included in public build artifacts. The owner retains the original token privately; append it after `/#token=` on the Worker origin. Replacing the secret and redeploying revokes existing links and sessions.
 
-For the initial migration the build recovers only the already-public historical snapshot specified in the workflow. No new restricted originals may be committed here. Before removing old Git history or adding new private material, transfer the sources to a private repository and update the build to use that private source. Do not publish recovered content as Actions artifacts or use public build logs to share tokens.
+The build recovers all eleven original articles and nineteen diagrams from the historical snapshot. The revised article is added separately from the required Actions secret. If the secret is absent, the workflow stops before replacing the live site. Register the full Markdown as the secret and rerun the deployment; the original articles are preserved. For a growing series, migrate to a dedicated private source repository rather than accumulating article secrets. No new restricted originals may be committed here. Before removing old Git history or adding new private material, transfer the sources to a private repository and update the build to use that private source. Do not publish recovered content as Actions artifacts or use public build logs to share tokens.
 
 ## 1. Recover and store private inputs
 

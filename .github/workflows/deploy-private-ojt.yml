@@ -32,6 +32,9 @@ jobs:
       - name: Test authentication
         run: npm test
       - name: Recover existing OJT snapshot and build protected assets
+        env:
+          REQUIRE_REVISED_POST: '1'
+          OJT_REVISED_POST_01: ${{ secrets.OJT_REVISED_POST_01 }}
         run: node prepare.mjs --recover 5ed80ce76a953a3fb8abb2d1f40e24a1ce16d1ce
       - name: Deploy Worker and verify live access controls
         env:

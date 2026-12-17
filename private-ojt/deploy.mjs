@@ -42,7 +42,8 @@ const secure = res => {
 };
 const chapters = readdirSync('assets/posts/06-ojt').map(name=>'/posts/06-ojt/'+name+'/');
 const images = readdirSync('assets/images/ojt').map(name=>'/images/ojt/'+name);
-assert.equal(chapters.length,11);
+assert.equal(chapters.length,12);
+assert.ok(chapters.includes('/posts/06-ojt/revised-01/'),'Missing revised post');
 assert.equal(images.length,19);
 const paths=['/category/06-ojt/', ...chapters, ...images];
 let auth;
@@ -91,7 +92,7 @@ for(const path of paths){
       assert.ok(!deniedBody.includes('class="topbar"'),'Unauthorized document exposed protected UI');
     } else await anonymous.body?.cancel();
   }
-  const {response:allowed,body}=await readCurrentPage(path,{headers:{Cookie:cookie}},(body,response)=>response.status===200&&(path.endsWith('.svg')?/<svg\b/i.test(body):body.includes('data-layout="minimal"')));
+  const {response:allowed,body}=await readCurrentPage(path,{headers:{Cookie:cookie}},(body,response)=>response.status===200&&(path.endsWith('.svg')?/<svg\b/i.test(body):body.includes('data-layout="minimal"')&&(path!=='/category/06-ojt/'||body.includes('href="/posts/06-ojt/revised-01/"'))));
   secure(allowed);
   assert.ok(body.length>100,'Empty protected content');
   if(path.endsWith('.svg')) assert.ok(/<svg\b/i.test(body),'Missing SVG');
@@ -122,5 +123,5 @@ assert.equal(rejected.status,401,'Tampered session accepted');
 const robots=await request('/robots.txt');
 assert.equal(robots.status,200);
 assert.match(await robots.text(),/Disallow: \/\s*$/);
-console.log('Verified live authorization for all 31 protected content paths, anonymous GET/HEAD denial, alternate paths, token and cookie rejection, and security headers.');
+console.log('Verified live authorization for all 32 protected content paths, anonymous GET/HEAD denial, alternate paths, token and cookie rejection, and security headers.');
 console.log('Owner sharing token configured and verified.');
