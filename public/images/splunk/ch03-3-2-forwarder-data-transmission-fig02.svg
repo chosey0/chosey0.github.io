@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740" role="img" aria-labelledby="fwd322-title fwd322-desc"><title id="fwd322-title">데이터 전달 경로 3유형과 Indexer Acknowledgment</title><desc id="fwd322-desc">직접 AutoLB · 중간 계층 · 선택 라우팅 / 복제 및 useACK 기반 전송 중 손실 위험 완화</desc><defs><marker id="fwd322-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="fwd322-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="fwd322-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="fwd322-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="fwd322-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="fwd322-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="fwd322-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#94A3B8"/></marker></defs><rect x="1" y="1" width="1238" height="738" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">데이터 전달 경로 3유형과 Indexer Acknowledgment</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">직접 AutoLB · 중간 계층 · 선택 라우팅 / 복제 및 useACK 기반 전송 중 손실 위험 완화</text>
+<rect x="48" y="98" width="362" height="346" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="64" y="124" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">경로 ① 직접 전송</text>
+<rect x="70" y="142" width="145" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="142.5" y="164" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">UF-01</text>
+<text x="142.5" y="182" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">업무 서버</text>
+<rect x="243" y="142" width="145" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="315.5" y="164" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">UF-02</text>
+<text x="315.5" y="182" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">업무 서버</text>
+<path d="M142 198 L142 214 L316 214 L316 198" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M229 214 L229 256" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="142" y="225" width="174" height="25" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="229" y="241" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">AutoLB / Discovery</text>
+<rect x="70" y="272" width="98" height="60" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="119" y="294" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">IDX-01</text>
+<text x="119" y="312" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">수신</text>
+<rect x="180" y="272" width="98" height="60" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="229" y="294" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">IDX-02</text>
+<text x="229" y="312" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">수신</text>
+<rect x="290" y="272" width="98" height="60" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="339" y="294" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">IDX-03</text>
+<text x="339" y="312" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">수신</text>
+<path d="M229 256 L119 256 L119 272" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<path d="M229 256 L229 272" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<path d="M229 256 L339 256 L339 272" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<rect x="70" y="348" width="318" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="84" y="369" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="start">중간 홉 감소 · 분산 수신</text>
+<text x="84" y="388" font-size="12" font-weight="500" fill="#334155" text-anchor="start">EVENT_BREAKER로 안전한 경계 인식</text>
+<text x="84" y="406" font-size="11" font-weight="500" fill="#64748B" text-anchor="start">정확히 균등한 분산을 보장하지 않음</text>
+<rect x="438" y="98" width="362" height="346" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="454" y="124" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">경로 ② 중간 수집 계층</text>
+<rect x="460" y="142" width="318" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="619" y="164" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">DMZ UF 다수</text>
+<text x="619" y="182" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">망 분리 구간</text>
+<path d="M619 196 L619 215" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619 215 L535 215 L535 231" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<path d="M619 215 L703 215 L703 231" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<rect x="550" y="198" width="138" height="23" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="619" y="213" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">방화벽 집결</text>
+<rect x="460" y="231" width="150" height="61" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="535" y="253" font-size="14" font-weight="700" fill="#B45309" text-anchor="middle">HF-01</text>
+<text x="535" y="271" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">전처리</text>
+<rect x="628" y="231" width="150" height="61" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="703" y="253" font-size="14" font-weight="700" fill="#B45309" text-anchor="middle">HF-02</text>
+<text x="703" y="271" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">장애 우회</text>
+<path d="M535 292 L535 308 L703 308 L703 292" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619 308 L619 332" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-amber)"/>
+<rect x="460" y="332" width="318" height="52" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="619" y="354" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">Indexer Cluster</text>
+<text x="619" y="372" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">S2S / AutoLB</text>
+<text x="619" y="407" font-size="12" font-weight="500" fill="#B45309" text-anchor="middle">중간 계층 용량 및 장애 우회 설계</text>
+<text x="619" y="426" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">각 전송 구간의 ACK 정책 확인</text>
+<rect x="828" y="98" width="364" height="346" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="844" y="124" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">경로 ③ 선택 라우팅 · 복제</text>
+<rect x="850" y="142" width="320" height="62" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="1010" y="164" font-size="14" font-weight="700" fill="#4338CA" text-anchor="middle">Forwarder</text>
+<text x="1010" y="182" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">_TCP_ROUTING</text>
+<path d="M1010 204 L1010 226 L925 226 L925 270" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-indigo)"/>
+<path d="M1010 226 L1095 226 L1095 270" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-indigo)"/>
+<rect x="850" y="235" width="150" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="925" y="250.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">ops_indexers</text>
+<rect x="1020" y="235" width="150" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1095" y="250.5" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">sec_indexers</text>
+<rect x="850" y="270" width="150" height="67" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="925" y="292" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">운영 Cluster</text>
+<text x="925" y="310" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">ops 그룹</text>
+<rect x="1020" y="270" width="150" height="67" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="1095" y="292" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">보안 Cluster</text>
+<text x="1095" y="310" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">sec 그룹</text>
+<rect x="850" y="348" width="320" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="864" y="369" font-size="12" font-weight="700" fill="#4338CA" text-anchor="start">입력별 또는 이벤트별 목적지 분기</text>
+<text x="864" y="388" font-size="12" font-weight="500" fill="#334155" text-anchor="start">쉼표로 복수 그룹 지정 → 데이터 복제</text>
+<text x="864" y="406" font-size="11" font-weight="500" fill="#64748B" text-anchor="start">저장·라이선스·대상 장애 영향 검토</text>
+<rect x="48" y="470" width="1144" height="234" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="64" y="496" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">전송 중 데이터 보호: 메모리 큐 + Indexer Acknowledgment (useACK=true)</text>
+<rect x="76" y="510" width="444" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="90" y="532" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">Forwarder (UF / HF)</text>
+<rect x="90" y="544" width="118" height="60" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="149" y="566" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">Input</text>
+<text x="149" y="584" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">원본 / 지원 PQ</text>
+<rect x="232" y="544" width="126" height="60" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="295" y="566" font-size="13" font-weight="700" fill="#4338CA" text-anchor="middle">Output queue</text>
+<text x="295" y="584" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">7MB (auto)</text>
+<rect x="382" y="544" width="124" height="60" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="444" y="566" font-size="14" font-weight="700" fill="#4338CA" text-anchor="middle">Wait queue</text>
+<text x="444" y="584" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">21MB (auto)</text>
+<path d="M208 574 L232 574" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<path d="M358 574 L382 574" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-indigo)"/>
+<text x="298" y="626" font-size="12" font-weight="500" fill="#BE123C" text-anchor="middle">큐 포화 → 역압 / 입력별 손실 위험</text>
+<rect x="740" y="510" width="424" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="754" y="532" font-size="14" font-weight="700" fill="#047857" text-anchor="start">Indexer (IDX-01 · :9997)</text>
+<rect x="754" y="544" width="172" height="76" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="840" y="566" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">1. 수신 · 처리</text>
+<text x="840" y="584" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">데이터 블록</text>
+<rect x="950" y="544" width="200" height="76" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="1050" y="566" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">2. 디스크 기록</text>
+<text x="1050" y="584" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">클러스터 복제 정책 고려</text>
+<path d="M926 582 L950 582" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-green)"/>
+<path d="M520 551 L740 551" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-blue)"/>
+<rect x="537" y="539" width="186" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="630" y="554.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">① S2S 데이터 블록</text>
+<path d="M740 601 L520 601" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd322-green)"/>
+<rect x="537" y="589" width="186" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="630" y="604.5" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">② ACK 응답</text>
+<rect x="64" y="652" width="1112" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="80" y="674" font-size="12" font-weight="500" fill="#334155" text-anchor="start">ACK 수신 → wait queue 해제   |   ACK 미수신 → 조건에 따라 재전송 (중복 가능)   |   메모리 장애·원본 삭제 등은 별도 보호 필요</text>
+</g></svg>

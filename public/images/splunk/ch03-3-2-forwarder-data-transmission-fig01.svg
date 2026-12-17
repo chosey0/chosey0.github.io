@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 680" width="1240" height="680" role="img" aria-labelledby="fwd321-title fwd321-desc"><title id="fwd321-title">UF vs HF 파이프라인과 Raw · Cooked 전송 구조</title><desc id="fwd321-desc">일반 파일 입력 기준: 전송 형식과 파싱 완료 여부를 구분하고 첫 파싱 노드에 설정을 배치</desc><defs><marker id="fwd321-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="fwd321-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="fwd321-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="fwd321-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="fwd321-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="fwd321-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="fwd321-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#94A3B8"/></marker></defs><rect x="1" y="1" width="1238" height="678" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">UF vs HF 파이프라인과 Raw · Cooked 전송 구조</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">일반 파일 입력 기준: 전송 형식과 파싱 완료 여부를 구분하고 첫 파싱 노드에 설정을 배치</text>
+<rect x="48" y="98" width="1144" height="232" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="64" y="124" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">경로 A. Universal Forwarder (UF) — 비파싱 Cooked 전송</text>
+<rect x="72" y="140" width="376" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="88" y="163" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">Universal Forwarder</text>
+<rect x="86" y="176" width="154" height="72" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="163" y="198" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">1. Input</text>
+<text x="163" y="216" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">원문 · 메타데이터</text>
+<text x="163" y="231" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">일반 블록 약 64KB</text>
+<rect x="264" y="176" width="170" height="72" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="349" y="198" font-size="14" font-weight="700" fill="#4338CA" text-anchor="middle">TcpOutputProc</text>
+<text x="349" y="216" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">S2S 송신 :9997</text>
+<path d="M240 212 L264 212" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-blue)"/>
+<rect x="86" y="257" width="348" height="23" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="260" y="272" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">선택: EVENT_BREAKER — 안전한 전송 경계</text>
+<rect x="642" y="140" width="526" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="658" y="163" font-size="14" font-weight="700" fill="#047857" text-anchor="start">Indexer (IDX)</text>
+<rect x="656" y="176" width="284" height="90" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="798" y="198" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">2. Parsing · Merging · Typing</text>
+<text x="798" y="216" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">줄바꿈 · _time · 마스킹</text>
+<text x="798" y="231" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">라우팅 및 이벤트 처리</text>
+<rect x="964" y="176" width="190" height="90" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="1059" y="198" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">3. Indexing</text>
+<text x="1059" y="216" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">rawdata + .tsidx</text>
+<text x="1059" y="231" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">디스크 기록</text>
+<path d="M940 221 L964 221" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-green)"/>
+<path d="M448 212 L642 212" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-blue)"/>
+<rect x="462" y="185" width="166" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="545" y="200.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">Unparsed Cooked</text>
+<text x="545" y="214.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">S2S 메타데이터</text>
+<text x="72" y="313" font-size="13" font-weight="500" fill="#1D4ED8" text-anchor="start">일반 파싱 설정: 첫 파싱 노드(Indexer 또는 중간 HF)의 props.conf / transforms.conf</text>
+<rect x="48" y="354" width="1144" height="232" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="380" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">경로 B. Heavy Forwarder (HF) — 파싱 완료 Cooked 이벤트 전송</text>
+<rect x="72" y="396" width="536" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="88" y="419" font-size="14" font-weight="700" fill="#B45309" text-anchor="start">Heavy Forwarder (로컬 인덱싱 비활성 예시)</text>
+<rect x="86" y="432" width="112" height="84" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="142" y="454" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">1. Input</text>
+<text x="142" y="472" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">파일 · API</text>
+<rect x="222" y="432" width="222" height="84" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="333" y="454" font-size="14" font-weight="700" fill="#B45309" text-anchor="middle">2. Parsing · Typing</text>
+<text x="333" y="472" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">Merging · 시간 추출</text>
+<text x="333" y="487" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">마스킹 · nullQueue</text>
+<rect x="468" y="432" width="126" height="84" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="531" y="454" font-size="14" font-weight="700" fill="#4338CA" text-anchor="middle">TCP output</text>
+<text x="531" y="472" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">TcpOutputProc</text>
+<text x="531" y="487" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">S2S :9997</text>
+<path d="M198 474 L222 474" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-blue)"/>
+<path d="M444 474 L468 474" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-amber)"/>
+<rect x="792" y="396" width="376" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="808" y="419" font-size="14" font-weight="700" fill="#047857" text-anchor="start">Indexer (IDX)</text>
+<rect x="806" y="450" width="166" height="66" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="889" y="472" font-size="14" font-weight="700" fill="#64748B" text-anchor="middle">일반 파싱 생략</text>
+<text x="889" y="490" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">기존 TRANSFORMS</text>
+<rect x="998" y="450" width="156" height="66" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="1076" y="472" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">3. Indexing</text>
+<text x="1076" y="490" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">역색인 · 저장</text>
+<path d="M608 474 L782 474 L782 435 L1076 435 L1076 450" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#fwd321-amber)"/>
+<rect x="619" y="446" width="151" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="694.5" y="461.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">Parsed Cooked</text>
+<text x="694.5" y="475.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">파싱 완료 이벤트</text>
+<text x="72" y="569" font-size="13" font-weight="500" fill="#B45309" text-anchor="start">일반 Index-time 규칙: 첫 파싱 HF · 예외: RULESET은 downstream에서도 적용 가능</text>
+<rect x="48" y="606" width="1144" height="42" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="64" y="623" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">주의: UF와 HF 모두 기본적으로 Cooked 형식으로 전송한다. sendCookedData=false는 S2S 메타데이터 없는 Raw 전송에 사용한다.</text>
+<text x="64" y="639" font-size="11" font-weight="500" fill="#334155" text-anchor="start">파싱 완료 여부와 프로토콜 형식은 별개이며, 구조화 입력 및 Ingest Actions 등 예외를 확인한다.</text>
+</g></svg>
