@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" role="img" aria-labelledby="ing311-title ing311-desc"><title id="ing311-title">Splunk 6가지 데이터 수집 방식과 유입 아키텍처</title><desc id="ing311-desc">원천별 입력 → 대표 수집·중계 경로 → Indexer의 Event / Metric Index · 각 경로는 배치 예시</desc><defs><marker id="ing311-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="ing311-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="ing311-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="ing311-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="ing311-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="ing311-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="ing311-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker></defs><rect x="1" y="1" width="1238" height="718" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk 6가지 데이터 수집 방식과 유입 아키텍처</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">원천별 입력 → 대표 수집·중계 경로 → Indexer의 Event / Metric Index · 각 경로는 배치 예시</text>
+<rect x="48" y="100" width="376" height="540" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="64" y="126" font-size="15" font-weight="700" fill="#334155" text-anchor="start">1. 데이터 원천 및 수집 방식</text>
+<rect x="500" y="100" width="328" height="540" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="516" y="126" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">2. 수집 · 중계 계층</text>
+<rect x="916" y="100" width="276" height="540" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="932" y="126" font-size="15" font-weight="700" fill="#047857" text-anchor="start">3. Indexer 저장 계층</text>
+<rect x="64" y="142" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="64" y="147" width="5" height="60" rx="2" fill="#3B82F6" stroke="#3B82F6" stroke-width="1"/>
+<text x="80" y="163" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">① File Monitor</text>
+<text x="80" y="182" font-size="11" font-weight="500" fill="#475569" text-anchor="true">[monitor://...]</text>
+<text x="80" y="200" font-size="12" font-weight="500" fill="#334155" text-anchor="start">OS · 웹 · WAS 로그 / fishbucket</text>
+<rect x="516" y="142" width="296" height="70" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="664" y="166" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">Universal Forwarder (UF)</text>
+<text x="664" y="188" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">파일 접근 · 체크포인트 관리</text>
+<path d="M408 177 L516 177" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-blue)"/>
+<path d="M812 177 L932 177" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-blue)"/>
+<rect x="832" y="165" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="180" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">S2S :9997</text>
+<rect x="64" y="223" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<rect x="64" y="228" width="5" height="60" rx="2" fill="#3B82F6" stroke="#3B82F6" stroke-width="1"/>
+<text x="80" y="244" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">② Scripted Input</text>
+<text x="80" y="263" font-size="11" font-weight="500" fill="#475569" text-anchor="true">[script://...]</text>
+<text x="80" y="281" font-size="12" font-weight="500" fill="#334155" text-anchor="start">명령어 · 스크립트 stdout</text>
+<rect x="516" y="223" width="296" height="70" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="664" y="247" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">UF / HF</text>
+<text x="664" y="269" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">실행 환경 · 수집 주기 확인</text>
+<path d="M408 258 L516 258" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-blue)"/>
+<path d="M812 258 L932 258" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-blue)"/>
+<rect x="832" y="246" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="261" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">S2S :9997</text>
+<rect x="64" y="304" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<rect x="64" y="309" width="5" height="60" rx="2" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"/>
+<text x="80" y="325" font-size="14" font-weight="700" fill="#B45309" text-anchor="start">③ Network / Syslog</text>
+<text x="80" y="344" font-size="11" font-weight="500" fill="#475569" text-anchor="true">TCP · UDP :514</text>
+<text x="80" y="362" font-size="12" font-weight="500" fill="#334155" text-anchor="start">방화벽 · 스위치 · 라우터</text>
+<rect x="516" y="304" width="296" height="70" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="664" y="328" font-size="14" font-weight="700" fill="#B45309" text-anchor="middle">Syslog 수집기 / SC4S</text>
+<text x="664" y="350" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">파일 → UF 또는 HEC · 버퍼 설계</text>
+<path d="M408 339 L516 339" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-amber)"/>
+<path d="M812 339 L932 339" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-amber)"/>
+<rect x="832" y="327" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="342" font-size="10" font-weight="500" fill="#B45309" text-anchor="middle">S2S / HEC</text>
+<rect x="64" y="385" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<rect x="64" y="390" width="5" height="60" rx="2" fill="#6366F1" stroke="#6366F1" stroke-width="1"/>
+<text x="80" y="406" font-size="14" font-weight="700" fill="#4338CA" text-anchor="start">④ HTTP Event Collector</text>
+<text x="80" y="425" font-size="11" font-weight="500" fill="#475569" text-anchor="true">HTTPS :8088 · Token</text>
+<text x="80" y="443" font-size="12" font-weight="500" fill="#334155" text-anchor="start">앱 · 컨테이너 · 클라우드</text>
+<rect x="516" y="385" width="296" height="70" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="664" y="409" font-size="14" font-weight="700" fill="#4338CA" text-anchor="middle">HEC 수신 HF / Indexer</text>
+<text x="664" y="431" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">LB는 실제 수신 노드에 전달</text>
+<path d="M408 420 L516 420" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-indigo)"/>
+<path d="M812 420 L932 420" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-indigo)"/>
+<rect x="832" y="408" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="423" font-size="10" font-weight="500" fill="#4338CA" text-anchor="middle">S2S / 직접</text>
+<rect x="64" y="466" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<rect x="64" y="471" width="5" height="60" rx="2" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"/>
+<text x="80" y="487" font-size="14" font-weight="700" fill="#B45309" text-anchor="start">⑥ App / Add-on</text>
+<text x="80" y="506" font-size="11" font-weight="500" fill="#475569" text-anchor="true">Modular Input 등</text>
+<text x="80" y="524" font-size="12" font-weight="500" fill="#334155" text-anchor="start">SaaS · API · DB Connect</text>
+<rect x="516" y="466" width="296" height="70" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="664" y="490" font-size="14" font-weight="700" fill="#B45309" text-anchor="middle">HF 등 지원 수집 노드</text>
+<text x="664" y="512" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">제품별 배치 · 중복 수집 점검</text>
+<path d="M408 501 L516 501" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-amber)"/>
+<path d="M812 501 L932 501" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-amber)"/>
+<rect x="832" y="489" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="504" font-size="10" font-weight="500" fill="#B45309" text-anchor="middle">S2S :9997</text>
+<rect x="64" y="547" width="344" height="70" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<rect x="64" y="552" width="5" height="60" rx="2" fill="#10B981" stroke="#10B981" stroke-width="1"/>
+<text x="80" y="568" font-size="14" font-weight="700" fill="#047857" text-anchor="start">⑤ Metrics</text>
+<text x="80" y="587" font-size="11" font-weight="500" fill="#475569" text-anchor="true">StatsD · HEC Metrics</text>
+<text x="80" y="605" font-size="12" font-weight="500" fill="#334155" text-anchor="start">수치 · Dimension</text>
+<rect x="516" y="547" width="296" height="70" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="664" y="571" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">프로토콜별 지원 수신 노드</text>
+<text x="664" y="593" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">HF / Indexer 등 · 메트릭 형식</text>
+<path d="M408 582 L516 582" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-green)"/>
+<path d="M812 582 L932 582" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ing311-green)"/>
+<rect x="832" y="570" width="80" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="585" font-size="10" font-weight="500" fill="#047857" text-anchor="middle">메트릭</text>
+<rect x="932" y="142" width="244" height="394" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+<text x="1054" y="198" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">Event Index</text>
+<text x="1054" y="223" font-size="13" font-weight="500" fill="#334155" text-anchor="middle">일반 이벤트 저장</text>
+<rect x="947" y="252" width="214" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1054" y="269.5" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">index=web_idx</text>
+<rect x="947" y="289" width="214" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1054" y="306.5" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">index=sec_idx</text>
+<text x="1054" y="349" font-size="12" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">rawdata + .tsidx</text>
+<text x="1054" y="378" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">파싱 및 색인</text>
+<text x="1054" y="411" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">이벤트 검색 · stats</text>
+<text x="1054" y="463" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">HEC 직접 수신 시</text>
+<text x="1054" y="481" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">HF 전송 단계 생략 가능</text>
+<rect x="932" y="547" width="244" height="70" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="1054" y="568" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">Metric Index</text>
+<text x="1054" y="586" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">index=infra_metrics</text>
+<text x="1054" y="604" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">수치 · Dimension · mstats</text>
+<rect x="48" y="654" width="1144" height="34" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="64" y="675" font-size="12" font-weight="500" fill="#334155" text-anchor="start">공통 설계: 적절한 index · sourcetype 지정, 수집 범위와 실제 유입 확인 · Metrics 및 Add-on은 여러 입력 경로를 활용</text>
+</g></svg>
