@@ -1,5 +1,5 @@
 ---
-title: "[Splunk 1.3] Splunk 데이터 처리 흐름"
+title: "Splunk 데이터 처리 흐름"
 description: "원본 로그가 Input, Parsing, Indexing, Search 단계를 거쳐 분석되는 데이터 흐름과 Schema-on-Read 동작 원리를 정리한다."
 publishedAt: "2026-12-17T10:55:47+09:00"
 category: 00-splunk-learning
@@ -104,8 +104,8 @@ Bucket 구조와 생명주기는 `4.2~4.3`에서 다룬다.
 
 Splunk의 데이터 처리 흐름은 Input → Parsing → Indexing으로 이어지는 수집·저장 과정과 저장된 데이터를 해석하는 Search-time의 역할 분리로 이해할 수 있다. 저장 전에 처리해야 할 조건과 검색 시점에 유연하게 해석할 요소를 구분해야 정확한 설정 위치와 트러블슈팅 방향을 잡을 수 있다.
 
-- **이전 편:** [[Splunk 1.2] Splunk 제품군 및 주요 솔루션](/posts/00-splunk-learning/ch01-1-2-splunk-products-and-solutions/)
-- **다음 편:** [[Splunk 1.4] Splunk의 기본 사용 환경과 주요 개념](/posts/00-splunk-learning/ch01-1-4-splunk-environment-and-concepts/)
+- **이전 편:** [Splunk 제품군 및 주요 솔루션](/posts/00-splunk-learning/ch01-1-2-splunk-products-and-solutions/)
+- **다음 편:** [Splunk의 기본 사용 환경과 주요 개념](/posts/00-splunk-learning/ch01-1-4-splunk-environment-and-concepts/)
 - **관련 글:** `3.9 Splunk 인덱싱 파이프라인과 데이터 파싱` (작성 예정)
 
 ## 참고 자료

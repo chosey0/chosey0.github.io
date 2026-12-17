@@ -70,7 +70,8 @@ Use the recommended structures flexibly. Omit sections that do not serve the art
 ### Titles and prefixes
 
 - Write concise, descriptive titles that identify the central technical subject or experience. Aim for approximately 20–35 Korean characters where natural; clarity takes priority over a rigid limit.
-- Use one meaningful bracketed prefix, such as `[Linux]`, `[Network]`, `[Regex]`, `[Log]`, `[SIEM]`, `[Splunk]`, `[SPL]`, `[OJT]`, `[Project]`, `[Support]`, `[Troubleshooting]`, or `[Retrospective]`.
+- Splunk Learning titles use the plain subject title without a bracketed `[Splunk x.x]` prefix. Chapter and section numbers are rendered from metadata; chapter labels use `#01` through `#07`.
+- For other categories, use one meaningful bracketed prefix, such as `[Linux]`, `[Network]`, `[Regex]`, `[Log]`, `[SIEM]`, `[Splunk]`, `[SPL]`, `[OJT]`, `[Project]`, `[Support]`, `[Troubleshooting]`, or `[Retrospective]`.
 - For Hands-on Labs, use the actual subject prefix (for example, `[Linux]`, `[Regex]`, or `[SPL]`) and identify the article as a practical exercise in its title. Do not use the generic `[Lab]` prefix.
 - Avoid redundant wording, inflated claims, clickbait, and long inventories of commands or configuration files in titles. General site documentation may use a straightforward unprefixed title.
 - Preserve the article slug and URL when changing its title. Update references and link labels where appropriate.

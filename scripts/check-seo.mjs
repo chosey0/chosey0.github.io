@@ -138,7 +138,7 @@ console.log('Verified restricted content is excluded from public build paths and
 const learningPath = '/category/00-splunk-learning/';
 const learningHtml = read(learningPath.slice(1) + 'index.html');
 const expectedChapters = ['Splunk Summary', 'Server Configuration & Instance Architecture', 'Data Collection & Parsing', 'Splunk Storage', 'Splunk Configuration', 'SPL', 'Dashboard'];
-const actualChapters = [...learningHtml.matchAll(/<h2[^>]*id="chapter-(\d{2})-title"[^>]*>Chapter \d{2}\. ([\s\S]*?)<\/h2>/g)];
+const actualChapters = [...learningHtml.matchAll(/<h2[^>]*id="chapter-(\d{2})-title"[^>]*>#\d{2}\. ([\s\S]*?)<\/h2>/g)];
 assert.deepEqual(actualChapters.map(match => match[1]), expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
 assert.deepEqual(actualChapters.map(match => match[2].replace(/&amp;/g, '&').trim()), expectedChapters);
 for (const [id] of actualChapters.map(match => [match[1]])) {
@@ -159,6 +159,8 @@ for (const [page, initiallyOpen] of [['index.html', false], [learningPath.slice(
     assert.match(body, /<summary\b[^>]*aria-label="Splunk Learning chapters"[^>]*>/);
     const chapterLinks = [...body.matchAll(/href="\/category\/00-splunk-learning\/#chapter-(\d{2})"/g)].map(match => match[1]);
     assert.deepEqual(chapterLinks, expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
+    const chapterNumbers = [...body.matchAll(/<span[^>]*class="learning-sidebar-number"[^>]*>(#[0-9]{2})<\/span>/g)].map(match => match[1]);
+    assert.deepEqual(chapterNumbers, expectedChapters.map((_, i) => '#' + String(i + 1).padStart(2, '0')));
   }
 }
 console.log('Verified desktop and mobile learning dropdowns.');
@@ -171,3 +173,12 @@ const expectedChapterOne = publishedPaths.filter(path => /\/posts\/00-splunk-lea
 assert.deepEqual(chapterOneLinks, expectedChapterOne, 'Chapter 01 posts missing or out of order');
 assert.ok(!learningHtml.includes('class="learning-chapter-nav"'), 'Duplicate chapter navigation');
 console.log('Verified immediate Chapter 01 post listing.');
+
+// Learning titles and in-series link labels do not carry numbered Splunk prefixes.
+for (const path of publishedPaths.filter(path => path.startsWith('/posts/00-splunk-learning/'))) {
+  const html = read(path.slice(1) + 'index.html');
+  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  assert.ok(heading, 'Missing learning article title: ' + path);
+  assert.doesNotMatch(heading, /\[Splunk\s+\d+\.\d+\]/, path);
+}
+assert.doesNotMatch(learningHtml, /\[Splunk\s+\d+\.\d+\]/);

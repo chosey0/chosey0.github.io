@@ -18,7 +18,7 @@ const chapters = learningChapters.map(chapter => ({ ...chapter,
   <section class="page-heading"><p class="eyebrow">Splunk Engineer</p><h1>{category.title}</h1><p>{category.description}</p><p>{posts.length} posts</p></section>
   {isLearning ? <>
     {chapters.map(chapter => <section class="learning-chapter" id={chapterId(chapter.number)} aria-labelledby={chapterId(chapter.number) + '-title'}>
-      <h2 id={chapterId(chapter.number) + '-title'}>Chapter {String(chapter.number).padStart(2, '0')}. {chapter.title}</h2>
+      <h2 id={chapterId(chapter.number) + '-title'}>#{String(chapter.number).padStart(2, '0')}. {chapter.title}</h2>
       {chapter.posts.length ? <ol class="learning-post-list">{chapter.posts.map(post => <li><a href={postUrl(post)}><span>{chapter.number}.{post.data.section}</span>{post.data.title}</a><p>{post.data.description}</p></li>)}</ol> : <p class="learning-empty">아직 게시된 글이 없습니다.</p>}
     </section>)}
   </> : posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}

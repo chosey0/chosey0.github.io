@@ -34,6 +34,8 @@ async function check() {
   const learningPath = '/category/00-splunk-learning/';
   const learningHtml = await (await get(origin + learningPath)).text();
   const expectedLearning = posts.map(url => new URL(url).pathname).filter(path => path.startsWith('/posts/00-splunk-learning/'));
+  assert.doesNotMatch(learningHtml, /\[Splunk\s+\d+\.\d+\]/, 'Unexpected numbered title prefix');
+  assert.equal([...learningHtml.matchAll(/<h2[^>]*id="chapter-\d{2}-title"[^>]*>#\d{2}\. /g)].length, 7, 'Live chapter heading format');
   const learningLinks = new Set([...learningHtml.matchAll(/href="(\/posts\/00-splunk-learning\/[^"]+\/)"/g)].map(match => match[1]));
   assert.deepEqual(learningLinks, new Set(expectedLearning), 'Live learning category is missing posts');
   const chapterOne = learningHtml.match(/<section\b[^>]*id="chapter-01"[^>]*>([\s\S]*?)<\/section>/)?.[1];

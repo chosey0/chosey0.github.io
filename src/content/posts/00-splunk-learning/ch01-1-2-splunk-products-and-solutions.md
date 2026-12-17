@@ -1,5 +1,5 @@
 ---
-title: "[Splunk 1.2] Splunk 제품군 및 주요 솔루션"
+title: "Splunk 제품군 및 주요 솔루션"
 description: "코어 플랫폼과 보안·IT 운영·관측성 솔루션의 역할, 운영 책임과 선택 기준을 정리한다."
 publishedAt: "2026-12-17T10:55:47+09:00"
 category: 00-splunk-learning
@@ -134,8 +134,8 @@ ES와 연계하면 `위협 탐지(Finding 또는 이전 버전의 Notable Event)
 
 Splunk는 코어 플랫폼에 보안(ES·SOAR), IT 운영(ITSI), 관측성(Observability Cloud)을 결합할 수 있는 데이터 생태계를 이룬다. 이 시리즈에서는 주로 Splunk Enterprise 코어 플랫폼을 중심으로 아키텍처와 운영 기술을 학습한다.
 
-- **이전 편:** [[Splunk 1.1] Splunk란 무엇인가?](/posts/00-splunk-learning/ch01-1-1-what-is-splunk/)
-- **다음 편:** [[Splunk 1.3] Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
+- **이전 편:** [Splunk란 무엇인가?](/posts/00-splunk-learning/ch01-1-1-what-is-splunk/)
+- **다음 편:** [Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
 - **관련 글:** `5.7 Data Model과 CIM(Common Information Model)` (작성 예정)
 
 ## 참고 자료

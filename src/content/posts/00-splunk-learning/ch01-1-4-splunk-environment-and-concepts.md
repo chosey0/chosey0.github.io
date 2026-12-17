@@ -1,5 +1,5 @@
 ---
-title: "[Splunk 1.4] Splunk의 기본 사용 환경과 주요 개념"
+title: "Splunk의 기본 사용 환경과 주요 개념"
 description: "Splunk Web, App, Event, Field, 대표 기본·내부 필드 6종 및 index, Knowledge Object와 사용자 Role의 관계를 정리한다."
 publishedAt: "2026-12-17T10:55:47+09:00"
 category: 00-splunk-learning
@@ -13,7 +13,7 @@ draft: false
 
 Splunk에 처음 로그인하면 App 목록과 검색 바, 검색 결과에 펼쳐지는 이벤트와 수많은 필드를 마주하게 된다. 이 화면 요소와 용어의 관계를 정확히 모른 채 설정이나 SPL 학습으로 넘어가면 이후 등장하는 `sourcetype`, `_indextime`, App 컨텍스트, Role 개념을 연결하기 어렵다.
 
-이 글에서는 Chapter 01의 마무리로 **기본 사용 환경(Splunk Web, App)**과 데이터·분석의 핵심 단위인 **Event, Field, 대표 기본·내부 필드 6종, Knowledge Object, 기본 사용자 Role**을 한 흐름으로 정리한다. 예제는 Splunk Enterprise의 일반적인 이벤트 검색을 기준으로 한 가상 데이터이며 UI와 권한은 버전 및 설정에 따라 달라질 수 있다.
+이 글에서는 #01의 마무리로 **기본 사용 환경(Splunk Web, App)**과 데이터·분석의 핵심 단위인 **Event, Field, 대표 기본·내부 필드 6종, Knowledge Object, 기본 사용자 Role**을 한 흐름으로 정리한다. 예제는 Splunk Enterprise의 일반적인 이벤트 검색을 기준으로 한 가상 데이터이며 UI와 권한은 버전 및 설정에 따라 달라질 수 있다.
 
 ---
 
@@ -91,7 +91,7 @@ Splunk에서 **App**은 특정 업무 목적에 필요한 검색 화면, 대시�
 
 `transaction`은 관련 이벤트를 묶는 SPL 명령어이며, CIM은 공통 데이터 모델과 규약을 제공하는 체계다. 두 개념을 개별 저장 지식 객체와 동일하게 이해하지 않도록 한다.
 
-객체 종류와 사용자 권한에 따라 **Private(소유자 범위), App(현재 App 범위), Global(다른 App에서도 접근)** 공유 범위와 읽기·쓰기 권한을 지정할 수 있다. Global 공유도 모든 사용자에게 무조건 공개한다는 뜻은 아니다. 세부 내용은 Chapter 05 후반부에서 다룬다.
+객체 종류와 사용자 권한에 따라 **Private(소유자 범위), App(현재 App 범위), Global(다른 App에서도 접근)** 공유 범위와 읽기·쓰기 권한을 지정할 수 있다. Global 공유도 모든 사용자에게 무조건 공개한다는 뜻은 아니다. 세부 내용은 #05 후반부에서 다룬다.
 
 ---
 
@@ -125,9 +125,9 @@ index=_internal earliest=-15m
 
 ## 핵심 내용 정리
 
-Splunk Web의 App 공간에서 사용자 Role이 허용하는 Event를 검색하고, 대표 필드와 Knowledge Object를 활용해 해석한다. Chapter 01에서는 Splunk의 개념, 제품군, 데이터 처리 흐름과 기본 사용 환경을 살펴보았다. 다음 챕터에서는 Linux 서버 및 분산 클러스터에서 이 과정이 어떻게 구축되고 통신하는지 학습한다.
+Splunk Web의 App 공간에서 사용자 Role이 허용하는 Event를 검색하고, 대표 필드와 Knowledge Object를 활용해 해석한다. #01에서는 Splunk의 개념, 제품군, 데이터 처리 흐름과 기본 사용 환경을 살펴보았다. 다음 챕터에서는 Linux 서버 및 분산 클러스터에서 이 과정이 어떻게 구축되고 통신하는지 학습한다.
 
-- **이전 편:** [[Splunk 1.3] Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
+- **이전 편:** [Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
 - **다음 편:** `2.1 Splunk Enterprise 설치 및 서버 구성` (작성 예정)
 - **관련 글:** `5.4 Knowledge Object의 개념과 필드 확장 설정` (작성 예정)
 
