@@ -91,20 +91,21 @@ for(const path of paths){
       assert.ok(!deniedBody.includes('class="topbar"'),'Unauthorized document exposed protected UI');
     } else await anonymous.body?.cancel();
   }
-  const {response:allowed,body}=await readCurrentPage(path,{headers:{Cookie:cookie}},(body,response)=>response.status===200&&(path.endsWith('.svg')?/<svg\b/i.test(body):body.includes('class="topbar"')));
+  const {response:allowed,body}=await readCurrentPage(path,{headers:{Cookie:cookie}},(body,response)=>response.status===200&&(path.endsWith('.svg')?/<svg\b/i.test(body):body.includes('data-layout="minimal"')));
   secure(allowed);
   assert.ok(body.length>100,'Empty protected content');
   if(path.endsWith('.svg')) assert.ok(/<svg\b/i.test(body),'Missing SVG');
   else {
     assert.ok(/<html\b/i.test(body),'Missing HTML');
-    assert.ok(body.includes('class="topbar"'),'Missing shared UI');
+    assert.ok(body.includes('class="topbar"')&&body.includes('data-layout="minimal"'),'Missing minimal UI');
+    assert.ok(!/class="(?:sidebar|toc-side|hero|stats|chapter-card)"/.test(body),'Unexpected decorative layout');
     assert.ok(!/<script\b/i.test(body),'Unexpected script on protected content page');
     if(path==='/category/06-ojt/'){
-      const cardLinks=[...body.matchAll(/class="chapter-card" href="([^"]+)"/g)].map(m=>m[1]);
+      const cardLinks=[...body.matchAll(/class="chapter-row" href="([^"]+)"/g)].map(m=>m[1]);
       assert.ok(JSON.stringify(cardLinks)===JSON.stringify([...chapters].sort().reverse()),'Incorrect latest-first chapter cards');
     } else {
       assert.ok(body.includes('class="article-head"'),'Missing article heading');
-      assert.ok(body.includes('class="toc-side"'),'Missing table of contents');
+      assert.ok(body.includes('<details class="toc">'),'Missing collapsible table of contents');
       assert.ok(body.includes('class="pager"'),'Missing chapter navigation');
       for(const [,id] of body.matchAll(/href="#(section-\d+)"/g)) assert.ok(body.includes('id="'+id+'"'),'Broken TOC link');
     }

@@ -2,20 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { indexPage, articlePage, loginPage, chapterUrl } from './ui.mjs';
 const chapters=[1,2,3,5,8,9,11].map(n=>({id:String(n).padStart(2,'0')+'-fixture',number:n,label:String(n).padStart(2,'0'),title:'[OJT '+n+'] Fixture',shortTitle:'Fixture '+n,description:'Example <description>',tags:['OJT','SPL'],publishedAt:'2026-12-16T16:10:26+09:00'}));
-test('category renders descending cards and distinct ascending learning navigation',()=>{
+test('category renders a minimal descending list with a start link',()=>{
   const html=indexPage(chapters,19);
-  const cards=[...html.matchAll(/class="chapter-card" href="([^"]+)"/g)].map(m=>m[1]);
+  const cards=[...html.matchAll(/class="chapter-row" href="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(cards,[...chapters].reverse().map(chapterUrl));
-  const side=html.match(/<aside class="sidebar"[\s\S]*?<\/aside>/)[0];
-  assert.ok(side.indexOf(chapterUrl(chapters[0]))<side.indexOf(chapterUrl(chapters.at(-1))));
+  assert.ok(html.includes('href="'+chapterUrl(chapters[0])+'">01부터 학습하기'));
+  assert.doesNotMatch(html,/class="(?:sidebar|hero|stats|chapter-card)"/);
+  assert.match(html,/data-layout="minimal"/);
   assert.match(html,/Example &lt;description&gt;/);
   assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
   assert.doesNotMatch(html,/<script\b|<link[^>]+rel="stylesheet"/);
 });
-test('article uses active chapter, TOC, learning navigation and no external resources',()=>{
+test('article uses a single reading column, collapsible TOC and learning navigation',()=>{
   const c=chapters[2];
   const html=articlePage(c,chapters,'<h2 id="section-1">Sample heading</h2>',[{id:'section-1',text:'Sample heading',depth:2}]);
-  assert.match(html,new RegExp('href="'+chapterUrl(c)+'" aria-current="page"'));
+  assert.match(html,/<details class="toc">/);
+  assert.match(html,/data-layout="minimal"/);
+  assert.doesNotMatch(html,/class="(?:sidebar|toc-side)"/);
   assert.match(html,/href="#section-1"/);
   assert.match(html,/class="pager"/);
   assert.ok(html.includes(chapterUrl(chapters[1]))&&html.includes(chapterUrl(chapters[3])));
