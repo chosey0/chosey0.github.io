@@ -22,7 +22,7 @@ export default function CategoryLinks({ pathname, counts, onNavigate }: Category
             <ul className="learning-sidebar-chapters">
               {learningChapters.map(chapter => <li key={chapter.number}>
                 <a className="learning-sidebar-chapter" href={chapterUrl(chapter.number)} onClick={onNavigate}>
-                  <span className="learning-sidebar-number">#{String(chapter.number).padStart(2, '0')}</span>
+                  <span className="learning-sidebar-number">{'#' + String(chapter.number).padStart(2, '0')}</span>
                   <span>{chapter.title}</span>
                 </a>
               </li>)}

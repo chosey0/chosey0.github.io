@@ -159,7 +159,7 @@ for (const [page, initiallyOpen] of [['index.html', false], [learningPath.slice(
     assert.match(body, /<summary\b[^>]*aria-label="Splunk Learning chapters"[^>]*>/);
     const chapterLinks = [...body.matchAll(/href="\/category\/00-splunk-learning\/#chapter-(\d{2})"/g)].map(match => match[1]);
     assert.deepEqual(chapterLinks, expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
-    const chapterNumbers = [...body.matchAll(/<span[^>]*class="learning-sidebar-number"[^>]*>(#[0-9]{2})<\/span>/g)].map(match => match[1]);
+    const chapterNumbers = [...body.replace(/<!--[^]*?-->/g, '').matchAll(/<span[^>]*class="learning-sidebar-number"[^>]*>(#[0-9]{2})<\/span>/g)].map(match => match[1]);
     assert.deepEqual(chapterNumbers, expectedChapters.map((_, i) => '#' + String(i + 1).padStart(2, '0')));
   }
 }
