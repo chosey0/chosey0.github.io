@@ -148,3 +148,18 @@ for (const [id] of actualChapters.map(match => [match[1]])) {
 assert.ok(read('index.html').includes('href="' + learningPath + '"'), 'Missing learning category navigation');
 assert.deepEqual(links(learningHtml, 'posts'), new Set(publishedPaths.filter(path => path.startsWith('/posts/00-splunk-learning/'))));
 console.log('Verified all seven Splunk Learning chapters and published learning links.');
+
+ // Verify native chapter dropdown links in both desktop and mobile navigation.
+for (const [page, initiallyOpen] of [['index.html', false], [learningPath.slice(1) + 'index.html', true]]) {
+  const html = read(page);
+  const dropdowns = [...html.matchAll(/<details\b[^>]*class="learning-sidebar-dropdown"[^>]*>([\s\S]*?)<\/details>/g)];
+  assert.equal(dropdowns.length, 2, 'Expected desktop and mobile learning dropdowns: ' + page);
+  for (const [markup, body] of dropdowns) {
+    assert.equal(/\bopen(?:=""|\s|>)/.test(markup.slice(0, markup.indexOf('>') + 1)), initiallyOpen, 'Unexpected initial dropdown state: ' + page);
+    assert.match(body, /<summary\b[^>]*>[\s\S]*?00\. Splunk Learning[\s\S]*?<\/summary>/);
+    assert.ok(body.includes('href="' + learningPath + '"'));
+    const chapterLinks = [...body.matchAll(/href="\/category\/00-splunk-learning\/#chapter-(\d{2})"/g)].map(match => match[1]);
+    assert.deepEqual(chapterLinks, expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
+  }
+}
+console.log('Verified desktop and mobile learning dropdowns.');

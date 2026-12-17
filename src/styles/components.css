@@ -78,3 +78,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .learning-chapter h2 { font-size: 1.15rem; line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
 .learning-empty,.learning-post-list p { font-size: .9rem; color: var(--muted); margin: 0; }
 .learning-post-list li { padding: 8px 0; }
+
+/* Shared desktop and mobile learning navigation */
+.learning-sidebar-dropdown > summary { cursor: pointer; list-style: none; }
+.learning-sidebar-dropdown > summary::-webkit-details-marker { display: none; }
+.learning-sidebar-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.learning-sidebar-chevron { flex: none; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
+.learning-sidebar-dropdown[open] > summary .learning-sidebar-chevron { transform: rotate(45deg); }
+.learning-sidebar-chapters { list-style: none; margin: 4px 0 8px 14px; padding: 0 0 0 8px; border-inline-start: 1px solid var(--border); }
+.learning-sidebar-chapters a { display: flex; align-items: baseline; gap: 7px; padding: 6px 8px; border-radius: 5px; color: var(--muted); font-size: .81rem; line-height: 1.5; overflow-wrap: anywhere; }
+.learning-sidebar-chapters a:hover,.learning-sidebar-chapters a[aria-current="page"] { background: var(--hover); color: var(--accent); }
+.learning-sidebar-number { flex: none; font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
+.drawer-inner { height: 100%; box-sizing: border-box; }
