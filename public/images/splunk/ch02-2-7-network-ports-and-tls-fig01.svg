@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740" role="img" aria-labelledby="net271-title net271-desc"><title id="net271-title">Splunk 분산 환경 인스턴스별 네트워크 포트 및 통신 방향 구성도</title><desc id="net271-desc">연결 개시 노드 → 리스닝 노드 · 일반적인 포트 예시 · 세부 방화벽 규칙은 본문 매트릭스 참조</desc><defs><marker id="net271-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="net271-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="net271-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="net271-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="net271-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="net271-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="net271-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker></defs><rect x="1" y="1" width="1238" height="738" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk 분산 환경 인스턴스별 네트워크 포트 및 통신 방향 구성도</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">연결 개시 노드 → 리스닝 노드 · 일반적인 포트 예시 · 세부 방화벽 규칙은 본문 매트릭스 참조</text>
+<rect x="48" y="100" width="1144" height="168" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="126" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">관리 계층 (Control Plane · TCP 8089)</text>
+<rect x="64" y="142" width="272" height="108" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="200" y="169" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Deployment Server</text>
+<text x="200" y="195" font-size="13" font-weight="500" fill="#B45309" text-anchor="middle">DS · Phone Home 수신</text>
+<text x="200" y="221" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">App 다운로드</text>
+<rect x="344" y="142" width="272" height="108" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="480" y="169" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Cluster Manager</text>
+<text x="480" y="195" font-size="13" font-weight="500" fill="#B45309" text-anchor="middle">CM · Peer 상태 조율</text>
+<text x="480" y="221" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Discovery / Generation</text>
+<rect x="624" y="142" width="272" height="108" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="760" y="169" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">License Manager</text>
+<text x="760" y="195" font-size="13" font-weight="500" fill="#B45309" text-anchor="middle">LM · 사용량 보고 수신</text>
+<text x="760" y="221" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">License Peer</text>
+<rect x="904" y="142" width="272" height="108" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="1040" y="169" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Deployer · MC</text>
+<text x="1040" y="195" font-size="13" font-weight="500" fill="#B45309" text-anchor="middle">번들 배포 · 관제</text>
+<text x="1040" y="221" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">각 관리 역할별 통신</text>
+<rect x="48" y="360" width="308" height="284" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="64" y="386" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">1. 수집 계층 (Ingestion)</text>
+<rect x="64" y="402" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="202" y="426" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Universal Forwarder (UF)</text>
+<text x="202" y="448" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">업무 서버 · S2S 송신</text>
+<rect x="64" y="478" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="202" y="502" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Heavy Forwarder (HF)</text>
+<text x="202" y="524" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">S2S :9997 · HEC :8088</text>
+<rect x="64" y="554" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="202" y="578" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Syslog Collector / SC4S</text>
+<text x="202" y="600" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">UDP/TCP :514 · TLS :6514</text>
+<rect x="444" y="360" width="352" height="284" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="460" y="386" font-size="15" font-weight="700" fill="#047857" text-anchor="start">2. 색인·저장 계층 (Indexer Cluster)</text>
+<rect x="460" y="406" width="156" height="120" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="538" y="430" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">IDX-01</text>
+<text x="538" y="454" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">S2S :9997</text>
+<text x="538" y="474" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">HEC :8088</text>
+<text x="538" y="494" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">관리 :8089</text>
+<rect x="624" y="406" width="156" height="120" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="702" y="430" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">IDX-02..N</text>
+<text x="702" y="454" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">S2S :9997</text>
+<text x="702" y="474" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">HEC :8088</text>
+<text x="702" y="494" font-size="12" font-weight="500" fill="#334155" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">관리 :8089</text>
+<path d="M538 526 L538 563 L702 563 L702 526" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#net271-green)" marker-end="url(#net271-green)"/>
+<rect x="545" y="550" width="150" height="26" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="620" y="566.5" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">Bucket 복제 :9887</text>
+<text x="620" y="606" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">Web UI 비활성화 권장</text>
+<rect x="884" y="360" width="308" height="284" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="900" y="386" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">3. 검색·접속 계층 (Search)</text>
+<rect x="900" y="402" width="276" height="54" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="1038" y="422" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">사용자 → Web LB</text>
+<text x="1038" y="441" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">HTTPS :443</text>
+<path d="M1038 456 L1038 492" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#net271-indigo)"/>
+<rect x="968" y="459" width="140" height="25" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1038" y="475" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">Web :8000 TLS</text>
+<rect x="900" y="492" width="276" height="136" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="1038" y="515" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Search Head Cluster</text>
+<text x="1038" y="536" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">관리 :8089 · 아티팩트 :9100</text>
+<text x="1038" y="556" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">KV Store :8191 (기존 MongoDB)</text>
+<text x="1038" y="574" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">10.6 Sidecar 포트 별도 확인</text>
+<rect x="912" y="588" width="252" height="26" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1038" y="605" font-size="12" font-weight="500" fill="#BE123C" text-anchor="middle">내부 App Server :8065</text>
+<path d="M202 360 L202 250" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#net271-blue)"/>
+<rect x="116" y="282" width="172" height="30" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="202" y="301" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">UF Pull :8089</text>
+<path d="M502 250 L502 360" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#net271-amber)" marker-end="url(#net271-amber)"/>
+<rect x="425" y="284" width="154" height="30" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="502" y="302.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">CM ↔ Peer :8089</text>
+<path d="M730 360 L730 250" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#net271-green)"/>
+<rect x="650" y="315" width="160" height="30" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="730" y="333.5" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">사용량 보고 :8089</text>
+<path d="M1080 250 L1080 360" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-start="url(#net271-amber)" marker-end="url(#net271-amber)"/>
+<rect x="998" y="281" width="164" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1080" y="300.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">배포 / 조회 :8089</text>
+<path d="M356 470 L444 470" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#net271-blue)"/>
+<rect x="359" y="431" width="82" height="33" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="400" y="450.5" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">S2S :9997</text>
+<path d="M356 585 L444 585" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#net271-blue)"/>
+<rect x="359" y="545" width="82" height="32" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="400" y="564" font-size="10" font-weight="500" fill="#1D4ED8" text-anchor="middle">HEC :8088</text>
+<path d="M884 515 L796 515" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#net271-indigo)"/>
+<rect x="799" y="474" width="82" height="33" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="840" y="493.5" font-size="10" font-weight="500" fill="#4338CA" text-anchor="middle">검색 :8089</text>
+<rect x="314" y="322" width="304" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="466" y="339" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">Discovery :8089 · UF/HF → CM</text>
+<rect x="817" y="322" width="350" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="992" y="339" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">SH → CM · MC → Enterprise :8089</text>
+<rect x="48" y="666" width="1144" height="42" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="64" y="683" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">방화벽 주의: :8065 내부 통신용 · :514 전용 Syslog Collector 권장 · DS는 클라이언트 개시</text>
+<text x="64" y="699" font-size="11" font-weight="500" fill="#334155" text-anchor="start">복제 포트는 설정값 기준 · Deployer와 SHC는 다운로드 경로도 확인 · HEC는 실제 수신 구성에 한해 허용</text>
+</g></svg>
