@@ -20,7 +20,7 @@
   --accent: #34d399; --accent-bright: #10b981;
   --hover: #24282e; --active: #17332b;
 }
-html { scroll-padding-top: calc(var(--header-height) + 24px); }
+html { scroll-padding-top: calc(var(--header-height) + 24px); scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
@@ -39,4 +39,4 @@ button { cursor: pointer; }
   .site-grid { grid-template-columns: 240px minmax(0, 1fr) 200px; gap: 48px; }
   .right-column { display: block; position: sticky; top: calc(var(--header-height) + 32px); align-self: start; max-height: calc(100dvh - var(--header-height) - 48px); overflow: auto; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: 0s !important; } }

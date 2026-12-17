@@ -34,6 +34,23 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
   let source: HTMLImageElement;
   let scale = 1;
   let fit = 1;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let wheelFrame = 0;
+  let wheelTarget = 1;
+
+  function stopWheelZoom() {
+    if (!wheelFrame) return;
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
+  }
+
+  function maxScale() {
+    return Math.max(4, fit * 4);
+  }
+
+  function clampScale(value: number) {
+    return Math.max(fit, Math.min(maxScale(), value));
+  }
 
   // Coordinates are fractions of the original image, independent of its rendered size.
   function center(): [number, number] {
@@ -50,8 +67,8 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
   }
 
   function zoom(value: number, [x, y] = center(), anchor?: [number, number]) {
-    const max = Math.max(4, fit * 4);
-    scale = Math.max(fit, Math.min(max, value));
+    stopWheelZoom();
+    scale = clampScale(value);
     const width = source.naturalWidth * scale;
     const height = source.naturalHeight * scale;
     image.style.width = width + 'px';
@@ -70,7 +87,7 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
     canvas.classList.toggle('zoomed', scale > fit);
     percent.value = Math.round(scale * 100) + '%';
     minus.disabled = scale === fit;
-    plus.disabled = scale === max;
+    plus.disabled = scale === maxScale();
   }
 
   function fitScale() {
@@ -126,11 +143,29 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
     if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     const delta = Math.max(-240, Math.min(240, event.deltaY * unit));
-    const next = scale * Math.pow(1.5, -delta / 240);
-    if (event.target !== image) return zoom(next);
+    // Accumulate high-frequency input without queuing a separate animation per tick.
+    const from = scale;
+    const continuing = wheelFrame && (wheelTarget - from) * delta < 0;
+    wheelTarget = clampScale((continuing ? wheelTarget : from) * Math.pow(1.5, -delta / 240));
+    stopWheelZoom();
+    if (wheelTarget === from) return;
+    const point = event.target === image ? imagePoint(image, event) : center();
     const box = canvas.getBoundingClientRect();
-    zoom(next, imagePoint(image, event), [event.clientX - box.left, event.clientY - box.top]);
+    const anchor: [number, number] | undefined = event.target === image
+      ? [event.clientX - box.left, event.clientY - box.top] : undefined;
+    if (reducedMotion.matches) return zoom(wheelTarget, point, anchor);
+    const start = performance.now();
+    function animate(now: number) {
+      wheelFrame = 0;
+      const t = Math.max(0, (now - start) / 140);
+      if (t >= 1 || reducedMotion.matches) return zoom(wheelTarget, point, anchor);
+      zoom(wheelTarget + (from - wheelTarget) * (1 - t) ** 3, point, anchor);
+      wheelFrame = requestAnimationFrame(animate);
+    }
+    wheelFrame = requestAnimationFrame(animate);
   }, { passive: false });
+  viewer.addEventListener('close', stopWheelZoom);
+  canvas.addEventListener('pointerdown', stopWheelZoom);
   viewer.addEventListener('click', event => {
     if (event.target === viewer || (event.target === canvas && scale === fit)) viewer.close();
   });
