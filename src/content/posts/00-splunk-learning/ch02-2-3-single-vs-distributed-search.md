@@ -211,7 +211,7 @@ index=web_idx earliest=-1h latest=now
 
 Single Instance는 소규모 환경에 적합한 단순한 구조지만 리소스 경합과 단일 장애점이 있다. Distributed Search는 독립적인 Forwarder 분산 전송과 Search Head의 검색 분배, Search Peer의 병렬 처리 및 결과 병합을 통해 확장할 수 있는 구조를 제공한다. 데이터 복제와 검색 계층 이중화, 중앙 설정 관리는 별도로 설계해야 한다.
 
-- **다음 편:** `2.4 Splunk 분산 환경의 관리 서버` (작성 예정)
+- **다음 편:** [Splunk 분산 환경의 관리 서버](/posts/00-splunk-learning/ch02-2-4-management-servers/)
 - **관련 글:** `2.5 Indexer Cluster의 구조와 동작 원리` (작성 예정)
 
 ## 참고 자료
