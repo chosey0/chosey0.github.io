@@ -6,7 +6,11 @@ Astro static site for https://chosey0.github.io/.
 
 Use Node.js 24 LTS. Run `npm install`, `npm run check`, and `npm run dev`. Run `npm run build` followed by `npm run preview` to test Pagefind with the generated site. Commit the generated `package-lock.json` for reproducible builds.
 
-The homepage and series navigation use the published chapter and section order for learning links. Keep related reading in the article and let the layout supply previous and next links. The SEO check also rejects unrendered emphasis in article prose. For closing parentheses followed by Korean particles, use inline HTML emphasis when necessary.
+## 디자인 시스템과 화면 검증
+
+- [디자인 시스템 유지보수 가이드](docs/design-system.md)에서 색상 변수, 글자 크기, 반응형 레이아웃, 화면별 담당 파일과 검증 절차를 확인할 수 있습니다.
+- [기술 블로그 작성 가이드](src/content/posts/04-engineering-journal/blog-guide.md)는 목차, 표, 태그, 실습 정답을 작성하는 방법을 설명합니다. 학습 글의 이전·다음 편은 글의 챕터와 절 번호로 자동 연결합니다.
+- 화면을 수정하면 `npm run check`, `npm run build`, `node scripts/check-seo.mjs`를 실행하고 `npm run preview`에서 변경한 경로를 확인합니다. 메뉴를 연 채 화면을 넓히는 동작과 키보드 이동은 브라우저에서 검사합니다. 방문 분석 팝업은 운영 주소에서만 자동으로 열립니다.
 
 ## Publishing
 

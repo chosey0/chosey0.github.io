@@ -30,6 +30,7 @@ Consult `package.json`, `astro.config.mjs`, and the workflow for actual versions
 | `src/pages/` | Static routes, article listings, tag results, sitemap, and OG endpoints |
 | `src/layouts/`, `src/components/` | Shared layouts and UI components |
 | `src/styles/` | Shared theme, typography, components, and code styling |
+| [`docs/design-system.md`](docs/design-system.md) | Design tokens, responsive behavior, component ownership, and browser checks |
 | `src/utils/render-og.ts` | Generated OG card design |
 | `src/constants/seo.ts` | Public SEO and analytics configuration |
 | `scripts/` | Font preparation and build/deployment verification |
@@ -173,14 +174,18 @@ OJT is a separate restricted publication, not a public category. Never commit it
 
 ## 8. UI and design contracts
 
+Use [the design system guide](docs/design-system.md) and the relevant source files when changing shared UI. Update the guide and its browser checks when a design decision changes. Keep author-facing examples in the [writing guide](src/content/posts/04-engineering-journal/blog-guide.md) consistent with the rendered result.
+
 Maintain the existing visual language and shared component architecture. Support light and dark themes, desktop and mobile layouts, accessible contrast, keyboard navigation, visible focus, and reduced-motion preferences.
 
-- **Tags:** Use the shared `TagList.astro` component in post cards and article headers. Tags are rounded badges with technology-specific hover and focus colors. Clicking or tapping a badge navigates to its exact tag result page. Generate new tag routes automatically and preserve full result sets without the full-text search limit.
-- **Answer disclosures:** Use `details.lab-answer` and `summary`. The initial state is closed. Preserve the internal Chevron icon, right/down state change, blue summary text in both themes, and clickable summary area. Prevent the default disclosure marker from protruding outside the component.
-- **Article navigation:** Preserve the table of contents, breadcrumbs, category navigation, code syntax highlighting, and copy controls.
-- **Search:** Preserve Pagefind full-text search and independent tag browsing. Do not index list pages as duplicate article content.
-- **OG cards:** Generate white-background, 1200 × 630 PNG cards with dark text and emerald accents. Preserve the category, article title, branding, and up to four tags. Maintain Korean font support, text wrapping, and truncation for long titles. Use existing font preparation and verification scripts; do not commit generated font caches.
-- **Shared styles:** Use existing CSS variables and components before adding local overrides. Check long Korean labels, narrow screens, wrapping, and layout boundaries. Avoid unnecessary JavaScript for native link or disclosure behavior.
+- **Layout** — Keep header offsets and responsive breakpoints consistent across CSS and component logic. Close the mobile dialog when switching to the desktop sidebar. Check focus, scrolling and link activation after resizing with the menu open.
+- **Splunk Learning** — Keep the category link and chapter toggle independent. Preserve stable chapter anchors, published counts, upcoming labels and the selected chapter in both menus. Derive the first, previous and next lessons from published chapter and section order. Avoid duplicate links in article prose.
+- **Tags** — Use the shared `TagList.astro` component in post cards and article headers. In compact lists, show the first two unique tags and an accessible disclosure for the rest. Keep the complete list in article headers. Tags are rounded badges with technology-specific hover and focus colors. Clicking or tapping a badge navigates to its exact tag result page. Generate new tag routes automatically and preserve full result sets without the full-text search limit.
+- **Answer disclosures** — Use `details.lab-answer` and `summary`. The initial state is closed. Preserve the internal Chevron icon, right/down state change, blue summary text in both themes, and clickable summary area. Prevent the default disclosure marker from protruding outside the component.
+- **Article navigation** — Preserve the responsive table of contents, current section marker, reading progress, breadcrumbs, category navigation, syntax highlighting and copy controls. Keep wide tables and code independently scrollable.
+- **Search** — Preserve Pagefind full-text search, highlighted results, keyboard navigation, Korean input composition and independent tag browsing. Do not index list pages as duplicate article content.
+- **OG cards** — Generate white-background, 1200 × 630 PNG cards with dark text and emerald accents. Preserve the category, article title, branding, and up to four tags. Maintain Korean font support, text wrapping, and truncation for long titles. Use existing font preparation and verification scripts; do not commit generated font caches.
+- **Shared styles** — Use existing CSS variables and components before adding local overrides. Check long Korean labels, narrow screens, wrapping, and layout boundaries. Avoid unnecessary JavaScript for native link or disclosure behavior.
 
 ## 9. SEO, URLs, and visitor analytics
 
@@ -196,7 +201,7 @@ Maintain the existing visual language and shared component architecture. Support
 
 - Keep analytics opt-in and production-only. Do not load GTM, GA4, or associated tracking requests before explicit consent.
 - Use the existing shared analytics implementation. GTM takes precedence when configured; avoid a duplicate GA4 loader or noscript iframe. Keep advertising consent denied and advertising personalization and Google Signals disabled as configured.
-- Preserve the established consent flow unless the user requests a change: first-visit prompt, explicit Allow/Reject choices, stored decisions, re-prompt on a later navigation at least one hour after rejection, and manual consent changes from the privacy page. Rejection remains effective until explicit consent. Both the first-visit dialog and the manual privacy settings dialog require a choice and have no close icon or Escape dismissal. The privacy notice is accessible before a choice.
+- Preserve the established consent flow unless the user requests a change: first-visit prompt, explicit Allow/Reject choices, stored decisions, re-prompt on a later navigation at least one hour after rejection, and manual consent changes from the privacy page. Rejection remains effective until explicit consent. Both the first-visit dialog and the manual privacy settings dialog require a choice and have no close icon or Escape dismissal. Keep the privacy notice accessible before a choice. Block backdrop dismissal and search shortcuts while consent is pending. Test withdrawal across tabs.
 - Keep the privacy notice consistent with collection and withdrawal behavior. Do not introduce new trackers or collect raw search queries, customer information, credentials, or personal identifiers through analytics.
 - Use existing public configuration variables for verification and measurement IDs. Do not store service-account keys, access tokens, or secrets in public variables or source code.
 - Distinguish code integration from external account setup. Claim live measurement or search engine ownership verification only when actually confirmed.
@@ -237,7 +242,7 @@ For affected features, inspect the following:
 | Article content | Valid front matter, correct category/path, readable Markdown/MDX, accurate examples, references, and anonymization |
 | Labs | Visible tasks, closed solutions, readable code and expected results, working disclosure interaction |
 | Tags | Article-header and list badges, hover/focus styles, exact tag destinations, complete published result sets |
-| UI | Light/dark mode, desktop/mobile layout, keyboard operation, wrapping, and visual alignment |
+| UI | Run the relevant [browser checks](docs/design-system.md) in both themes. Check the 1024px menu transition and 1280px article contents transition when layout changes. |
 | SEO or routes | Canonical URLs, sitemap inclusion/exclusion, metadata, redirects, OG image availability |
 | Analytics | No tracking before consent, granted/rejected/revoked behavior, production-origin guard, and no duplicate loader |
 | Production release | Successful CI build, successful Pages deployment, and relevant live checks |
