@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="multi282-title multi282-desc"><title id="multi282-title">Site 1 전체 장애 시 재해 복구(DR) 및 수집 우회</title><desc id="multi282-desc">사이트별 검색 가능 사본 · 생존 Manager · 수집 및 사용자 전환 경로 확보를 가정</desc><defs><marker id="multi282-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="multi282-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="multi282-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="multi282-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="multi282-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="multi282-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="multi282-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker></defs><rect x="1" y="1" width="1198" height="718" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Site 1 전체 장애 시 재해 복구(DR) 및 수집 우회</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">사이트별 검색 가능 사본 · 생존 Manager · 수집 및 사용자 전환 경로 확보를 가정</text>
+<rect x="410" y="100" width="380" height="86" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="426" y="126" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">Cluster Manager · 생존</text>
+<text x="600" y="150" font-size="12" font-weight="500" fill="#B45309" text-anchor="middle">독립 관리 장애 영역</text>
+<text x="600" y="171" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">장애 감지 · Generation 갱신</text>
+<rect x="48" y="216" width="362" height="260" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="64" y="242" font-size="15" font-weight="700" fill="#BE123C" text-anchor="start">Site 1 · 사이트 장애</text>
+<rect x="64" y="260" width="330" height="62" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="229" y="284" font-size="14" font-weight="700" fill="#BE123C" text-anchor="middle">Site 1 SH / SHC</text>
+<text x="229" y="305" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">DOWN · 사용자 접속 불가</text>
+<rect x="64" y="334" width="330" height="62" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="229" y="358" font-size="14" font-weight="700" fill="#BE123C" text-anchor="middle">Site 1 Indexer Peers</text>
+<text x="229" y="379" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">DOWN · 로컬 사본 접근 불가</text>
+<text x="229" y="435" font-size="13" font-weight="500" fill="#BE123C" text-anchor="middle">원래 사이트 복귀 후 Fix-up</text>
+<text x="229" y="454" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">사이트 RF/SF는 미충족 가능</text>
+<rect x="530" y="216" width="622" height="260" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="546" y="242" font-size="15" font-weight="700" fill="#047857" text-anchor="start">Site 2 · 생존 영역</text>
+<rect x="546" y="257" width="590" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="562" y="279" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">생존 Forwarder</text>
+<text x="562" y="300" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Discovery 장애 전환 정책 · S2S :9997</text>
+<rect x="546" y="323" width="590" height="58" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="562" y="345" font-size="14" font-weight="700" fill="#047857" text-anchor="start">Site 2 Indexer Peers</text>
+<text x="562" y="366" font-size="12" font-weight="500" fill="#334155" text-anchor="start">복제 완료된 B1 검색 가능 · 미전파 데이터는 위험</text>
+<rect x="546" y="389" width="590" height="58" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="562" y="411" font-size="14" font-weight="700" fill="#4338CA" text-anchor="start">Site 2 독립 SH / SHC</text>
+<text x="562" y="432" font-size="12" font-weight="500" fill="#334155" text-anchor="start">DNS·LB 전환 후 기존 및 신규 이벤트 검색</text>
+<path d="M690 186 L690 202 L841 202 L841 216" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#multi282-amber)"/>
+<rect x="850" y="180" width="264" height="27" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="982" y="197" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">생존 Peer 제어 · 복귀 후 Fix-up</text>
+<path d="M410 346 L530 346" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#multi282-blue)"/>
+<rect x="416" y="294" width="108" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="470" y="312.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">생존 수집</text>
+<text x="470" y="326.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">전환 정책</text>
+<text x="470" y="375" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">접속 전환</text>
+<text x="470" y="392" font-size="11" font-weight="500" fill="#4338CA" text-anchor="middle">별도 구성</text>
+<rect x="48" y="504" width="534" height="180" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="530" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">DR 설계 주의 ① CM 보호와 복구</text>
+<text x="66" y="559" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 관리 장애 영역 분리 또는 CM Redundancy 구성</text>
+<text x="66" y="586" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 자동 선출과 DNS / VIP 전환은 별도 확인</text>
+<text x="66" y="613" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 재기동 시 RF 조건으로 인덱싱 차단 가능</text>
+<text x="66" y="640" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 복귀 후 Fix-up 및 사이트별 RF/SF 검증</text>
+<rect x="618" y="504" width="534" height="180" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="634" y="530" font-size="15" font-weight="700" fill="#BE123C" text-anchor="start">DR 설계 주의 ② SHC 정족수</text>
+<text x="636" y="559" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 2+2 (4대): 한 사이트 장애 → 2/4, Quorum 3 미달</text>
+<text x="636" y="586" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 2+2+1 (5대): 한 사이트 장애 → 최소 3/5 생존</text>
+<text x="636" y="613" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• 독립 SHC: 별도 App·지식 객체·KV Store 동기화</text>
+<text x="636" y="640" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• SHC 연동 시 site0 권장 · RPO/RTO 별도 검증</text>
+</g></svg>
