@@ -33,7 +33,7 @@ The Jekyll guide and About page have been migrated; the original Jekyll files re
 
 ## 제한 공개 교육 자료
 
-OJT는 공개 사이트의 카테고리 및 검색 대상에서 제외한다. 인증 서버의 구축 코드는 `private-ojt/README.md`에 있다. 원본과 인증 정보는 공개 저장소에 커밋하지 않는다. 기존 Git 이력의 공개 여부는 별도 처리 대상이다.
+OJT는 별도 비공개 저장소에서 관리하고 인증된 Worker로 배포한다. 공개 사이트의 카테고리 및 검색 대상에서 제외하며, 원본과 인증 정보는 이 저장소에 커밋하지 않는다. 기존 브랜치 이력은 정리했으나 GitHub의 이전 객체 및 제3자 사본은 남을 수 있다.
 
 ## 공개 글 작성 및 정보 보호 원칙
 

@@ -166,7 +166,7 @@ Sanitize material before writing it into the repository or committing it. Public
 
 ### Restricted OJT material
 
-OJT is a separate restricted publication, not a public category. Never commit its Markdown, SVGs, generated pages, access tokens, or session secrets to this public repository, including drafts. The `private-ojt/` directory contains deployment code only; private input and build output must remain ignored and be maintained in a genuinely private location. Publish only through the authenticated Worker with every asset request checked. Previously published Git history is a residual exposure and requires separately authorized remediation. Do not claim that deleting current files erases prior copies.
+OJT is a separate restricted publication, not a public category. Never commit its Markdown, SVGs, generated pages, access tokens, or session secrets to this public repository, including drafts. The `private-ojt/` directory contains retired migration code only. Maintain and deploy OJT exclusively from the dedicated private repository through the authenticated Worker. The public branch histories were filtered to remove historical OJT source and image blobs. Old Git objects, pull request references, caches, and external copies may still exist. Never merge or push pre-cleanup history back into this repository.
 
 ## 8. UI and design contracts
 
