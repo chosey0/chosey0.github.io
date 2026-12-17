@@ -5,6 +5,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ReadingTools from '../components/ReadingTools.astro';
+import ImageViewer from '../components/ImageViewer.astro';
 import CodeCopyController from '../components/CodeCopyController';
 import { categoryFor } from '../constants/categories';
 import { learningCategory } from '../constants/learning';
@@ -52,6 +53,7 @@ const next = lessons[index + 1];
     </nav>
   )}
   <ReadingTools/>
+  <ImageViewer/>
   <CodeCopyController client:idle/>
   <TableOfContents slot="toc" headings={headings}/>
 </BaseLayout>

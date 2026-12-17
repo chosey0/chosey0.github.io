@@ -1,0 +1,196 @@
+---
+import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
+---
+<template id="image-trigger">
+  <button type="button" class="image-trigger" aria-haspopup="dialog">
+    <span aria-hidden="true"><ZoomIn size={17}/></span>
+  </button>
+</template>
+
+<dialog class="image-viewer" aria-label="이미지 확대 보기" data-pagefind-ignore>
+  <div class="controls">
+    <span class="caption"></span>
+    <button class="icon-button" type="button" data-minus aria-label="축소" title="축소 (−)"><Minus size={19}/></button>
+    <output aria-label="확대 비율"></output>
+    <button class="icon-button" type="button" data-plus aria-label="확대" title="확대 (+)"><Plus size={19}/></button>
+    <button class="icon-button fit" type="button" title="전체 보기 (0)"><Scan size={17}/>전체 보기</button>
+    <button class="icon-button close" type="button" aria-label="닫기" title="닫기 (Esc)"><X size={21}/></button>
+  </div>
+  <div class="canvas" tabindex="0" role="region" aria-label="이미지 영역" aria-describedby="viewer-help">
+    <img alt="" draggable="false"/>
+  </div>
+  <span id="viewer-help" class="sr-only">확대 후 드래그하거나 방향키로 이동하세요. 더하기와 빼기로 배율을 조절하고 0으로 전체를 봅니다.</span>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.image-viewer')!;
+  const canvas = viewer.querySelector<HTMLElement>('.canvas')!;
+  const image = viewer.querySelector('img')!;
+  const caption = viewer.querySelector<HTMLElement>('.caption')!;
+  const percent = viewer.querySelector('output')!;
+  const minus = viewer.querySelector<HTMLButtonElement>('[data-minus]')!;
+  const plus = viewer.querySelector<HTMLButtonElement>('[data-plus]')!;
+  const template = document.querySelector<HTMLTemplateElement>('#image-trigger')!;
+  let source: HTMLImageElement;
+  let scale = 1;
+  let fit = 1;
+
+  // Coordinates are fractions of the original image, independent of its rendered size.
+  function center(): [number, number] {
+    const bounds = image.getBoundingClientRect();
+    const box = canvas.getBoundingClientRect();
+    return [(box.left + canvas.clientWidth / 2 - bounds.left) / bounds.width,
+            (box.top + canvas.clientHeight / 2 - bounds.top) / bounds.height];
+  }
+
+  function clickedPoint(img: HTMLImageElement, event: MouseEvent): [number, number] {
+    if (!event.detail) return [0.5, 0.5];
+    const rect = img.getBoundingClientRect();
+    return [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height];
+  }
+
+  function zoom(value: number, [x, y] = center()) {
+    const max = Math.max(4, fit * 4);
+    scale = Math.max(fit, Math.min(max, value));
+    image.style.width = source.naturalWidth * scale + 'px';
+    image.style.height = source.naturalHeight * scale + 'px';
+    canvas.scrollLeft = image.offsetWidth * x - canvas.clientWidth / 2;
+    canvas.scrollTop = image.offsetHeight * y - canvas.clientHeight / 2;
+    canvas.classList.toggle('zoomed', scale > fit);
+    percent.value = Math.round(scale * 100) + '%';
+    minus.disabled = scale === fit;
+    plus.disabled = scale === max;
+  }
+
+  function fitScale() {
+    return Math.min(canvas.offsetWidth / source.naturalWidth, canvas.offsetHeight / source.naturalHeight);
+  }
+
+  function openImage(img: HTMLImageElement, event: MouseEvent) {
+    source = img;
+    image.alt = img.alt;
+    image.src = img.currentSrc || img.src;
+    caption.textContent = img.alt || '이미지 확대 보기';
+    caption.title = caption.textContent;
+    image.style.width = image.style.height = '0px';
+    viewer.showModal();
+    fit = fitScale();
+    // Keep the overview if it already enlarges the inline figure substantially.
+    const inline = img.clientWidth / img.naturalWidth;
+    const readingScale = Math.min(Math.max(1, inline * 1.5), fit * 3);
+    zoom(fit >= inline * 1.4 ? fit : readingScale, clickedPoint(img, event));
+    canvas.focus({ preventScroll: true });
+  }
+
+  for (const img of document.querySelectorAll<HTMLImageElement>('article .prose img')) {
+    if (img.closest('a, button, [role="button"]')) continue;
+    function enable() {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const target = img.closest('picture') || img;
+      const trigger = template.content.querySelector('button')!.cloneNode(true) as HTMLButtonElement;
+      trigger.setAttribute('aria-label', (img.alt || '이미지') + ' 확대 보기');
+      trigger.addEventListener('click', event => {
+        trigger.focus({ preventScroll: true });
+        openImage(img, event);
+      });
+      target.before(trigger);
+      trigger.prepend(target);
+    }
+    if (img.complete) enable();
+    else img.addEventListener('load', enable, { once: true });
+  }
+
+  minus.onclick = () => zoom(scale / 1.5);
+  plus.onclick = () => zoom(scale * 1.5);
+  viewer.querySelector<HTMLButtonElement>('.fit')!.onclick = () => zoom(fit);
+  viewer.querySelector<HTMLButtonElement>('.close')!.onclick = () => viewer.close();
+  image.addEventListener('click', event => {
+    if (scale === fit) zoom(Math.min(fit * 3, Math.max(1, fit * 1.5)), clickedPoint(image, event));
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer || (event.target === canvas && scale === fit)) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === '+' || event.key === '=') zoom(scale * 1.5);
+    else if (event.key === '-') zoom(scale / 1.5);
+    else if (event.key === '0') zoom(fit);
+    else return;
+    event.preventDefault();
+  });
+  new ResizeObserver(() => {
+    if (!viewer.open) return;
+    const fitted = scale === fit;
+    fit = fitScale();
+    zoom(fitted ? fit : scale);
+  }).observe(viewer);
+
+  // Touch uses native scrolling, including momentum. Add grab-to-pan for a mouse.
+  let startX = 0;
+  let startY = 0;
+  canvas.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || scale <= fit) return;
+    startX = event.clientX + canvas.scrollLeft;
+    startY = event.clientY + canvas.scrollTop;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!canvas.hasPointerCapture(event.pointerId) || event.pointerType !== 'mouse') return;
+    canvas.scrollLeft = startX - event.clientX;
+    canvas.scrollTop = startY - event.clientY;
+  });
+</script>
+
+<style>
+  .image-trigger {
+    display: block;
+    position: relative;
+    max-width: 100%;
+    border-radius: 6px;
+    cursor: zoom-in;
+  }
+  .image-trigger span {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .image-trigger:is(:hover, :focus-visible) span { color: var(--accent); background: var(--active); }
+  .image-viewer {
+    margin: auto;
+    width: calc(100% - 40px);
+    height: calc(100dvh - 40px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .image-viewer[open] { display: flex; flex-direction: column; }
+  .controls { display: flex; gap: 4px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  .caption { flex: 1; font-weight: 600; padding-inline: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .controls button { min-width: 44px; min-height: 44px; color: var(--text); }
+  .controls button:disabled { opacity: .35; cursor: default; background: transparent; }
+  .controls output { width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .controls .fit { gap: 6px; color: var(--accent); font-size: .88rem; font-weight: 600; }
+  .controls .close { margin-left: 6px; }
+  .canvas { display: flex; flex: 1; overflow: auto; overscroll-behavior: contain; background: var(--bg); }
+  .canvas:focus-visible { outline-offset: -2px; }
+  .canvas img { flex: none; max-width: none; margin: auto; user-select: none; }
+  .canvas:not(.zoomed) img { cursor: zoom-in; }
+  .zoomed { cursor: grab; }
+  .zoomed:active { cursor: grabbing; }
+  @media (max-width: 640px), (max-height: 480px) {
+    .image-viewer { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .controls { justify-content: space-between; gap: 0; padding: 4px; }
+    .caption { display: none; }
+  }
+</style>
