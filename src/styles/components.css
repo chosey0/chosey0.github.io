@@ -79,20 +79,26 @@ body:has(dialog[open]) { overflow: hidden; }
 .learning-post-list li { padding: 8px 0; }
 
 /* Shared desktop and mobile learning navigation */
-.learning-sidebar-dropdown > summary { cursor: pointer; list-style: none; }
-.learning-sidebar-dropdown > summary::-webkit-details-marker { display: none; }
 .learning-sidebar-chevron { flex: none; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
-.learning-sidebar-dropdown[open] > summary .learning-sidebar-chevron { transform: rotate(45deg); }
+.learning-sidebar-toggle[aria-expanded="true"] .learning-sidebar-chevron { transform: rotate(45deg); }
 .learning-sidebar-chapters { list-style: none; margin: 4px 0 8px 14px; padding: 0 0 0 8px; border-inline-start: 1px solid var(--border); }
 .learning-sidebar-chapters a { display: flex; align-items: baseline; gap: 7px; padding: 6px 8px; border-radius: 5px; color: var(--muted); font-size: .81rem; line-height: 1.5; overflow-wrap: anywhere; }
 .learning-sidebar-chapters a:hover,.learning-sidebar-chapters a[aria-current="page"] { background: var(--hover); color: var(--accent); }
 .learning-sidebar-number { flex: none; font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
 .drawer-inner { height: 100%; box-sizing: border-box; }
 
-.learning-sidebar-item { position: relative; }
-.learning-sidebar-category { padding-right: 35px; }
-.learning-sidebar-toggle { position: absolute; top: 0; right: 0; width: 32px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--muted); }
 .learning-sidebar-toggle:hover { background: var(--hover); color: var(--text); }
 .learning-chapter:first-of-type { padding-top: 12px; }
 .learning-post-list a { font-weight: 600; }
 .learning-post-list li + li { border-top: 1px solid var(--border); }
+
+/* The category row and the disclosure button occupy separate grid columns.
+   Opening the chapter list never changes the position of either column. */
+.category-list .category-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 38px; }
+.category-list .category-link > span { min-width: 0; overflow-wrap: anywhere; }
+.category-list .category-count { justify-self: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.category-list > li:not(.learning-sidebar-item) > .category-link { padding-inline-end: 44px; }
+.learning-sidebar-row { display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: stretch; }
+.learning-sidebar-category { min-width: 0; }
+.learning-sidebar-toggle { display: flex; align-items: center; justify-content: center; width: 34px; min-height: 38px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--muted); }
+.learning-sidebar-chapters[hidden] { display: none !important; }

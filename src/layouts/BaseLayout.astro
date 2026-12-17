@@ -6,7 +6,7 @@ import AnalyticsTag from '../components/AnalyticsTag.astro';
 import { seo } from '../constants/seo';
 import DesktopSidebar from '../components/DesktopSidebar.astro';
 import { site } from '../constants/site';
-import { groupPosts } from '../utils/posts';
+import { getCategoryCounts } from '../utils/posts';
 import { defaultOgPath, OG_WIDTH, OG_HEIGHT } from '../utils/og';
 import '../styles/global.css';
 interface Props {
@@ -41,7 +41,7 @@ const structuredData = article ? {
   url: canonical, description, inLanguage: 'ko',
 } : undefined;
 const jsonLd = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c');
-const counts = Object.fromEntries((await groupPosts()).map(group => [group.slug, group.posts.length]));
+const counts = await getCategoryCounts();
 ---
 <!doctype html>
 <html lang="ko">

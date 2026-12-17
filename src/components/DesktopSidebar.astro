@@ -4,5 +4,5 @@ interface Props { pathname: string; counts: Record<string, number> }
 const { pathname, counts } = Astro.props;
 ---
 <aside class="desktop-sidebar">
-  <CategoryLinks pathname={pathname} counts={counts}/>
+  <CategoryLinks client:load pathname={pathname} counts={counts} navigationId="desktop"/>
 </aside>

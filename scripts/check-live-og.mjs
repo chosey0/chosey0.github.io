@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { expectedCategoryCounts, verifyCategoryNavigation } from './check-category-nav.mjs';
 import { readFileSync } from 'node:fs';
 const migration = JSON.parse(readFileSync(new URL('../src/constants/category-migration.json', import.meta.url), 'utf8'));
 const origin = 'https://chosey0.github.io';
@@ -31,6 +32,15 @@ async function check() {
     const response = await get(origin + '/og/posts/' + from + '.png');
     assert.match(response.headers.get('content-type') ?? '', /^image\/png\b/i);
   }
+  const expectedCounts = expectedCategoryCounts(posts);
+  const manifest = await (await get(origin + '/category-counts.json')).json();
+  assert.deepEqual(manifest.counts, expectedCounts, 'Live category counts manifest differs from sitemap');
+  if (process.env.GITHUB_SHA) assert.equal(manifest.revision, process.env.GITHUB_SHA, 'Live counts manifest belongs to an older deployment');
+  for (const slug of Object.keys(expectedCounts)) {
+    const pathname = '/category/' + slug + '/';
+    verifyCategoryNavigation(await (await get(origin + pathname)).text(), pathname, expectedCounts);
+  }
+  console.log('Verified both sidebars across every live category: ' + JSON.stringify(expectedCounts));
   const learningPath = '/category/00-splunk-learning/';
   const learningHtml = await (await get(origin + learningPath)).text();
   const expectedLearning = posts.map(url => new URL(url).pathname).filter(path => path.startsWith('/posts/00-splunk-learning/'));
@@ -46,6 +56,7 @@ async function check() {
   const tagResults = new Map();
   for (const page of pages) {
     const html = await (await get(page)).text();
+    verifyCategoryNavigation(html, new URL(page).pathname, expectedCounts);
     if (page !== origin + '/') {
       const header = html.match(/<header\b[^>]*class="article-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
       assert.ok(header, 'Missing article header: ' + page);
@@ -73,6 +84,7 @@ async function check() {
   }
   for (const [href, expectedPosts] of tagResults) {
     const html = await (await get(origin + href)).text();
+    verifyCategoryNavigation(html, href, expectedCounts);
     const found = new Set([...html.matchAll(/href="(\/posts\/[^"]+\/)"/g)].map(match => match[1]));
     assert.deepEqual(found, expectedPosts, 'Incorrect live tag search results: ' + href);
   }
