@@ -31,6 +31,15 @@ async function check() {
     const response = await get(origin + '/og/posts/' + from + '.png');
     assert.match(response.headers.get('content-type') ?? '', /^image\/png\b/i);
   }
+  const learningPath = '/category/00-splunk-learning/';
+  const learningHtml = await (await get(origin + learningPath)).text();
+  const expectedLearning = posts.map(url => new URL(url).pathname).filter(path => path.startsWith('/posts/00-splunk-learning/'));
+  const learningLinks = new Set([...learningHtml.matchAll(/href="(\/posts\/00-splunk-learning\/[^"]+\/)"/g)].map(match => match[1]));
+  assert.deepEqual(learningLinks, new Set(expectedLearning), 'Live learning category is missing posts');
+  const chapterOne = learningHtml.match(/<section\b[^>]*id="chapter-01"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(chapterOne, 'Missing live chapter 01');
+  assert.deepEqual([...chapterOne.matchAll(/href="(\/posts\/00-splunk-learning\/ch01-1-[^"]+\/)"/g)].map(match => match[1]), expectedLearning.filter(path => path.includes('/ch01-1-')).sort(), 'Live chapter 01 articles are missing or out of order');
+  console.log('Verified live Splunk Learning category: ' + learningLinks.size + ' published posts');
   const pages = [origin + '/', ...posts];
   const tagResults = new Map();
   for (const page of pages) {

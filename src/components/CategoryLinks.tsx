@@ -11,14 +11,15 @@ export default function CategoryLinks({ pathname, counts, onNavigate }: Category
       const active = pathname === href || pathname.startsWith('/posts/' + category.slug + '/');
       const linkClass = active ? 'category-link active' : 'category-link';
       if (category.slug === learningCategory) {
-        return <li key={category.slug}>
+        return <li key={category.slug} className="learning-sidebar-item">
+          <a className={linkClass + ' learning-sidebar-category'} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={onNavigate}>
+            <span>{category.title}</span><small>{counts[category.slug] ?? 0}</small>
+          </a>
           <details className="learning-sidebar-dropdown" open={active}>
-            <summary className={linkClass}>
-              <span className="learning-sidebar-label"><span className="learning-sidebar-chevron" aria-hidden="true"/>{category.title}</span>
-              <small>{counts[category.slug] ?? 0}</small>
+            <summary className="learning-sidebar-toggle" aria-label="Splunk Learning chapters" title="Expand or collapse chapters">
+              <span className="learning-sidebar-chevron" aria-hidden="true"/>
             </summary>
             <ul className="learning-sidebar-chapters">
-              <li><a className="learning-sidebar-overview" href={href} aria-current={pathname === href ? 'page' : undefined} onClick={onNavigate}>All chapters</a></li>
               {learningChapters.map(chapter => <li key={chapter.number}>
                 <a className="learning-sidebar-chapter" href={chapterUrl(chapter.number)} onClick={onNavigate}>
                   <span className="learning-sidebar-number">{String(chapter.number).padStart(2, '0')}</span>

@@ -69,11 +69,10 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 580px) { .search-trigger span,.search-trigger kbd { display: none; } .header-actions { gap: 3px; } .github-link { display: none; } }
 
 /* Splunk Learning chapter index */
-.learning-chapter-nav { border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 18px 0 32px; }
-.learning-chapter-nav ol,.learning-post-list { list-style: none; margin: 0; padding: 0; }
-.learning-chapter-nav a,.learning-post-list a { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; overflow-wrap: anywhere; }
-.learning-chapter-nav a:hover,.learning-post-list a:hover { color: var(--accent); }
-.learning-chapter-nav a span,.learning-post-list a span { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); flex: none; }
+.learning-post-list { list-style: none; margin: 0; padding: 0; }
+.learning-post-list a { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; overflow-wrap: anywhere; }
+.learning-post-list a:hover { color: var(--accent); }
+.learning-post-list a span { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); flex: none; }
 .learning-chapter { scroll-margin-top: calc(var(--header-height) + 20px); border-bottom: 1px solid var(--border); padding: 18px 0 22px; }
 .learning-chapter h2 { font-size: 1.15rem; line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
 .learning-empty,.learning-post-list p { font-size: .9rem; color: var(--muted); margin: 0; }
@@ -82,7 +81,6 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Shared desktop and mobile learning navigation */
 .learning-sidebar-dropdown > summary { cursor: pointer; list-style: none; }
 .learning-sidebar-dropdown > summary::-webkit-details-marker { display: none; }
-.learning-sidebar-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .learning-sidebar-chevron { flex: none; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
 .learning-sidebar-dropdown[open] > summary .learning-sidebar-chevron { transform: rotate(45deg); }
 .learning-sidebar-chapters { list-style: none; margin: 4px 0 8px 14px; padding: 0 0 0 8px; border-inline-start: 1px solid var(--border); }
@@ -90,3 +88,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .learning-sidebar-chapters a:hover,.learning-sidebar-chapters a[aria-current="page"] { background: var(--hover); color: var(--accent); }
 .learning-sidebar-number { flex: none; font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
 .drawer-inner { height: 100%; box-sizing: border-box; }
+
+.learning-sidebar-item { position: relative; }
+.learning-sidebar-category { padding-right: 35px; }
+.learning-sidebar-toggle { position: absolute; top: 0; right: 0; width: 32px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--muted); }
+.learning-sidebar-toggle:hover { background: var(--hover); color: var(--text); }
+.learning-chapter:first-of-type { padding-top: 12px; }
+.learning-post-list a { font-weight: 600; }
+.learning-post-list li + li { border-top: 1px solid var(--border); }

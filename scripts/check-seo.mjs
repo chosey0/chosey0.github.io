@@ -142,7 +142,7 @@ const actualChapters = [...learningHtml.matchAll(/<h2[^>]*id="chapter-(\d{2})-ti
 assert.deepEqual(actualChapters.map(match => match[1]), expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
 assert.deepEqual(actualChapters.map(match => match[2].replace(/&amp;/g, '&').trim()), expectedChapters);
 for (const [id] of actualChapters.map(match => [match[1]])) {
-  assert.ok(learningHtml.includes('href="#chapter-' + id + '"'));
+  assert.ok(learningHtml.includes('href="' + learningPath + '#chapter-' + id + '"'));
   assert.ok(learningHtml.includes('id="chapter-' + id + '"'));
 }
 assert.ok(read('index.html').includes('href="' + learningPath + '"'), 'Missing learning category navigation');
@@ -156,10 +156,18 @@ for (const [page, initiallyOpen] of [['index.html', false], [learningPath.slice(
   assert.equal(dropdowns.length, 2, 'Expected desktop and mobile learning dropdowns: ' + page);
   for (const [markup, body] of dropdowns) {
     assert.equal(/\bopen(?:=""|\s|>)/.test(markup.slice(0, markup.indexOf('>') + 1)), initiallyOpen, 'Unexpected initial dropdown state: ' + page);
-    assert.match(body, /<summary\b[^>]*>[\s\S]*?00\. Splunk Learning[\s\S]*?<\/summary>/);
-    assert.ok(body.includes('href="' + learningPath + '"'));
+    assert.match(body, /<summary\b[^>]*aria-label="Splunk Learning chapters"[^>]*>/);
     const chapterLinks = [...body.matchAll(/href="\/category\/00-splunk-learning\/#chapter-(\d{2})"/g)].map(match => match[1]);
     assert.deepEqual(chapterLinks, expectedChapters.map((_, i) => String(i + 1).padStart(2, '0')));
   }
 }
 console.log('Verified desktop and mobile learning dropdowns.');
+
+// Chapter 01 must list its published articles immediately in learning order.
+const chapterOne = learningHtml.match(/<section\b[^>]*id="chapter-01"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(chapterOne, 'Missing chapter 01');
+const chapterOneLinks = [...chapterOne.matchAll(/href="(\/posts\/00-splunk-learning\/ch01-1-[^"]+\/)"/g)].map(match => match[1]);
+const expectedChapterOne = publishedPaths.filter(path => /\/posts\/00-splunk-learning\/ch01-1-/.test(path)).sort();
+assert.deepEqual(chapterOneLinks, expectedChapterOne, 'Chapter 01 posts missing or out of order');
+assert.ok(!learningHtml.includes('class="learning-chapter-nav"'), 'Duplicate chapter navigation');
+console.log('Verified immediate Chapter 01 post listing.');
