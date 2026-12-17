@@ -1,4 +1,8 @@
 ---
 import { site } from '../constants/site';
 ---
-<footer class="site-footer"><span>© {new Date().getFullYear()} chosey0</span><a href="/privacy/">개인정보 및 분석 설정</a><a href={site.repository}>GitHub 소스 코드</a></footer>
+<footer class="site-footer mt-16 flex flex-wrap justify-between gap-3 border-t border-border py-6 text-[.78rem] text-muted">
+  <span>© {new Date().getFullYear()} chosey0</span>
+  <a href="/privacy/" class="hover:text-accent">개인정보 및 분석 설정</a>
+  <a href={site.repository} class="hover:text-accent">GitHub 소스 코드</a>
+</footer>

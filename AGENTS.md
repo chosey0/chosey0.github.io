@@ -16,7 +16,7 @@ Use `README.md` for development and deployment details, the technical blog writi
 
 ## 2. Technology stack and repository layout
 
-The site is a static Astro application hosted on GitHub Pages. Use Node.js 24 LTS, Astro, TypeScript, React, Markdown/MDX, Tailwind CSS and shared CSS, Shiki for syntax highlighting, Pagefind for full-text search, and GitHub Actions for CI and deployment. Open Graph images are generated at build time with `@napi-rs/canvas`.
+The site is a static Astro application hosted on GitHub Pages. Use Node.js 24 LTS, Astro, TypeScript, React, Markdown/MDX, Tailwind CSS v4, Shiki for syntax highlighting, Pagefind for full-text search, and GitHub Actions for CI and deployment. Open Graph images are generated at build time with `@napi-rs/canvas`.
 
 Consult `package.json`, `astro.config.mjs`, and the workflow for actual versions and commands. Prefer existing dependencies and components. Do not introduce a new framework, server runtime, database, or external service without a task-related reason.
 
@@ -29,7 +29,7 @@ Consult `package.json`, `astro.config.mjs`, and the workflow for actual versions
 | `src/utils/posts.ts`, `src/utils/tags.ts` | Published content selection and tag grouping |
 | `src/pages/` | Static routes, article listings, tag results, sitemap, and OG endpoints |
 | `src/layouts/`, `src/components/` | Shared layouts and UI components |
-| `src/styles/` | Shared theme, typography, components, and code styling |
+| `src/styles/global.css` | Tailwind entry point, theme tokens, shared patterns, Markdown, and Shiki |
 | [`docs/design-system.md`](docs/design-system.md) | Design tokens, responsive behavior, component ownership, and browser checks |
 | `src/utils/render-og.ts` | Generated OG card design |
 | `src/constants/seo.ts` | Public SEO and analytics configuration |
@@ -185,7 +185,8 @@ Maintain the existing visual language and shared component architecture. Support
 - **Article navigation** — Preserve the responsive table of contents, current section marker, reading progress, breadcrumbs, category navigation, syntax highlighting and copy controls. Keep wide tables and code independently scrollable.
 - **Search** — Preserve Pagefind full-text search, highlighted results, keyboard navigation, Korean input composition and independent tag browsing. Do not index list pages as duplicate article content.
 - **OG cards** — Generate white-background, 1200 × 630 PNG cards with dark text and emerald accents. Preserve the category, article title, branding, and up to four tags. Maintain Korean font support, text wrapping, and truncation for long titles. Use existing font preparation and verification scripts; do not commit generated font caches.
-- **Shared styles** — Use existing CSS variables and components before adding local overrides. Check long Korean labels, narrow screens, wrapping, and layout boundaries. Avoid unnecessary JavaScript for native link or disclosure behavior.
+- **Tailwind CSS** — Keep component layout, responsive rules, and states in Astro and React utility classes. Use complete class strings in conditional branches so Tailwind can detect them. Keep `src/styles/global.css` as the single stylesheet. Define tokens with `@theme inline`, register any new template directories with `@source`, and use `@layer` with `@apply` for shared patterns and generated Markdown or Shiki elements. Preserve runtime values for tag hues, zoom geometry, and reading progress.
+- **UI checks** — Preserve class and data hooks used by scripts and tests. Compare the same pages and viewports before and after style changes, including dark mode, keyboard focus, reduced motion, long Korean labels, and layout boundaries. Check the built site because an undetected utility may produce no CSS.
 
 ## 9. SEO, URLs, and visitor analytics
 

@@ -7,9 +7,15 @@ import { formatDate } from '../utils/date';
 interface Props { post: Post }
 const { post } = Astro.props;
 ---
-<article class="post-card">
-  <div class="post-meta"><a href={'/category/' + post.data.category + '/'}>{categoryFor(post.data.category).title}</a><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time><span>약 {readingMinutes(post.body)}분 읽기</span></div>
-  <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
-  <p>{post.data.description}</p>
+<article class="post-card border-b border-border py-[22px] narrow:py-[18px]">
+  <div class="post-meta narrow:gap-x-[9px] narrow:gap-y-[3px] narrow:text-[.75rem]">
+    <a class="hover:text-accent" href={'/category/' + post.data.category + '/'}>{categoryFor(post.data.category).title}</a>
+    <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+    <span>약 {readingMinutes(post.body)}분 읽기</span>
+  </div>
+  <h2 class="mt-[5px] mb-1.5 text-[1.25rem] text-balance">
+    <a class="hover:text-accent" href={postUrl(post)}>{post.data.title}</a>
+  </h2>
+  <p class="line-clamp-2 text-[.94rem] text-muted">{post.data.description}</p>
   <TagList tags={post.data.tags} compact/>
 </article>

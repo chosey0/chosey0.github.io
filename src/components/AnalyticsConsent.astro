@@ -2,50 +2,22 @@
 import { seo } from '../constants/seo';
 const enabled = import.meta.env.PROD && Boolean(seo.containerId || seo.measurementId);
 const isPrivacyPage = /^\/privacy\/?$/.test(Astro.url.pathname);
+const action = 'min-h-11 rounded-[7px] border font-semibold';
 ---
 {enabled && (
-  <section class="analytics-settings" aria-label="방문 분석 설정">
-    {isPrivacyPage && <button type="button" class="settings-link" data-analytics-open hidden>방문 분석 설정</button>}
-    <dialog class="analytics-dialog" data-analytics-panel aria-labelledby="analytics-title" aria-describedby="analytics-description">
-      <div class="analytics-heading">
-        <h2 id="analytics-title" tabindex="-1" autofocus>방문 분석을 허용하시겠어요?</h2>
+  <section class="analytics-settings text-[.8rem] has-[.settings-link]:mb-6" aria-label="방문 분석 설정">
+    {isPrivacyPage && <button type="button" class="settings-link py-1 text-muted hover:text-accent" data-analytics-open hidden>방문 분석 설정</button>}
+    <dialog class="analytics-dialog fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[440px] max-w-[calc(100%-32px)] overflow-y-auto rounded-[14px] p-6 text-[.94rem] leading-[1.65] shadow-[0_18px_64px_rgb(0_0_0/0.22)] backdrop:bg-[#00000094] narrow:p-5" data-analytics-panel aria-labelledby="analytics-title" aria-describedby="analytics-description">
+      <div class="analytics-heading mb-3 flex items-center justify-between gap-3">
+        <h2 id="analytics-title" class="text-[1.25rem] font-bold tracking-[-.025em] focus:[outline:none]" tabindex="-1" autofocus>방문 분석을 허용하시겠어요?</h2>
       </div>
-      <p id="analytics-description">블로그 개선을 위해 Google Analytics로 방문 통계를 수집합니다. 허용할 때만 분석이 시작되며, 거부해도 모든 글을 읽을 수 있습니다.</p>
-      {!isPrivacyPage && <a class="privacy-link" href="/privacy/">개인정보 및 방문 분석 안내</a>}
-      <p data-analytics-status role="status" hidden></p>
-      <div class="analytics-actions">
-        <button type="button" data-analytics-accept>허용</button>
-        <button type="button" data-analytics-decline>거부</button>
+      <p id="analytics-description" class="mb-3">블로그 개선을 위해 Google Analytics로 방문 통계를 수집합니다. 허용할 때만 분석이 시작되며, 거부해도 모든 글을 읽을 수 있습니다.</p>
+      {!isPrivacyPage && <a class="privacy-link inline-block text-[.85rem] text-muted underline underline-offset-[3px] hover:text-accent" href="/privacy/">개인정보 및 방문 분석 안내</a>}
+      <p class="mt-2.5 mb-3 text-[.8rem] text-muted" data-analytics-status role="status" hidden></p>
+      <div class="analytics-actions mt-[22px] grid grid-cols-2 gap-2.5">
+        <button type="button" class:list={[action, 'border-confirm bg-confirm text-white hover:border-confirm-hover hover:bg-confirm-hover']} data-analytics-accept>허용</button>
+        <button type="button" class:list={[action, 'border-border bg-canvas text-ink hover:border-accent hover:bg-hover']} data-analytics-decline>거부</button>
       </div>
     </dialog>
   </section>
 )}
-<style>
-  .analytics-settings { font-size: .8rem; }
-  .analytics-settings:has(.settings-link) { margin: 0 0 1.5rem; }
-  .settings-link { color: var(--muted); padding: .25rem 0; }
-  .settings-link:hover, .privacy-link:hover { color: var(--accent); }
-  .analytics-dialog {
-    position: fixed; inset: 0; margin: auto;
-    width: min(440px, calc(100% - 32px)); max-width: calc(100% - 32px);
-    max-height: calc(100dvh - 32px); overflow-y: auto;
-    border: 1px solid var(--border); border-radius: 14px;
-    background: var(--surface); color: var(--text);
-    padding: 24px; box-shadow: 0 18px 64px rgb(0 0 0 / .22);
-    font-size: .94rem; line-height: 1.65;
-  }
-  .analytics-dialog::backdrop { background: rgb(0 0 0 / .58); }
-  .analytics-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .analytics-heading h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; margin: 0; }
-  .analytics-heading h2:focus { outline: none; }
-  .analytics-dialog p { margin: 0 0 12px; }
-  .privacy-link { display: inline-block; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: .85rem; }
-  [data-analytics-status] { color: var(--muted); font-size: .8rem; margin-top: 10px !important; }
-  .analytics-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-  .analytics-actions button { min-height: 44px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); font-weight: 600; }
-  .analytics-actions button:hover { border-color: var(--accent); background: var(--hover); }
-  .analytics-actions [data-analytics-accept] { background: #047857; border-color: #047857; color: #fff; }
-  .analytics-actions [data-analytics-accept]:hover { background: #065f46; border-color: #065f46; }
-  .analytics-settings [hidden] { display: none !important; }
-  @media (max-width: 480px) { .analytics-dialog { padding: 20px; } }
-</style>

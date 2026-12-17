@@ -58,9 +58,9 @@ async function check() {
     const html = await (await get(page)).text();
     verifyCategoryNavigation(html, new URL(page).pathname, expectedCounts);
     if (page !== origin + '/') {
-      const header = html.match(/<header\b[^>]*class="article-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+      const header = html.match(/<header\b[^>]*class="(?:[^"]*\s)?article-header(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/header>/)?.[1];
       assert.ok(header, 'Missing article header: ' + page);
-      const badges = [...header.matchAll(/<a\b[^>]*class="tag-badge"[^>]*>/g)];
+      const badges = [...header.matchAll(/<a\b[^>]*class="(?:[^"]*\s)?tag-badge(?:\s[^"]*)?"[^>]*>/g)];
       const hasTags = html.includes('property="article:tag"');
       assert.ok(!hasTags || badges.length, 'Missing live header tag badges: ' + page);
       for (const [badge] of badges) {

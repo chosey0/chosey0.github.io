@@ -13,10 +13,10 @@ interface Props { group: TagGroup }
 const { group } = Astro.props;
 ---
 <BaseLayout title={`#${group.tag} 태그 검색`} description={`${group.tag} 태그가 지정된 모든 게시글을 확인합니다.`} noindex>
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Tags</span></nav>
+  <nav class="breadcrumbs mb-[22px] flex flex-wrap gap-2 text-[.83rem] text-muted" aria-label="Breadcrumb"><a class="hover:text-accent" href="/">Home</a><span aria-hidden="true">/</span><span>Tags</span></nav>
   <section class="page-heading tag-results-heading">
     <p class="eyebrow">Tag search</p>
-    <h1>#{group.tag}</h1>
+    <h1 class="wrap-anywhere">#{group.tag}</h1>
     <p>이 태그가 지정된 게시글 {group.posts.length}개</p>
   </section>
   <section aria-label={`${group.tag} 태그 검색 결과`}>

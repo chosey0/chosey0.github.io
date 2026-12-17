@@ -12,5 +12,5 @@ export default function CodeCopyButton({ code }: { code: HTMLElement }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setState('idle'), 1800);
   }
-  return <button type="button" className="copy-button" onClick={copy} aria-label="Copy code" aria-live="polite">{state === 'copied' ? <Check size={14}/> : <Copy size={14}/>} {state === 'copied' ? 'Copied' : state === 'error' ? 'Failed' : 'Copy'}</button>;
+  return <button type="button" className="copy-button inline-flex items-center gap-[5px] rounded-sm px-[7px] py-1 text-[.75rem] text-muted hover:bg-hover hover:text-ink" onClick={copy} aria-label="Copy code" aria-live="polite">{state === 'copied' ? <Check size={14}/> : <Copy size={14}/>} {state === 'copied' ? 'Copied' : state === 'error' ? 'Failed' : 'Copy'}</button>;
 }

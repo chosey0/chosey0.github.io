@@ -1,8 +1,12 @@
 ---
 import { ArrowUp } from 'lucide-react';
 ---
-<div class="reading-progress" aria-hidden="true"></div>
-<a class="back-to-top" href="#main-content" aria-label="맨 위로" hidden>
+<div class="reading-progress pointer-events-none fixed inset-x-0 top-[calc(var(--header-height)-2px)] z-[21] h-0.5 origin-left bg-accent [transform:scaleX(0)]" aria-hidden="true"></div>
+<a class:list={[
+  'back-to-top fixed right-4 bottom-[calc(16px+env(safe-area-inset-bottom))] z-10 grid size-11 place-items-center rounded-[50%] border border-border bg-surface text-muted shadow-[0_2px_8px_rgb(0_0_0_/_0.08)] hover:text-accent',
+  'compact:top-[calc((var(--header-height)-38px)/2)] compact:right-[108px] compact:z-[22]',
+  'compact:size-[38px] compact:rounded-md compact:shadow-none',
+]} href="#main-content" aria-label="맨 위로" hidden>
   <ArrowUp size={19} aria-hidden="true"/>
 </a>
 
@@ -81,43 +85,3 @@ import { ArrowUp } from 'lucide-react';
     }).observe(table);
   });
 </script>
-
-<style>
-  .reading-progress {
-    position: fixed;
-    inset: calc(var(--header-height) - 2px) 0 auto;
-    z-index: 21;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    pointer-events: none;
-  }
-  .back-to-top:not([hidden]) {
-    position: fixed;
-    z-index: 10;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    right: 16px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    border-radius: 50%;
-    box-shadow: 0 2px 8px rgb(0 0 0 / .08);
-  }
-  @media (max-width: 580px) {
-    .back-to-top:not([hidden]) {
-      top: calc((var(--header-height) - 38px) / 2);
-      right: 108px;
-      z-index: 22;
-      width: 38px;
-      height: 38px;
-      box-shadow: none;
-      border-radius: 6px;
-    }
-  }
-  .back-to-top:hover { color: var(--accent); }
-</style>

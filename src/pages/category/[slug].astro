@@ -21,60 +21,38 @@ const firstLesson = chapters.find(chapter => chapter.posts.length)?.posts[0];
     <p class="eyebrow">Splunk Engineer</p>
     <h1>{category.title}</h1>
     <p>{category.description}</p>
-    {isLearning ? <div class="learning-overview">
+    {isLearning ? <div class="learning-overview mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[.88rem]">
       <p>총 {chapters.length}개 챕터 · 게시글 {posts.length}편</p>
-      {firstLesson && <a class="start-learning" href={postUrl(firstLesson)}>
+      {firstLesson && <a class="start-learning inline-flex min-h-11 items-center gap-[7px] text-[.94rem] font-[650] text-accent underline-offset-4 hover:underline" href={postUrl(firstLesson)}>
         처음부터 학습하기 <ArrowRight size={16} aria-hidden="true"/>
       </a>}
     </div> : <p>게시글 {posts.length}편</p>}
   </section>
   {isLearning ? <>
-    {chapters.map(chapter => <section class:list={['learning-chapter', { 'is-upcoming': !chapter.posts.length }]} id={chapterId(chapter.number)} aria-labelledby={chapterId(chapter.number) + '-title'}>
-      <h2 id={chapterId(chapter.number) + '-title'}>#{String(chapter.number).padStart(2, '0')}. {chapter.title}</h2>
+    {chapters.map(chapter => <section class:list={[
+      'learning-chapter group/chapter border-b border-border',
+      chapter.posts.length
+        ? 'mt-7 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 pb-2'
+        : 'is-upcoming flex items-center justify-between gap-3 py-[15px]',
+    ]} id={chapterId(chapter.number)} aria-labelledby={chapterId(chapter.number) + '-title'}>
+      <h2 class:list={[
+        'leading-[1.45] text-balance wrap-anywhere group-target/chapter:text-accent',
+        chapter.posts.length ? 'text-[1.25rem]' : 'text-[1rem] font-[550] text-muted',
+      ]} id={chapterId(chapter.number) + '-title'}>#{String(chapter.number).padStart(2, '0')}. {chapter.title}</h2>
       {chapter.posts.length ? <>
-        <p class="chapter-count">{chapter.posts.length}편</p>
-        <ol class="learning-post-list">
-          {chapter.posts.map(post => <li>
-            <a href={postUrl(post)} aria-label={chapter.number + '.' + post.data.section + ' ' + post.data.title}>
-              <span>{chapter.number}.{post.data.section}</span>
-              <strong>{post.data.title}</strong>
-              <ChevronRight size={16} aria-hidden="true"/>
-              <p>{post.data.description}</p>
+        <p class="chapter-count text-[.87rem] text-muted tabular-nums">{chapter.posts.length}편</p>
+        <ol class="learning-post-list col-span-full">
+          {chapter.posts.map(post => <li class="not-first:border-t border-border">
+            <a class="group/lesson grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-[5px] py-4 leading-[1.5] font-semibold hover:text-accent focus-visible:text-accent compact:gap-x-2"
+              href={postUrl(post)} aria-label={chapter.number + '.' + post.data.section + ' ' + post.data.title}>
+              <span class="font-mono text-[.8rem] text-muted">{chapter.number}.{post.data.section}</span>
+              <strong class="text-[1.03rem] font-[650]">{post.data.title}</strong>
+              <ChevronRight className="self-center text-muted group-hover/lesson:text-accent group-focus-visible/lesson:text-accent" size={16} aria-hidden="true"/>
+              <p class="col-[2/-1] text-[.9rem] leading-[1.7] font-normal text-muted compact:col-span-full">{post.data.description}</p>
             </a>
           </li>)}
         </ol>
-      </> : <p class="learning-empty">준비 중</p>}
+      </> : <p class="learning-empty flex-none text-[.8rem] text-muted">준비 중</p>}
     </section>)}
   </> : posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}
 </BaseLayout>
-
-<style>
-  .learning-overview {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 4px 16px; margin-top: 16px; font-size: .88rem;
-  }
-  .start-learning {
-    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-    color: var(--accent); font-size: .94rem; font-weight: 650;
-  }
-  .start-learning:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .learning-chapter:not(.is-upcoming) {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
-    gap: 4px 12px; margin-top: 28px; padding-bottom: 8px;
-  }
-  .chapter-count { color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
-  .learning-post-list { grid-column: 1 / -1; }
-  .learning-post-list a {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: baseline; gap: 5px 12px; padding: 16px 0; line-height: 1.5;
-  }
-  .learning-post-list strong { font-size: 1.03rem; font-weight: 650; }
-  .learning-post-list p { grid-column: 2 / -1; font-weight: 400; line-height: 1.7; }
-  .learning-post-list :global(svg) { align-self: center; color: var(--muted); }
-  .learning-post-list a:is(:hover, :focus-visible),
-  .learning-post-list a:is(:hover, :focus-visible) :global(svg) { color: var(--accent); }
-  @media (max-width: 580px) {
-    .learning-post-list a { column-gap: 8px; }
-    .learning-post-list p { grid-column: 1 / -1; }
-  }
-</style>

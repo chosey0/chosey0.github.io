@@ -31,10 +31,14 @@ export default function Sidebar(props: Props) {
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }
-  return <div className="mobile-nav">
+  return <div className="mobile-nav lg:hidden">
     <button ref={trigger} type="button" className="icon-button" onClick={() => setOpen(true)} aria-label="메뉴 열기" aria-expanded={open}><Menu size={21} /></button>
-    <dialog ref={dialog} className="drawer" aria-label="사이트 메뉴" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
-      <div className="drawer-inner"><div className="dialog-header"><strong>카테고리</strong><button className="icon-button" type="button" onClick={close} aria-label="메뉴 닫기"><X size={20} /></button></div>
+    <dialog ref={dialog} className="drawer fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-dvh w-[min(330px,88vw)] max-w-[88vw] border-0 p-0" aria-label="사이트 메뉴" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      <div className="drawer-inner h-full min-h-full overflow-auto p-5">
+        <div className="dialog-header">
+          <strong>카테고리</strong>
+          <button className="icon-button focus-visible:-outline-offset-2" type="button" onClick={close} aria-label="메뉴 닫기"><X size={20} /></button>
+        </div>
         <CategoryLinks {...props} navigationId="mobile" onNavigate={close} />
       </div>
     </dialog>

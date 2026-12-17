@@ -8,6 +8,8 @@ Use Node.js 24 LTS. Run `npm install`, `npm run check`, and `npm run dev`. Run `
 
 ## 디자인 시스템과 화면 검증
 
+Astro와 React 컴포넌트에 Tailwind CSS v4 유틸리티를 사용합니다. [global.css](src/styles/global.css)는 공통 스타일 진입점입니다. 색상과 글꼴은 `@theme inline`에 연결하고, 여러 화면에서 공유하는 패턴이나 Markdown과 Shiki가 생성한 요소는 `@layer`에서 관리합니다. 새 컴포넌트 경로를 추가하면 `@source` 범위도 확인합니다.
+
 - [디자인 시스템 유지보수 가이드](docs/design-system.md)에서 색상 변수, 글자 크기, 반응형 레이아웃, 화면별 담당 파일과 검증 절차를 확인할 수 있습니다.
 - [기술 블로그 작성 가이드](src/content/posts/04-engineering-journal/blog-guide.md)는 목차, 표, 태그, 실습 정답을 작성하는 방법을 설명합니다. 학습 글의 이전·다음 편은 글의 챕터와 절 번호로 자동 연결합니다.
 - 화면을 수정하면 `npm run check`, `npm run build`, `node scripts/check-seo.mjs`를 실행하고 `npm run preview`에서 변경한 경로를 확인합니다. 메뉴를 연 채 화면을 넓히는 동작과 키보드 이동은 브라우저에서 검사합니다. 방문 분석 팝업은 운영 주소에서만 자동으로 열립니다.

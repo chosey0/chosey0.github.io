@@ -7,47 +7,22 @@ const visible = headings.filter(heading => heading.depth >= 2 && heading.depth <
 const Container = compact ? 'details' : 'div';
 ---
 {visible.length > 0 && (
-  <nav class:list={['toc', { 'toc-compact': compact }]} aria-label="이 글의 목차" data-pagefind-ignore>
-    <Container>
+  <nav class:list={['toc', compact && 'toc-compact mb-6 rounded-lg border border-border bg-surface xl:hidden']} aria-label="이 글의 목차" data-pagefind-ignore>
+    <Container class="group">
       {compact
-        ? <summary><List size={17} aria-hidden="true"/>이 글의 목차<ChevronDown size={16} aria-hidden="true"/></summary>
+        ? <summary class="flex cursor-pointer list-none items-center gap-[9px] px-[15px] py-[11px] text-[.9rem] font-semibold [&::-webkit-details-marker]:hidden">
+            <List className="text-accent" size={17} aria-hidden="true"/>이 글의 목차
+            <ChevronDown className="ms-auto group-open:rotate-180" size={16} aria-hidden="true"/>
+          </summary>
         : <p class="nav-label">이 글의 목차</p>}
-      <ul>{visible.map(heading => (
-        <li class={'toc-depth-' + heading.depth}>
-          <a href={'#' + heading.slug}>{heading.text}</a>
+      <ul class:list={['mb-3 border-s border-border', compact ? 'mx-4' : 'mt-3']}>{visible.map(heading => (
+        <li class:list={['toc-depth-' + heading.depth, { 'ps-2.5': heading.depth === 3, 'ps-5': heading.depth === 4 }]}>
+          <a class:list={[
+            'block px-2.5 leading-[1.5] text-muted hover:text-accent aria-[current=location]:font-[650] aria-[current=location]:text-accent aria-[current=location]:shadow-[inset_2px_0_var(--accent)]',
+            compact ? 'py-[9px] text-[.9rem]' : 'py-[5px] text-[.82rem]',
+          ]} href={'#' + heading.slug}>{heading.text}</a>
         </li>
       ))}</ul>
     </Container>
   </nav>
 )}
-
-<style>
-  .toc li a[aria-current] {
-    color: var(--accent);
-    font-weight: 650;
-    box-shadow: inset 2px 0 var(--accent);
-  }
-  .toc-compact {
-    margin-bottom: 24px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 8px;
-  }
-  .toc-compact summary {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 11px 15px;
-    cursor: pointer;
-    font-size: .9rem;
-    font-weight: 600;
-    list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary :global(svg:first-child) { color: var(--accent); }
-  summary :global(svg:last-child) { margin-inline-start: auto; }
-  details[open] summary :global(svg:last-child) { transform: rotate(180deg); }
-  .toc-compact ul { margin: 0 16px 12px; }
-  .toc-compact li a { padding-block: 9px; font-size: .9rem; }
-  @media (min-width: 1280px) { .toc-compact { display: none; } }
-</style>

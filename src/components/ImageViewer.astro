@@ -1,23 +1,24 @@
 ---
 import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
+const control = 'icon-button min-h-11 min-w-11 disabled:cursor-default disabled:bg-transparent disabled:opacity-35';
 ---
 <template id="image-trigger">
-  <button type="button" class="image-trigger" aria-haspopup="dialog">
-    <span aria-hidden="true"><ZoomIn size={17}/></span>
+  <button type="button" class="image-trigger group relative block max-w-full cursor-zoom-in rounded-md" aria-haspopup="dialog">
+    <span class="pointer-events-none absolute top-1.5 right-1.5 grid size-[30px] place-items-center rounded-md border border-border bg-surface text-muted group-hover:bg-active group-hover:text-accent group-focus-visible:bg-active group-focus-visible:text-accent" aria-hidden="true"><ZoomIn size={17}/></span>
   </button>
 </template>
 
-<dialog class="image-viewer" aria-label="이미지 확대 보기" data-pagefind-ignore>
-  <div class="controls">
-    <span class="caption"></span>
-    <button class="icon-button" type="button" data-minus aria-label="축소" title="축소 (−)"><Minus size={19}/></button>
-    <output aria-label="확대 비율"></output>
-    <button class="icon-button" type="button" data-plus aria-label="확대" title="확대 (+)"><Plus size={19}/></button>
-    <button class="icon-button fit" type="button" title="전체 보기 (0)"><Scan size={17}/>전체 보기</button>
-    <button class="icon-button close" type="button" aria-label="닫기" title="닫기 (Esc)"><X size={21}/></button>
+<dialog class="image-viewer m-auto h-[calc(100dvh-40px)] max-h-none w-[calc(100%-40px)] max-w-viewer flex-col overflow-hidden rounded-xl p-0 open:flex viewer-compact:h-dvh viewer-compact:w-full viewer-compact:max-w-none viewer-compact:rounded-none viewer-compact:border-0" aria-label="이미지 확대 보기" data-pagefind-ignore>
+  <div class="controls flex items-center gap-1 border-b border-border px-2.5 py-1.5 viewer-compact:justify-between viewer-compact:gap-0 viewer-compact:p-1">
+    <span class="caption flex-1 truncate px-2 font-semibold viewer-compact:hidden"></span>
+    <button class:list={[control, 'text-ink']} type="button" data-minus aria-label="축소" title="축소 (−)"><Minus size={19}/></button>
+    <output class="w-[5ch] text-center text-[.9rem] tabular-nums" aria-label="확대 비율"></output>
+    <button class:list={[control, 'text-ink']} type="button" data-plus aria-label="확대" title="확대 (+)"><Plus size={19}/></button>
+    <button class:list={[control, 'fit gap-1.5 text-[.88rem] font-semibold text-accent']} type="button" title="전체 보기 (0)"><Scan size={17}/>전체 보기</button>
+    <button class:list={[control, 'close ml-1.5 text-ink']} type="button" aria-label="닫기" title="닫기 (Esc)"><X size={21}/></button>
   </div>
-  <div class="canvas" tabindex="0" role="region" aria-label="이미지 영역" aria-describedby="viewer-help">
-    <img alt="" draggable="false"/>
+  <div class="canvas flex flex-1 overflow-auto overscroll-contain bg-canvas focus-visible:-outline-offset-2 [&.zoomed]:cursor-grab [&.zoomed:active]:cursor-grabbing [&:not(.zoomed)_img]:cursor-zoom-in" tabindex="0" role="region" aria-label="이미지 영역" aria-describedby="viewer-help">
+    <img class="m-auto max-w-none flex-none select-none" alt="" draggable="false"/>
   </div>
   <span id="viewer-help" class="sr-only">마우스 휠이나 더하기와 빼기 키로 배율을 조절하고 0으로 전체를 봅니다. 확대 후 드래그하거나 방향키로 이동하세요.</span>
 </dialog>
@@ -199,57 +200,3 @@ import { Minus, Plus, Scan, X, ZoomIn } from 'lucide-react';
     canvas.scrollTop = startY - event.clientY;
   });
 </script>
-
-<style>
-  .image-trigger {
-    display: block;
-    position: relative;
-    max-width: 100%;
-    border-radius: 6px;
-    cursor: zoom-in;
-  }
-  .image-trigger span {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    pointer-events: none;
-  }
-  .image-trigger:is(:hover, :focus-visible) span { color: var(--accent); background: var(--active); }
-  .image-viewer {
-    margin: auto;
-    width: calc(100% - 40px);
-    height: calc(100dvh - 40px);
-    max-width: clamp(1240px, 90%, 1440px);
-    max-height: none;
-    padding: 0;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .image-viewer[open] { display: flex; flex-direction: column; }
-  .controls { display: flex; gap: 4px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); }
-  .caption { flex: 1; font-weight: 600; padding-inline: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .controls button { min-width: 44px; min-height: 44px; color: var(--text); }
-  .controls button:disabled { opacity: .35; cursor: default; background: transparent; }
-  .controls output { width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: .9rem; }
-  .controls .fit { gap: 6px; color: var(--accent); font-size: .88rem; font-weight: 600; }
-  .controls .close { margin-left: 6px; }
-  .canvas { display: flex; flex: 1; overflow: auto; overscroll-behavior: contain; background: var(--bg); }
-  .canvas:focus-visible { outline-offset: -2px; }
-  .canvas img { flex: none; max-width: none; margin: auto; user-select: none; }
-  .canvas:not(.zoomed) img { cursor: zoom-in; }
-  .zoomed { cursor: grab; }
-  .zoomed:active { cursor: grabbing; }
-  @media (max-width: 640px), (max-height: 480px) {
-    .image-viewer { width: 100%; max-width: none; height: 100dvh; border: 0; border-radius: 0; }
-    .controls { justify-content: space-between; gap: 0; padding: 4px; }
-    .caption { display: none; }
-  }
-</style>

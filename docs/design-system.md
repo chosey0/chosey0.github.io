@@ -7,16 +7,27 @@
 | 바꾸려는 것 | 먼저 확인할 파일 | 함께 확인할 화면 |
 | --- | --- | --- |
 | 색상, 글꼴, 열 너비, 고정 헤더 | [global.css](../src/styles/global.css), [BaseLayout](../src/layouts/BaseLayout.astro) | 홈, 목록, 본문, 다크 모드 |
-| 본문, 표, 실습 정답, 코드 | [typography.css](../src/styles/typography.css), [shiki.css](../src/styles/shiki.css), [ReadingTools](../src/components/ReadingTools.astro) | 좁은 화면과 정답을 펼친 상태 |
+| 본문, 표, 실습 정답, 코드 | [global.css](../src/styles/global.css)의 `.prose`와 Shiki 규칙, [ReadingTools](../src/components/ReadingTools.astro) | 좁은 화면과 정답을 펼친 상태 |
 | 카테고리, 챕터, 글 수 | [learning.ts](../src/constants/learning.ts), [posts.ts](../src/utils/posts.ts), [CategoryLinks](../src/components/CategoryLinks.tsx), [Sidebar](../src/components/Sidebar.tsx) | 데스크톱 사이드바, 모바일 메뉴, 학습 글 |
-| 목록과 태그 | [홈](../src/pages/index.astro), [PostCard](../src/components/PostCard.astro), [TagList](../src/components/TagList.astro), [components.css](../src/styles/components.css) | 최근 글, 일반 카테고리, 태그 결과 |
+| 목록과 태그 | [홈](../src/pages/index.astro), [PostCard](../src/components/PostCard.astro), [TagList](../src/components/TagList.astro), [global.css](../src/styles/global.css)의 `.tag-badge` | 최근 글, 일반 카테고리, 태그 결과 |
 | 학습 순서와 목차 | [카테고리 페이지](../src/pages/category/%5Bslug%5D.astro), [PostLayout](../src/layouts/PostLayout.astro), [TableOfContents](../src/components/TableOfContents.astro) | 첫 글, 챕터 경계, 마지막 글 |
-| 검색 | [SearchModal](../src/components/SearchModal.tsx), [검색 결과 처리](../src/utils/search.ts), [search.css](../src/styles/search.css) | 한글 입력, 빈 결과, 키보드 이동 |
+| 검색 | [SearchModal](../src/components/SearchModal.tsx), [검색 결과 처리](../src/utils/search.ts) | 한글 입력, 빈 결과, 키보드 이동 |
+| 이미지 확대 | [ImageViewer](../src/components/ImageViewer.astro), [global.css](../src/styles/global.css)의 `viewer-compact` | 가로·세로 전환, 확대 기준점, 동작 줄이기 |
 | 방문 분석 | [AnalyticsConsent](../src/components/AnalyticsConsent.astro), [AnalyticsTag](../src/components/AnalyticsTag.astro), [개인정보 안내](../src/pages/privacy.astro) | 첫 방문, 재방문, 설정 변경 |
+
+## Tailwind CSS v4 유지보수
+
+[BaseLayout](../src/layouts/BaseLayout.astro)에서 [global.css](../src/styles/global.css)를 한 번 불러온다. 빌드는 [Astro 설정](../astro.config.mjs)의 `@tailwindcss/vite`가 처리한다.
+
+- **화면별 배치와 상태**는 해당 Astro 또는 React 마크업에 유틸리티로 작성한다. 예를 들어 보조 설명은 `text-muted`, 링크 강조는 `hover:text-accent`를 사용한다. 조건에 따라 바뀌는 클래스는 `active ? 'bg-active text-accent' : 'text-muted'`처럼 완성된 문자열로 쓴다.
+- **탐색 범위**는 `@source`로 등록한 `src/components`, `src/layouts`, `src/pages`다. 다른 디렉터리에 유틸리티를 사용하는 템플릿을 추가할 때는 진입점 기준 상대 경로를 추가하고 빌드 결과를 확인한다.
+- **기본 규칙**은 `@layer base`에서 관리한다. 테마 변수, 포커스, 대화상자 배경, 동작 줄이기가 여기에 속한다. 반복되는 버튼과 제목, 글 메타 정보는 `@layer components`에서 `@apply`로 묶는다. 특정 화면의 예외는 해당 요소에 유틸리티를 추가한다.
+- **글 본문**의 제목, 표, 실습 정답은 Markdown이 생성하는 `.prose` 하위 요소를 대상으로 한다. 코드 토큰은 Shiki가 출력한 테마별 변수를 사용한다. 기존 게시글에 유틸리티를 추가할 필요가 없다.
+- **실행 중 결정되는 값**은 태그별 `--tag-hue`, 도표 배율에 따른 크기와 여백, 읽기 진행률처럼 계산이 필요한 곳에만 사용한다. 기존 스크립트와 빌드 검사가 사용하는 클래스와 `data-*` 속성은 유지한다.
 
 ## 색상과 글자
 
-색상은 `global.css`의 `:root`와 `:root.dark`에서 한 쌍으로 관리한다. 새 컴포넌트에는 아래 변수 이름을 사용한다. 값은 현재 화면을 대조하기 위한 기준이다.
+색상은 `global.css`의 `:root`와 `:root.dark`에서 한 쌍으로 관리한다. 이 변수들을 `@theme inline`으로 연결해 `bg-canvas`, `bg-surface`, `text-ink`, `text-muted`, `border-border` 같은 유틸리티로 사용한다. 값은 현재 화면을 대조하기 위한 기준이다.
 
 | 용도 | CSS 변수 | 라이트 | 다크 |
 | --- | --- | --- | --- |
@@ -35,6 +46,8 @@
 - 현재 위치에는 강조색과 굵기, 세로선을 함께 사용한다. 키보드 포커스는 2px 외곽선으로 나타낸다. 사이드바와 메뉴에서는 `outline-offset: -2px`로 가장자리 잘림을 막는다. 동작 줄이기 설정도 유지한다.
 
 ## 화면 너비와 이동 기준
+
+`max-w-site`, `max-w-reading`, `max-w-viewer`는 각각 페이지, 읽기 영역, 이미지 모달의 최대 너비다. `lg:`와 `xl:`은 1024px과 1280px에서 시작한다. `drawer-nav:`는 1023px 이하, `compact:`는 580px 이하, `narrow:`는 480px 이하에 적용한다. 가로로 긴 화면에서는 `short:`가 높이 480px 이하일 때 검색창을 조정한다.
 
 전체 너비는 최대 1512px, 읽기 영역은 최대 72ch다. 헤더 높이 64px에 여백 24px을 더한 `html`의 `scroll-padding-top`이 본문과 챕터 이동의 공통 기준이다. 같은 높이를 각 절의 `scroll-margin-top`에 다시 더하면 앞 절이 지나치게 많이 보인다. 페이지 끝에서는 남은 스크롤 범위에 따라 목표 제목이 더 아래에 놓일 수 있다.
 
@@ -98,7 +111,7 @@ node scripts/check-seo.mjs
 npm run preview
 ```
 
-[빌드 검사](../scripts/check-seo.mjs)는 본문에 남은 강조 문법, 학습 글 연결과 편수, 데스크톱·모바일 두 메뉴의 선택 상태, 태그 결과와 메타데이터를 검사한다. 아래 항목은 브라우저에서 직접 확인한다.
+[빌드 검사](../scripts/check-seo.mjs)는 본문에 남은 강조 문법, 학습 글 연결과 편수, 데스크톱·모바일 두 메뉴의 선택 상태, 태그 결과와 메타데이터를 검사한다. 같은 글과 같은 창 크기로 변경 전후의 화면을 비교한다. 아래 항목은 브라우저에서 직접 확인한다.
 
 | 확인할 화면 | 재현 방법 | 통과 기준 |
 | --- | --- | --- |

@@ -10,7 +10,7 @@ export default function CodeCopyController() {
       const pre = code.parentElement;
       if (!pre) return;
       const mount = document.createElement('div');
-      mount.className = 'copy-mount';
+      mount.className = 'copy-mount mt-[1.25em] flex justify-end rounded-t-[7px] border border-b-0 border-border bg-surface px-2 py-[5px]';
       pre.before(mount);
       found.push({ code, mount });
     });

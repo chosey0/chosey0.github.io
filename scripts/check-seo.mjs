@@ -93,13 +93,13 @@ const links = (html, kind) => new Set([...html.matchAll(new RegExp('href="(/' + 
 for (const url of urls.filter(url => new URL(url).pathname.startsWith('/posts/'))) {
   const pathname = new URL(url).pathname;
   const html = read(pathname.slice(1) + 'index.html');
-  const header = html.match(/<header\b[^>]*class="article-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  const header = html.match(/<header\b[^>]*class="(?:[^"]*\s)?article-header(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/header>/)?.[1];
   assert.ok(header, 'Missing article header: ' + pathname);
   const articleJson = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
   const labels = uniqueTags(JSON.parse(articleJson).keywords ?? []);
   const tags = links(header, 'tags');
   assert.deepEqual(tags, new Set(labels.map(tagUrl)), 'Incorrect article header tag destinations: ' + pathname);
-  const badges = [...header.matchAll(/<a\b[^>]*class="tag-badge"[^>]*>/g)];
+  const badges = [...header.matchAll(/<a\b[^>]*class="(?:[^"]*\s)?tag-badge(?:\s[^"]*)?"[^>]*>/g)];
   assert.equal(badges.length, labels.length, 'Missing interactive header badges: ' + pathname);
   for (const [badge] of badges) {
     assert.match(badge, /style="--tag-hue:\s*\d+;?"/, pathname);
@@ -121,7 +121,7 @@ for (const [tag, expected] of expectedTags) {
 console.log('Verified exact tag search results for ' + expectedTags.size + ' tags.');
 
 // Ensure the homepage lists every published post in descending publication order.
-const readPostCards = path => [...read(path).matchAll(/<article\b[^>]*class="post-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => {
+const readPostCards = path => [...read(path).matchAll(/<article\b[^>]*class="(?:[^"]*\s)?post-card(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/article>/g)].map(match => {
   const card = match[1];
   const href = card.match(/href="(\/posts\/[^"]+\/)"/)?.[1];
   const date = card.match(/<time\b[^>]*datetime="([^"]+)"/)?.[1];
@@ -180,7 +180,7 @@ for (const [, id, content] of sections) {
   assert.ok(content.includes('>' + label + '</p>'), 'Missing chapter status: ' + id);
   for (const path of chapterLinks) {
     const html = read(path.slice(1) + 'index.html');
-    const selected = [...html.matchAll(/<a\b[^>]*class="learning-sidebar-chapter"[^>]*>/g)]
+    const selected = [...html.matchAll(/<a\b[^>]*class="(?:[^"]*\s)?learning-sidebar-chapter(?:\s[^"]*)?"[^>]*>/g)]
       .filter(([tag]) => tag.includes('aria-current="location"'));
     assert.equal(selected.length, 2, 'Expected one selected chapter in each menu: ' + path);
     assert.ok(selected.every(([tag]) => tag.includes('#chapter-' + id + '"')), 'Incorrect chapter: ' + path);
@@ -188,7 +188,7 @@ for (const [, id, content] of sections) {
   lessons.push(...chapterLinks);
 }
 assert.equal(lessons.length, expectedCounts['00-splunk-learning']);
-assert.equal(learningHtml.match(/class="start-learning"[^>]*href="([^"]+)"/)?.[1], lessons[0]);
+assert.equal(learningHtml.match(/class="(?:[^"]*\s)?start-learning(?:\s[^"]*)?"[^>]*href="([^"]+)"/)?.[1], lessons[0]);
 console.log('Verified lesson entry point, chapter counts and selected navigation links.');
 const categoryPages = Object.keys(expectedCounts).map(slug => '/category/' + slug + '/');
 const navPages = new Set(['/', '/about/', ...categoryPages, ...urls.map(url => new URL(url).pathname), ...expectedTags.keys()]);
@@ -201,7 +201,7 @@ assert.ok(chapterOne, 'Missing chapter 01');
 const chapterOneLinks = [...chapterOne.matchAll(/href="(\/posts\/00-splunk-learning\/ch01-1-[^"]+\/)"/g)].map(match => match[1]);
 const expectedChapterOne = publishedPaths.filter(path => /\/posts\/00-splunk-learning\/ch01-1-/.test(path)).sort();
 assert.deepEqual(chapterOneLinks, expectedChapterOne, 'Chapter 01 posts missing or out of order');
-assert.ok(!learningHtml.includes('class="learning-chapter-nav"'), 'Duplicate chapter navigation');
+assert.ok(!/class="(?:[^"]*\s)?learning-chapter-nav(?:\s[^"]*)?"/.test(learningHtml), 'Duplicate chapter navigation');
 console.log('Verified immediate Chapter 01 post listing.');
 
 // Learning titles and in-series link labels do not carry numbered Splunk prefixes.
