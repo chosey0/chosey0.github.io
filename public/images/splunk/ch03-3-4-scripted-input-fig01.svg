@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" width="1240" height="660" role="img" aria-labelledby="si341-title si341-desc"><title id="si341-title">Scripted Input 실행 구조 및 stdout / stderr 분기 처리 흐름</title><desc id="si341-desc">ExecProcessor의 스케줄 실행 → Shell Script의 결과 확인 → 데이터 입력 또는 실행 진단 로그</desc><defs><marker id="si341-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="si341-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="si341-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="si341-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="si341-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="si341-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#94A3B8"/></marker></defs><rect x="1" y="1" width="1238" height="658" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Scripted Input 실행 구조 및 stdout / stderr 분기 처리 흐름</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">ExecProcessor의 스케줄 실행 → Shell Script의 결과 확인 → 데이터 입력 또는 실행 진단 로그</text>
+<rect x="48" y="112" width="276" height="428" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="64" y="138" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">1. 스케줄 정의</text>
+<rect x="60" y="156" width="252" height="244" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="178" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">[script://./bin/</text>
+<text x="72" y="206" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">check_disk_usage.sh]</text>
+<text x="72" y="234" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">disabled = false</text>
+<text x="72" y="262" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">index = os_idx</text>
+<text x="72" y="290" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">sourcetype =</text>
+<text x="72" y="318" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">  demo:os:disk_usage</text>
+<text x="72" y="346" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">interval = */5 * * * *</text>
+<text x="72" y="374" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">start_by_shell = false</text>
+<rect x="60" y="418" width="252" height="100" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="70" y="440" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="start">App 기준 상대 경로</text>
+<text x="70" y="458" font-size="12" font-weight="500" fill="#334155" text-anchor="start">./bin/ → 현재 App의 bin/</text>
+<text x="70" y="475" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Cron: 예약 시각에 실행</text>
+<text x="70" y="492" font-size="12" font-weight="500" fill="#334155" text-anchor="start">기동 즉시 실행 아님</text>
+<rect x="392" y="112" width="364" height="428" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="408" y="138" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">2. 스크립트 실행 (Forwarder)</text>
+<rect x="408" y="152" width="332" height="82" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="418" y="174" font-size="14" font-weight="700" fill="#B45309" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">ExecProcessor</text>
+<text x="418" y="192" font-size="12" font-weight="500" fill="#334155" text-anchor="start">입력 설정의 실행 주기 관리</text>
+<text x="418" y="209" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서비스 계정으로 스크립트 실행</text>
+<path d="M574 234 L574 280" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#si341-amber)"/>
+<rect x="590" y="244" width="140" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="660" y="259.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">자식 프로세스 실행</text>
+<rect x="408" y="280" width="332" height="208" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="418" y="302" font-size="14" font-weight="700" fill="#B45309" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">check_disk_usage.sh</text>
+<text x="418" y="320" font-size="12" font-weight="500" fill="#334155" text-anchor="start">실행 계정: splunk (실습)</text>
+<text x="418" y="337" font-size="12" font-weight="500" fill="#334155" text-anchor="start">PATH=/usr/bin:/bin · LC_ALL=C</text>
+<rect x="420" y="350" width="308" height="29" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="574" y="368" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">timeout -k 2s 10s df -l -k -P -T</text>
+<rect x="420" y="392" width="308" height="82" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="430" y="414" font-size="14" font-weight="700" fill="#4338CA" text-anchor="start">결과 검증 후 stdout 출력</text>
+<text x="430" y="432" font-size="12" font-weight="500" fill="#334155" text-anchor="start">실패·잘못된 행 → stderr</text>
+<text x="430" y="449" font-size="12" font-weight="500" fill="#334155" text-anchor="start">정상 스냅샷만 출력</text>
+<text x="408" y="517" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">2&gt;&amp;1로 진단 메시지를 섞지 않음</text>
+<rect x="844" y="112" width="348" height="220" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="860" y="138" font-size="15" font-weight="700" fill="#047857" text-anchor="start">3A. 데이터 수집 (stdout)</text>
+<rect x="860" y="154" width="316" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872" y="176" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">2026-12-17T16:45:00+0900</text>
+<text x="872" y="198" font-size="12" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">use_pct=68 mount=&quot;/var&quot;</text>
+<path d="M1018 218 L1018 246" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#si341-green)"/>
+<rect x="860" y="246" width="316" height="29" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1018" y="264" font-size="11" font-weight="500" fill="#047857" text-anchor="middle">S2S :9997 → Indexer / os_idx</text>
+<text x="860" y="298" font-size="12" font-weight="500" fill="#047857" text-anchor="start">첫 파싱 노드: 이벤트 분리 · 시간 추출</text>
+<text x="860" y="316" font-size="12" font-weight="500" fill="#047857" text-anchor="start">검색 시점: KV_MODE = auto</text>
+<rect x="844" y="364" width="348" height="176" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="860" y="390" font-size="15" font-weight="700" fill="#BE123C" text-anchor="start">3B. 실행 진단 (stderr)</text>
+<rect x="860" y="406" width="316" height="73" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.2"/>
+<text x="870" y="428" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">ExecProcessor 관련 로그</text>
+<text x="870" y="446" font-size="12" font-weight="500" fill="#334155" text-anchor="start">disk_usage: df failed (exit=124)</text>
+<text x="870" y="463" font-size="12" font-weight="500" fill="#334155" text-anchor="start">로컬 splunkd.log에서 원인 조사</text>
+<text x="860" y="510" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">업무 인덱스에는 기본적으로 미전송</text>
+<path d="M324 292 L392 292" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#si341-blue)"/>
+<rect x="328" y="259" width="60" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="358" y="274.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">실행</text>
+<path d="M756 331 L800 331 L800 222 L844 222" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#si341-green)"/>
+<rect x="762" y="190" width="78" height="25" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="801" y="206" font-size="11" font-weight="500" fill="#047857" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">stdout</text>
+<path d="M756 452 L844 452" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#si341-rose)"/>
+<rect x="762" y="420" width="76" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="800" y="435.5" font-size="11" font-weight="500" fill="#BE123C" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace">stderr</text>
+<rect x="48" y="592" width="1144" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="64" y="615" font-size="12" font-weight="500" fill="#334155" text-anchor="start">UF에는 내장 Python이 없다. Shell Script 또는 준비된 OS 인터프리터를 사용하고, 오류와 정상 출력을 분리한다.</text>
+</g></svg>
