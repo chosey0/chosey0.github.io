@@ -45,7 +45,7 @@ export default function CategoryLinks({ pathname, counts, navigationId, onNaviga
     return () => { mounted = false; window.removeEventListener('pageshow', onPageShow); };
   }, []);
 
-  return <nav aria-label="Splunk Engineer categories" data-category-navigation={navigationId}>
+  return <nav aria-label="글 카테고리" data-category-navigation={navigationId}>
     <p className="nav-label">Splunk Engineer</p>
     <ul className="category-list">{categories.map(category => {
       const href = '/category/' + category.slug + '/';
@@ -58,7 +58,7 @@ export default function CategoryLinks({ pathname, counts, navigationId, onNaviga
             <a className={linkClass + ' learning-sidebar-category'} href={href} aria-current={active ? 'location' : undefined} onClick={onNavigate}>
               <span>{category.title}</span>{count}
             </a>
-            <button type="button" className="learning-sidebar-toggle" aria-label="Splunk Learning chapters" aria-expanded={expanded} aria-controls={chaptersId} title="Expand or collapse chapters" onClick={() => setExpanded(value => !value)}>
+            <button type="button" className="learning-sidebar-toggle" aria-label="Splunk 학습 목차" aria-expanded={expanded} aria-controls={chaptersId} title="챕터 펼치기 또는 접기" onClick={() => setExpanded(value => !value)}>
               <span className="learning-sidebar-chevron" aria-hidden="true"/>
             </button>
           </div>
@@ -74,6 +74,6 @@ export default function CategoryLinks({ pathname, counts, navigationId, onNaviga
       }
       return <li key={category.slug}><a className={linkClass} href={href} aria-current={active ? 'location' : undefined} onClick={onNavigate}><span>{category.title}</span>{count}</a></li>;
     })}</ul>
-    <a className="category-link about-link" href="/about/" onClick={onNavigate}>About</a>
+    <a className="category-link about-link" href="/about/" onClick={onNavigate}>블로그 소개</a>
   </nav>;
 }

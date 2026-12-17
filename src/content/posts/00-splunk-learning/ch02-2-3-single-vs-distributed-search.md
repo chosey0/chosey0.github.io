@@ -19,7 +19,7 @@ draft: false
 
 ## 1. Single Instance (단일 인스턴스) 구성과 한계
 
-**Single Instance(단일 인스턴스)**는 하나의 Splunk Enterprise 인스턴스에서 데이터 수집(Input), 파싱(Parsing), 색인·저장(Indexing), 검색 및 웹 UI를 처리하는 구성이다. 원격 서버에서 로그를 모을 때 여러 Forwarder가 이 인스턴스로 데이터를 전달할 수 있다.
+<strong>Single Instance(단일 인스턴스)</strong>는 하나의 Splunk Enterprise 인스턴스에서 데이터 수집(Input), 파싱(Parsing), 색인·저장(Indexing), 검색 및 웹 UI를 처리하는 구성이다. 원격 서버에서 로그를 모을 때 여러 Forwarder가 이 인스턴스로 데이터를 전달할 수 있다.
 
 ### 1.1. 적합한 활용 환경
 
@@ -39,7 +39,7 @@ draft: false
 
 ## 2. Distributed Search (분산 검색) 구성과 데이터 흐름
 
-**Distributed Search(분산 검색)**는 Search Head가 하나 이상의 원격 검색 대상 인스턴스에 검색을 위임하고 결과를 취합하는 구조다. Search Head에 등록된 검색 대상은 **Search Peer**라고 부르며, 일반적인 분산 구축에서는 전용 Indexer가 이 역할을 맡는다. 여기서는 Search Head 1대와 독립된 비클러스터 Indexer 3대로 구성한 예시를 사용한다.
+<strong>Distributed Search(분산 검색)</strong>는 Search Head가 하나 이상의 원격 검색 대상 인스턴스에 검색을 위임하고 결과를 취합하는 구조다. Search Head에 등록된 검색 대상은 **Search Peer**라고 부르며, 일반적인 분산 구축에서는 전용 Indexer가 이 역할을 맡는다. 여기서는 Search Head 1대와 독립된 비클러스터 Indexer 3대로 구성한 예시를 사용한다.
 
 ![Single Instance와 Distributed Search 아키텍처 및 데이터 흐름 비교도](/images/splunk/ch02-2-3-single-vs-distributed-fig01.svg)
 
@@ -127,9 +127,9 @@ Search Head는 각 Peer의 부분 집계 결과를 병합해 최종 결과를 �
 
 ### 기본 분산 검색이 해결하지 못하는 한계
 
-- **Indexer 장애 시 데이터 가시성과 유실 위험:** `idx-02`가 중단되면 정상 대상이 있는 출력 그룹에서 Forwarder가 다른 Indexer로 전송을 전환할 수 있다. 다만 전환 지연, 큐, ACK와 원본 보존에 따라 데이터 유실 가능성이 달라진다. `idx-02`에만 저장된 과거 데이터는 장애 기간 검색되지 않을 수 있고, 저장소가 영구 손상되면 백업이 없는 데이터는 유실될 수 있다. 검색 작업은 설정과 실패 시점에 따라 부분 결과를 반환하거나 실패할 수 있다. Bucket 복제와 검색 가용성은 **Indexer Cluster(2.5)**에서 다룬다.
-- **Search Head 단일 장애점:** SH가 한 대뿐이면 해당 SH의 UI, 검색 및 예약 작업이 중단될 수 있다. 독립된 수집 경로는 유지될 수 있다. **Search Head Cluster(2.6)**에서 검색 계층의 가용성을 다룬다.
-- **설정 관리 복잡도:** 노드가 늘어나면 설정 배포, 버전, 라이선스와 상태 점검의 부담도 증가한다. **분산 환경 관리 서버(2.4)**에서 관리 체계를 다룬다.
+- **Indexer 장애 시 데이터 가시성과 유실 위험:** `idx-02`가 중단되면 정상 대상이 있는 출력 그룹에서 Forwarder가 다른 Indexer로 전송을 전환할 수 있다. 다만 전환 지연, 큐, ACK와 원본 보존에 따라 데이터 유실 가능성이 달라진다. `idx-02`에만 저장된 과거 데이터는 장애 기간 검색되지 않을 수 있고, 저장소가 영구 손상되면 백업이 없는 데이터는 유실될 수 있다. 검색 작업은 설정과 실패 시점에 따라 부분 결과를 반환하거나 실패할 수 있다. Bucket 복제와 검색 가용성은 <strong>Indexer Cluster(2.5)</strong>에서 다룬다.
+- **Search Head 단일 장애점:** SH가 한 대뿐이면 해당 SH의 UI, 검색 및 예약 작업이 중단될 수 있다. 독립된 수집 경로는 유지될 수 있다. <strong>Search Head Cluster(2.6)</strong>에서 검색 계층의 가용성을 다룬다.
+- **설정 관리 복잡도:** 노드가 늘어나면 설정 배포, 버전, 라이선스와 상태 점검의 부담도 증가한다. <strong>분산 환경 관리 서버(2.4)</strong>에서 관리 체계를 다룬다.
 
 ---
 
@@ -211,7 +211,6 @@ index=web_idx earliest=-1h latest=now
 
 Single Instance는 소규모 환경에 적합한 단순한 구조지만 리소스 경합과 단일 장애점이 있다. Distributed Search는 독립적인 Forwarder 분산 전송과 Search Head의 검색 분배, Search Peer의 병렬 처리 및 결과 병합을 통해 확장할 수 있는 구조를 제공한다. 데이터 복제와 검색 계층 이중화, 중앙 설정 관리는 별도로 설계해야 한다.
 
-- **이전 편:** [Splunk 인스턴스의 종류와 역할](/posts/00-splunk-learning/ch02-2-2-splunk-instance-roles/)
 - **다음 편:** `2.4 Splunk 분산 환경의 관리 서버` (작성 예정)
 - **관련 글:** `2.5 Indexer Cluster의 구조와 동작 원리` (작성 예정)
 

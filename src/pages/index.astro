@@ -1,10 +1,68 @@
 ---
+import { ArrowRight } from 'lucide-react';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { getPosts } from '../utils/posts';
-const posts = await getPosts();
+import TagList from '../components/TagList.astro';
+import { getPosts, groupPostsByTag, postUrl } from '../utils/posts';
+import { chapterUrl, learningCategory, learningChapters } from '../constants/learning';
+
+const [posts, groups] = await Promise.all([getPosts(), groupPostsByTag()]);
+const tags = groups.sort((a, b) => b.posts.length - a.posts.length).slice(0, 6).map(group => group.tag);
+const lessons = posts.filter(post => post.data.category === learningCategory)
+  .sort((a, b) => (a.data.chapter! - b.data.chapter!) || (a.data.section! - b.data.section!));
+const chapters = learningChapters.map(chapter => ({
+  ...chapter, count: lessons.filter(post => post.data.chapter === chapter.number).length,
+}));
 ---
 <BaseLayout>
-  <section class="page-heading"><p class="eyebrow">Technical notes</p><h1>Splunk Engineer</h1><p>Splunk 엔지니어의 기술 학습과 실습, 업무에서 배운 지식과 성장 과정을 기록합니다.</p></section>
-  <section aria-labelledby="recent-posts"><h2 id="recent-posts" class="section-title">Recent posts</h2>{posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}</section>
+  <section class="page-heading">
+    <p class="eyebrow">Technical notes</p>
+    <h1>Splunk Engineer</h1>
+    <p>Splunk 엔지니어의 기술 학습과 실습, 업무에서 배운 지식과 성장 과정을 기록합니다.</p>
+    {lessons[0] && <a class="start-learning" href={postUrl(lessons[0])}>
+      처음부터 학습하기 <ArrowRight size={16} aria-hidden="true"/>
+    </a>}
+  </section>
+  <section aria-labelledby="recent-posts">
+    <h2 id="recent-posts" class="section-title">최근 게시글</h2>
+    {posts.length ? posts.map(post => <PostCard post={post}/>) : <p class="empty-state">아직 게시된 글이 없습니다.</p>}
+  </section>
+  <div slot="toc" class="home-aside">
+    <nav aria-label="Splunk 학습 로드맵">
+      <h2 class="nav-label"><a href={'/category/' + learningCategory + '/'}>Splunk 학습 로드맵</a></h2>
+      <ol>
+        {chapters.map(chapter => <li>
+          <a href={chapterUrl(chapter.number)}>
+            <span class:list={['number', { published: chapter.count }]}>{String(chapter.number).padStart(2, '0')}</span>
+            <span>{chapter.title}<small>{chapter.count ? chapter.count + '편' : '준비 중'}</small></span>
+          </a>
+        </li>)}
+      </ol>
+    </nav>
+    <h2 class="nav-label">주요 태그</h2>
+    <TagList tags={tags}/>
+  </div>
 </BaseLayout>
+
+<style>
+  .start-learning {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+    color: var(--accent); font-weight: 650; font-size: .94rem; min-height: 36px;
+  }
+  .start-learning:hover, .home-aside a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .home-aside { padding: 3px 5px; }
+  .home-aside nav { padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .home-aside ol { margin-top: 14px; }
+  .home-aside li a {
+    display: flex; gap: 10px; padding: 7px 0; align-items: baseline;
+    line-height: 1.45; font-size: .84rem; color: var(--muted);
+  }
+  .home-aside .number { flex: none; white-space: nowrap; font: 500 .75rem 'JetBrains Mono', monospace; }
+  .home-aside .published, .home-aside a:hover { color: var(--accent); }
+  .published + span { color: var(--text); font-weight: 550; }
+  .home-aside small { margin-left: 7px; white-space: nowrap; color: var(--muted); font-size: .72rem; }
+  @media (max-width: 580px) {
+    .page-heading { padding-bottom: 16px; margin-bottom: 20px; }
+    .start-learning { margin-top: 8px; min-height: 42px; }
+  }
+</style>

@@ -42,6 +42,7 @@ const structuredData = article ? {
 } : undefined;
 const jsonLd = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c');
 const counts = await getCategoryCounts();
+const privacyPage = /^\/privacy\/?$/.test(pathname);
 ---
 <!doctype html>
 <html lang="ko">
@@ -86,13 +87,14 @@ const counts = await getCategoryCounts();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
     <Header pathname={pathname} counts={counts}/>
     <div class="site-grid">
       <DesktopSidebar pathname={pathname} counts={counts}/>
-      <main id="main-content" class="reading-column"><slot/><Footer/><AnalyticsConsent/></main>
+      <main id="main-content" class="reading-column"><slot/><Footer/>{privacyPage && <AnalyticsConsent/>}</main>
       <aside class="right-column"><slot name="toc"/></aside>
     </div>
+    {!privacyPage && <AnalyticsConsent/>}
     <script is:inline define:vars={{ blogOrigin: new URL(site.url).origin }}>
       const originalLinkAttributes = new WeakMap();
 

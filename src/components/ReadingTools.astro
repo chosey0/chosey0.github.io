@@ -1,0 +1,123 @@
+---
+import { ArrowUp } from 'lucide-react';
+---
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="back-to-top" href="#main-content" aria-label="맨 위로" hidden>
+  <ArrowUp size={19} aria-hidden="true"/>
+</a>
+
+<script>
+  const article = document.querySelector<HTMLElement>('article[data-pagefind-body]')!;
+  const progress = document.querySelector<HTMLElement>('.reading-progress')!;
+  const back = document.querySelector<HTMLAnchorElement>('.back-to-top')!;
+  const sidebar = document.querySelector<HTMLElement>('.right-column')!;
+  const headings = Array.from(article.querySelectorAll<HTMLElement>('.prose :is(h2,h3,h4)[id]'));
+  const links = document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]');
+  const compact = article.querySelector<HTMLDetailsElement>('.toc-compact details');
+
+  compact?.addEventListener('click', event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && event.target instanceof Element && event.target.closest('a')) {
+      compact.open = false;
+    }
+  });
+
+  let active: HTMLElement | undefined;
+  function updateReadingPosition() {
+    const remaining = article.getBoundingClientRect().bottom - innerHeight;
+    const length = scrollY + remaining;
+    progress.style.transform = 'scaleX(' + (length > 0 ? Math.min(1, scrollY / length) : 0) + ')';
+    back.hidden = scrollY < innerHeight;
+
+    // Use the same offset as native fragment navigation, including fractional pixels.
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    // Near the footer, an anchor can land below the reading line with no room to scroll.
+    const target = atEnd ? article.querySelector<HTMLElement>('.prose :target') : null;
+    const current = target && headings.includes(target) && target.getBoundingClientRect().top >= line - 2
+      ? target
+      : headings.findLast(h => h.getClientRects().length && (atEnd || h.getBoundingClientRect().top <= line));
+    if (current === active) return;
+    active = current;
+    for (const link of links) {
+      if (!current || link.getAttribute('href') !== '#' + current.id) {
+        link.removeAttribute('aria-current');
+        continue;
+      }
+      link.setAttribute('aria-current', 'location');
+      if (sidebar.contains(link) && sidebar.clientHeight) {
+        const item = link.getBoundingClientRect();
+        const bounds = sidebar.getBoundingClientRect();
+        if (item.top < bounds.top) sidebar.scrollTop += item.top - bounds.top;
+        if (item.bottom > bounds.bottom) sidebar.scrollTop += item.bottom - bounds.bottom;
+      }
+    }
+  }
+  window.addEventListener('scroll', updateReadingPosition, { passive: true });
+  window.addEventListener('hashchange', updateReadingPosition);
+  window.addEventListener('resize', updateReadingPosition);
+  new ResizeObserver(updateReadingPosition).observe(article);
+
+  // Re-evaluate when a lab answer opens or a table changes size.
+  article.querySelectorAll('table').forEach((table, index) => {
+    const hint = document.createElement('p');
+    hint.id = 'table-hint-' + index;
+    hint.className = 'table-hint';
+    hint.hidden = true;
+    hint.textContent = '표를 좌우로 스크롤할 수 있습니다.';
+    table.before(hint);
+    new ResizeObserver(() => {
+      const width = table.clientWidth;
+      const overflow = width > 0 && table.scrollWidth > width;
+      hint.hidden = !overflow;
+      if (overflow) {
+        table.tabIndex = 0;
+        table.setAttribute('aria-describedby', hint.id);
+      } else {
+        table.removeAttribute('tabindex');
+        table.removeAttribute('aria-describedby');
+      }
+      const column = table.rows[0]?.cells[0]?.offsetWidth ?? 0;
+      table.classList.toggle('pin-column', overflow && column <= width * .42);
+    }).observe(table);
+  });
+</script>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    inset: calc(var(--header-height) - 2px) 0 auto;
+    z-index: 21;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  .back-to-top:not([hidden]) {
+    position: fixed;
+    z-index: 10;
+    bottom: calc(16px + var(--banner-height, 0px) + env(safe-area-inset-bottom));
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .08);
+  }
+  @media (max-width: 580px) {
+    .back-to-top:not([hidden]) {
+      top: calc((var(--header-height) - 38px) / 2);
+      right: 108px;
+      z-index: 22;
+      width: 38px;
+      height: 38px;
+      box-shadow: none;
+      border-radius: 6px;
+    }
+  }
+  .back-to-top:hover { color: var(--accent); }
+</style>

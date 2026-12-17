@@ -8,11 +8,17 @@ function getPagefind(): Promise<Pagefind> {
   });
   return pending;
 }
-export async function searchPosts(query: string): Promise<SearchResult[]> {
+export async function searchPosts(query: string) {
   const pagefind = await getPagefind();
   const response = await pagefind.search(query);
-  return Promise.all(response.results.slice(0, 12).map(result => result.data()));
+  const results: SearchResult[] = await Promise.all(response.results.slice(0, 12).map(result => result.data()));
+  return { results, total: response.results.length };
 }
 export function plainExcerpt(excerpt: string): string {
-  return new DOMParser().parseFromString(excerpt, 'text/html').body.textContent ?? '';
+  const body = new DOMParser().parseFromString(excerpt, 'text/html').body;
+  const firstMatch = body.querySelector('mark')?.textContent;
+  const text = body.textContent ?? '';
+  // Keep the matched passage in view even with a two-line mobile preview.
+  const start = firstMatch ? text.indexOf(firstMatch) - 18 : 0;
+  return start > 0 ? '…' + text.slice(start) : text;
 }

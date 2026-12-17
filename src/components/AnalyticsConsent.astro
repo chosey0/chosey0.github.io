@@ -2,22 +2,23 @@
 import { seo } from '../constants/seo';
 const enabled = import.meta.env.PROD && Boolean(seo.containerId || seo.measurementId);
 const isPrivacyPage = /^\/privacy\/?$/.test(Astro.url.pathname);
+const Panel = isPrivacyPage ? 'dialog' : 'div';
 ---
 {enabled && (
   <section class="analytics-settings" aria-label="방문 분석 설정">
     {isPrivacyPage && <button type="button" class="settings-link" data-analytics-open hidden>방문 분석 설정</button>}
-    <dialog class="analytics-dialog" data-analytics-panel aria-labelledby="analytics-title" aria-describedby="analytics-description">
+    <Panel hidden={!isPrivacyPage} class:list={['analytics-dialog', { 'analytics-banner': !isPrivacyPage }]} data-analytics-panel aria-labelledby="analytics-title" aria-describedby="analytics-description">
       <div class="analytics-heading">
-        <h2 id="analytics-title" tabindex="-1" autofocus>더 나은 블로그를 위해</h2>
+        <h2 id="analytics-title" tabindex="-1" autofocus={isPrivacyPage}>방문 통계 수집</h2>
       </div>
-      <p id="analytics-description">더 유용한 글을 만들기 위해 Google Analytics로 방문 통계를 살펴봅니다. 방문 통계는 허용할 때만 수집되며, 거부해도 모든 글을 편하게 읽을 수 있습니다.</p>
-      <a class="privacy-link" href="/privacy/">개인정보 및 방문 분석 안내</a>
+      <p id="analytics-description">허용할 때만 Google Analytics로 방문 통계를 수집합니다.</p>
+      {!isPrivacyPage && <a class="privacy-link" href="/privacy/">자세히 보기</a>}
       <p data-analytics-status role="status" hidden></p>
       <div class="analytics-actions">
         <button type="button" data-analytics-accept>허용</button>
         <button type="button" data-analytics-decline>거부</button>
       </div>
-    </dialog>
+    </Panel>
   </section>
 )}
 <style>
@@ -48,4 +49,27 @@ const isPrivacyPage = /^\/privacy\/?$/.test(Astro.url.pathname);
   .analytics-actions [data-analytics-accept]:hover { background: #065f46; border-color: #065f46; }
   .analytics-settings [hidden] { display: none !important; }
   @media (max-width: 480px) { .analytics-dialog { padding: 20px; } }
+
+  .analytics-settings:has(.analytics-banner:not([hidden])) {
+    position: sticky; bottom: 0; z-index: 15;
+    border-top: 1px solid var(--border); background: var(--surface);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+  .analytics-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+    position: static; width: 100%; max-width: none; padding: 0;
+    max-height: 40dvh; border: 0; border-radius: 0; box-shadow: none;
+    font-size: .9rem; line-height: 1.5;
+  }
+  .analytics-banner .analytics-heading {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .analytics-banner p { margin: 0; }
+  .analytics-banner .analytics-actions { margin: 0 0 0 8px; min-width: 190px; }
+  .analytics-banner .privacy-link { color: var(--accent); }
+  @media (max-width: 740px) {
+    .analytics-banner { display: grid; grid-template-columns: auto 1fr; font-size: .84rem; gap: 8px; }
+    .analytics-banner p { grid-column: 1 / -1; }
+    .analytics-banner .analytics-actions { min-width: 0; width: min(100%, 210px); justify-self: end; }
+  }
 </style>

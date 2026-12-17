@@ -7,6 +7,21 @@ const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), '
 const sitemap = read('sitemap.xml');
 const postImages = new Set();
 const migration = JSON.parse(readFileSync(new URL('../src/constants/category-migration.json', import.meta.url), 'utf8'));
+
+function verifyArticleEmphasis(html, url) {
+  const article = html.match(/<article\b[^>]*data-pagefind-body[^>]*>([\s\S]*?)<\/article>/i)?.[1];
+  assert.ok(article, 'Missing article content: ' + url);
+  // A closing delimiter after punctuation can remain literal before a Korean particle.
+  // Check rendered prose only, leaving Markdown examples and wildcard paths alone.
+  const prose = article
+    .replace(/<(pre|code|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '\n')
+    .replace(/<[^>]*>/g, '\n');
+  const bold = /(?<!\*)\*\*(?![\s*/\\])[^*\n]+(?<![\s/\\])\*\*(?!\*)/;
+  const italic = /(?<!\*)\*(?![\s*])[^*\n]*[\p{P}\p{S}]\*(?=\p{Script=Hangul})/u;
+  const unrendered = prose.match(bold) ?? prose.match(italic);
+  if (unrendered) assert.fail('Unrendered Markdown emphasis at ' + url + ': ' + unrendered[0]);
+}
+
 function verifyPng(url) {
   const image = new URL(url);
   assert.equal(image.origin, 'https://chosey0.github.io');
@@ -38,6 +53,7 @@ for (const url of urls) {
   assert.match(html, /name="twitter:card"[^>]*content="summary_large_image"/);
   assert.ok(html.includes('name="twitter:image" content="' + imageUrl + '"'), url);
   if (parsed.pathname.startsWith('/posts/')) {
+    verifyArticleEmphasis(html, url);
     assert.equal(imageUrl, parsed.origin + '/og' + parsed.pathname.slice(0, -1) + '.png');
     assert.ok(!postImages.has(imageUrl), 'Duplicate article OG image: ' + url);
     postImages.add(imageUrl);

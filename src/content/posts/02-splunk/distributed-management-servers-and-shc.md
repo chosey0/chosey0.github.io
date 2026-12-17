@@ -11,7 +11,7 @@ draft: false
 
 소규모 분산 환경에서는 Forwarder, Indexer, Search Head 세 가지 기본 구성 요소만으로 Splunk를 운영할 수 있다. Forwarder는 Indexer로 데이터를 전송하고, Search Head는 Indexer에 검색 요청을 보내 결과를 받는다. 하지만 수집 대상 서버가 수십~수백 대로 늘어나고 동시 접속자와 데이터 저장량이 커지면, 개별 서버에 직접 접속해 설정을 관리하거나 단일 Search Head로 모든 검색을 감당하기 어려워진다.
 
-이 글에서는 Splunk 분산 환경에서 운영·배포·집계를 전담하는 **관리 서버 4종(DS·CM·Deployer·LM)**의 역할과 배포 방식 차이, 그리고 검색 계층의 고가용성을 위한 **Single Search Head와 Search Head Cluster(SHC) 아키텍처**의 동작 원리를 정리한다. *(본문의 구성도는 공식 아키텍처 개념을 바탕으로 일반화해 재구성한 예시다.)*
+이 글에서는 Splunk 분산 환경에서 운영·배포·집계를 전담하는 <strong>관리 서버 4종(DS·CM·Deployer·LM)</strong>의 역할과 배포 방식 차이, 그리고 검색 계층의 고가용성을 위한 **Single Search Head와 Search Head Cluster(SHC) 아키텍처**의 동작 원리를 정리한다. *(본문의 구성도는 공식 아키텍처 개념을 바탕으로 일반화해 재구성한 예시다.)*
 
 ---
 
@@ -85,7 +85,7 @@ SHC는 클러스터 내부 멤버 중 1대를 리더 역할인 **Captain**으로
 
 ## 3. SHC 내부 운영 원리: Captain vs Deployer
 
-Search Head가 여러 대로 늘어나면 두 가지 운영 과제가 생긴다. *"예약 알림이 3대에서 중복 실행되지 않게 누가 분배하는가?"*와 *"새 App과 대시보드를 모든 멤버에 어떻게 똑같이 맞추는가?"*이다. SHC는 이 역할을 **내부의 Captain**과 **외부의 Deployer**로 분리한다.
+Search Head가 여러 대로 늘어나면 두 가지 운영 과제가 생긴다. <em>"예약 알림이 3대에서 중복 실행되지 않게 누가 분배하는가?"</em>와 <em>"새 App과 대시보드를 모든 멤버에 어떻게 똑같이 맞추는가?"</em>이다. SHC는 이 역할을 **내부의 Captain**과 **외부의 Deployer**로 분리한다.
 
 ### 3.1. Captain (내부 조율자)과 Deployer (외부 배포자)
 

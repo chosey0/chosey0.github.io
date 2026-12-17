@@ -5,4 +5,4 @@ interface Props { category: CategorySlug; chapter?: number }
 const { category, chapter } = Astro.props;
 const learningChapter = learningChapters.find(item => item.number === chapter);
 ---
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={'/category/' + category + '/'}>{categoryFor(category).title}</a>{learningChapter && <><span aria-hidden="true">/</span><a href={chapterUrl(learningChapter.number)}>{learningChapter.title}</a></>}</nav>
+<nav class="breadcrumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href={'/category/' + category + '/'}>{categoryFor(category).title}</a>{learningChapter && <><span aria-hidden="true">/</span><a href={chapterUrl(learningChapter.number)}>{learningChapter.title}</a></>}</nav>

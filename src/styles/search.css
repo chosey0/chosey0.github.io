@@ -1,0 +1,31 @@
+/* Keep the query and result count visible while navigating the list. */
+.search-dialog .search-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 75dvh;
+}
+.search-dialog .search-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-results a:focus-visible {
+  outline-offset: -2px;
+  background: var(--hover);
+}
+.search-results mark {
+  background: var(--active);
+  color: var(--accent);
+  font-weight: 650;
+}
+.search-results p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@media (max-height: 480px) {
+  .search-dialog[open] { inset-block-start: 3dvh; max-height: 94dvh; }
+  .search-dialog .search-inner { max-height: 93dvh; padding: 12px; }
+  .search-dialog .dialog-header { margin-bottom: 8px; }
+  .search-dialog .search-status { margin-block: 6px; }
+}

@@ -13,13 +13,13 @@ draft: false
 
 Splunk 장애 분석에서 "어느 단계에서 데이터가 가공되는지"를 구분하는 것은 중요하다. 이미 저장된 과거 로그의 타임스탬프를 고치려는데 설정이 반영되지 않거나, 필드 추출 규칙을 변경하자 과거 데이터의 검색 결과까지 바뀌는 현상은 모두 **Index-time과 Search-time의 차이**에서 비롯된다.
 
-이 글에서는 머신 데이터가 Splunk에 들어와 검색 화면에 표시되기까지의 **4대 처리 흐름(Input → Parsing → Indexing → Search)**과 Schema-on-Read(읽기 시점 스키마) 원리를 정리한다. Splunk Enterprise의 일반적인 이벤트 데이터 처리에 관한 개념적 설명이며, 입력 종류와 인스턴스 구성에 따라 실제 세부 파이프라인은 달라진다. 예시는 학습용 가상 데이터다.
+이 글에서는 머신 데이터가 Splunk에 들어와 검색 화면에 표시되기까지의 <strong>4대 처리 흐름(Input → Parsing → Indexing → Search)</strong>과 Schema-on-Read(읽기 시점 스키마) 원리를 정리한다. Splunk Enterprise의 일반적인 이벤트 데이터 처리에 관한 개념적 설명이며, 입력 종류와 인스턴스 구성에 따라 실제 세부 파이프라인은 달라진다. 예시는 학습용 가상 데이터다.
 
 ---
 
 ## 1. Splunk End-to-End 데이터 처리 흐름
 
-Splunk 내부의 데이터 여정은 크게 **데이터를 수집하고 저장하는 과정(Index-time 처리 포함)**과 **저장된 데이터를 조회·해석하는 과정(Search-time)**으로 나뉜다. 학습 관점에서는 Input → Parsing → Indexing → Search의 네 단계로 이해할 수 있다.
+Splunk 내부의 데이터 여정은 크게 <strong>데이터를 수집하고 저장하는 과정(Index-time 처리 포함)</strong>과 <strong>저장된 데이터를 조회·해석하는 과정(Search-time)</strong>으로 나뉜다. 학습 관점에서는 Input → Parsing → Indexing → Search의 네 단계로 이해할 수 있다.
 
 ![Splunk End-to-End 데이터 처리 흐름도: Input, Parsing, Indexing, Search 4단계](/images/splunk/ch01-1-3-splunk-data-flow-fig01.svg)
 
@@ -104,8 +104,6 @@ Bucket 구조와 생명주기는 `4.2~4.3`에서 다룬다.
 
 Splunk의 데이터 처리 흐름은 Input → Parsing → Indexing으로 이어지는 수집·저장 과정과 저장된 데이터를 해석하는 Search-time의 역할 분리로 이해할 수 있다. 저장 전에 처리해야 할 조건과 검색 시점에 유연하게 해석할 요소를 구분해야 정확한 설정 위치와 트러블슈팅 방향을 잡을 수 있다.
 
-- **이전 편:** [Splunk 제품군 및 주요 솔루션](/posts/00-splunk-learning/ch01-1-2-splunk-products-and-solutions/)
-- **다음 편:** [Splunk의 기본 사용 환경과 주요 개념](/posts/00-splunk-learning/ch01-1-4-splunk-environment-and-concepts/)
 - **관련 글:** `3.9 Splunk 인덱싱 파이프라인과 데이터 파싱` (작성 예정)
 
 ## 참고 자료

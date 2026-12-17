@@ -1,7 +1,53 @@
 ---
 import type { MarkdownHeading } from 'astro';
-interface Props { headings: MarkdownHeading[] }
-const { headings } = Astro.props;
+import { ChevronDown, List } from 'lucide-react';
+interface Props { headings: MarkdownHeading[]; compact?: boolean }
+const { headings, compact = false } = Astro.props;
 const visible = headings.filter(heading => heading.depth >= 2 && heading.depth <= 4);
+const Container = compact ? 'details' : 'div';
 ---
-{visible.length > 0 && <nav class="toc" aria-label="On this page"><p class="nav-label">On this page</p><ul>{visible.map(heading => <li class={'toc-depth-' + heading.depth}><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul></nav>}
+{visible.length > 0 && (
+  <nav class:list={['toc', { 'toc-compact': compact }]} aria-label="이 글의 목차" data-pagefind-ignore>
+    <Container>
+      {compact
+        ? <summary><List size={17} aria-hidden="true"/>이 글의 목차<ChevronDown size={16} aria-hidden="true"/></summary>
+        : <p class="nav-label">이 글의 목차</p>}
+      <ul>{visible.map(heading => (
+        <li class={'toc-depth-' + heading.depth}>
+          <a href={'#' + heading.slug}>{heading.text}</a>
+        </li>
+      ))}</ul>
+    </Container>
+  </nav>
+)}
+
+<style>
+  .toc li a[aria-current] {
+    color: var(--accent);
+    font-weight: 650;
+    box-shadow: inset 2px 0 var(--accent);
+  }
+  .toc-compact {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+  }
+  .toc-compact summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg:first-child) { color: var(--accent); }
+  summary :global(svg:last-child) { margin-inline-start: auto; }
+  details[open] summary :global(svg:last-child) { transform: rotate(180deg); }
+  .toc-compact ul { margin: 0 16px 12px; }
+  .toc-compact li a { padding-block: 9px; font-size: .9rem; }
+  @media (min-width: 1280px) { .toc-compact { display: none; } }
+</style>

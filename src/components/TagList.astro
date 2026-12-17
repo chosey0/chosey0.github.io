@@ -1,7 +1,8 @@
 ---
 import { tagHue, tagUrl, uniqueTags } from '../utils/tags';
-interface Props { tags: string[] }
+interface Props { tags: string[]; compact?: boolean }
 const tags = uniqueTags(Astro.props.tags);
+const overflow = Astro.props.compact ? Math.max(0, tags.length - 2) : 0;
 ---
 {tags.length > 0 && <ul class="tag-list" data-tag-badges aria-label="게시글 태그">
   {tags.map(tag => {
@@ -9,4 +10,24 @@ const tags = uniqueTags(Astro.props.tags);
     const current = Astro.url.pathname === href;
     return <li><a class="tag-badge" href={href} style={`--tag-hue: ${tagHue(tag)}`} aria-label={`${tag} 태그 게시글 검색`} aria-current={current ? 'page' : undefined}><span aria-hidden="true">#</span>{tag}</a></li>;
   })}
+  {overflow > 0 && <li hidden data-tag-more>
+    <button type="button" aria-expanded="false" aria-label={'태그 ' + overflow + '개 더 보기'}>+{overflow}</button>
+  </li>}
 </ul>}
+
+<script>
+  for (const item of document.querySelectorAll<HTMLElement>('[data-tag-more]')) {
+    const list = item.parentElement!;
+    const button = item.querySelector('button')!;
+    const more = button.textContent;
+    const label = button.getAttribute('aria-label')!;
+    item.hidden = false;
+    list.classList.add('compact-tags');
+    button.addEventListener('click', () => {
+      const expanded = !list.classList.toggle('compact-tags');
+      button.setAttribute('aria-expanded', String(expanded));
+      button.setAttribute('aria-label', expanded ? '태그 접기' : label);
+      button.textContent = expanded ? '접기' : more;
+    });
+  }
+</script>}

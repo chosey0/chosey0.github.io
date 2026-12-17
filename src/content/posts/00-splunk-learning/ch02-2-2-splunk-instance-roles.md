@@ -13,7 +13,7 @@ draft: false
 
 소규모 테스트 환경에서는 서버 한 대에 Splunk Enterprise를 설치해 데이터 수집, 저장, 검색을 모두 처리할 수 있다. 그러나 대상 서버와 수집량, 동시 검색량이 늘어나면 성격이 다른 워크로드들이 같은 CPU, 메모리, 디스크 I/O를 두고 경합하게 된다.
 
-이 글에서는 Splunk 분산 환경의 **핵심 인스턴스 4종(Universal Forwarder, Heavy Forwarder, Indexer, Search Head)**의 존재 이유와 담당 작업, **UF와 HF의 선택 기준**, **각 인스턴스의 장애 영향**을 정리한다. Splunk Enterprise 10.x의 일반적인 이벤트 수집 및 분산 검색 구성을 기준으로 하며, 호스트명과 구성도는 학습용 가상 예시다.
+이 글에서는 Splunk 분산 환경의 <strong>핵심 인스턴스 4종(Universal Forwarder, Heavy Forwarder, Indexer, Search Head)</strong>의 존재 이유와 담당 작업, **UF와 HF의 선택 기준**, **각 인스턴스의 장애 영향**을 정리한다. Splunk Enterprise 10.x의 일반적인 이벤트 수집 및 분산 검색 구성을 기준으로 하며, 호스트명과 구성도는 학습용 가상 예시다.
 
 ---
 
@@ -89,7 +89,7 @@ Splunk의 주요 작업은 **수집·전송(Forwarding)**, **색인·저장(Inde
 
 ## 4. 검색 및 표현 계층: Search Head
 
-**Search Head(SH)**는 사용자 검색을 조정하고 결과를 제공하는 Splunk Enterprise 인스턴스다.
+<strong>Search Head(SH)</strong>는 사용자 검색을 조정하고 결과를 제공하는 Splunk Enterprise 인스턴스다.
 
 - **필요한 이유:** 사용자가 개별 Indexer에 접속하지 않고도 허용된 데이터를 통합 검색하고 대시보드·보고서·알림을 관리할 수 있게 한다.
 - **검색 분배 및 병합:** 검색 대상 Search Peer에 작업을 분배하고 반환된 이벤트 또는 부분 결과를 처리하여 최종 결과를 만든다. 이를 개념적으로 Reduce 단계와 연결해 이해할 수 있다.
@@ -180,8 +180,6 @@ index=_internal earliest=-15m
 
 Splunk 분산 환경은 경량 수집을 맡는 UF, 전처리 및 API·중계 수집을 수행하는 HF, 저장과 검색 실행을 담당하는 Indexer, 질의 분배와 분석 UI를 제공하는 Search Head의 역할 분리로 이해할 수 있다. 계층별 리소스 특성과 장애 영향을 파악해야 규모에 맞는 아키텍처를 구성할 수 있다.
 
-- **이전 편:** [Splunk Enterprise 설치 및 서버 구성](/posts/00-splunk-learning/ch02-2-1-splunk-installation-and-server-setup/)
-- **다음 편:** [Single Instance와 Distributed Search](/posts/00-splunk-learning/ch02-2-3-single-vs-distributed-search/)
 - **관련 글:** `3.2 Forwarder와 데이터 전송 원리` (작성 예정)
 
 ## 참고 자료

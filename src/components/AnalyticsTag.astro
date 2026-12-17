@@ -100,12 +100,22 @@ const siteOrigin = site.url;
             }
           }
           updateStatus();
-          if (panel.open) panel.close();
+          if (panel instanceof HTMLDialogElement) panel.close();
+          else panel.hidden = true;
           if (value === 'denied' && started) location.reload();
         }
         function show() {
           updateStatus();
-          if (!panel.open) panel.showModal();
+          if (panel instanceof HTMLDialogElement) {
+            if (!panel.open) panel.showModal();
+          } else {
+            panel.hidden = false;
+          }
+        }
+        if (!open) {
+          new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--banner-height', panel.parentElement.offsetHeight + 'px');
+          }).observe(panel.parentElement);
         }
         open?.addEventListener('click', show);
         panel.addEventListener('cancel', event => { event.preventDefault(); });

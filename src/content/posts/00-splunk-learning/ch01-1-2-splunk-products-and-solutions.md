@@ -13,7 +13,7 @@ draft: false
 
 현업에서 "Splunk를 도입했다"는 말은 단순히 로그 검색 서버 한 대를 띄웠다는 뜻에 그치지 않는다. 조직의 인프라 운영 정책(온프레미스 vs 클라우드)과 해결하려는 과제(통합 로그 검색, 보안 관제, 자동 대응, 서비스 가용성, 클라우드 네이티브 성능 추적)에 따라 서로 다른 제품과 솔루션이 조합된다.
 
-이 글에서는 Splunk 생태계를 지탱하는 **코어 플랫폼 2종(Splunk Enterprise, Splunk Cloud Platform)**의 운영 책임 차이를 비교하고, 그 위에서 동작하거나 연계되는 **4대 핵심 솔루션(ES, SOAR, ITSI, Observability Cloud)**의 목적과 적용 시나리오를 정리한다. 2026년 12월 기준 공식 제품 문서에 근거한 학습용 분류이며, 실제 기능과 계약 범위는 제품 버전·서비스 에디션에 따라 달라질 수 있다. 구성도와 시나리오는 일반화한 가상 예시다.
+이 글에서는 Splunk 생태계를 지탱하는 <strong>코어 플랫폼 2종(Splunk Enterprise, Splunk Cloud Platform)</strong>의 운영 책임 차이를 비교하고, 그 위에서 동작하거나 연계되는 <strong>4대 핵심 솔루션(ES, SOAR, ITSI, Observability Cloud)</strong>의 목적과 적용 시나리오를 정리한다. 2026년 12월 기준 공식 제품 문서에 근거한 학습용 분류이며, 실제 기능과 계약 범위는 제품 버전·서비스 에디션에 따라 달라질 수 있다. 구성도와 시나리오는 일반화한 가상 예시다.
 
 ---
 
@@ -82,7 +82,7 @@ Cloud Platform은 사설 연결 옵션도 제공하므로 외부 SaaS 연결이 
 
 ### 3.2. Splunk SOAR — 보안 오케스트레이션 및 자동 대응
 
-**Splunk SOAR(Security Orchestration, Automation, and Response)**는 보안 인시던트에 대한 반복적인 조사 및 대응 작업을 자동화하는 플랫폼이다.
+<strong>Splunk SOAR(Security Orchestration, Automation, and Response)</strong>는 보안 인시던트에 대한 반복적인 조사 및 대응 작업을 자동화하는 플랫폼이다.
 
 - **Playbook:** 악성 IP 평판 조회, 승인된 EDR 단말 격리, 방화벽 정책 등록, 담당자 티켓 발행 및 통보 같은 절차를 시각적 워크플로와 코드로 구성한다.
 - **Case Management:** 분석가가 조사 이력과 증거를 협업 관리한다.
@@ -134,8 +134,6 @@ ES와 연계하면 `위협 탐지(Finding 또는 이전 버전의 Notable Event)
 
 Splunk는 코어 플랫폼에 보안(ES·SOAR), IT 운영(ITSI), 관측성(Observability Cloud)을 결합할 수 있는 데이터 생태계를 이룬다. 이 시리즈에서는 주로 Splunk Enterprise 코어 플랫폼을 중심으로 아키텍처와 운영 기술을 학습한다.
 
-- **이전 편:** [Splunk란 무엇인가?](/posts/00-splunk-learning/ch01-1-1-what-is-splunk/)
-- **다음 편:** [Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
 - **관련 글:** `5.7 Data Model과 CIM(Common Information Model)` (작성 예정)
 
 ## 참고 자료

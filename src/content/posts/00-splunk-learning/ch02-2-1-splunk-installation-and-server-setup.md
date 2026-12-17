@@ -313,8 +313,6 @@ index=_internal earliest=-15m
 
 Splunk Enterprise 설치는 패키지 배치와 함께 Linux 리소스 한도, THP, 수집 환경별 UDP 버퍼, non-root 계정, 스토리지와 systemd 서비스 관리 체계를 구성하는 과정이다. 실제 실행 프로세스와 데이터 저장 경로를 기준으로 검증해야 이후 분산 환경으로 확장할 때 권한 오류와 리소스 병목의 위험을 줄일 수 있다.
 
-- **이전 편:** [Splunk의 기본 사용 환경과 주요 개념](/posts/00-splunk-learning/ch01-1-4-splunk-environment-and-concepts/)
-- **다음 편:** [Splunk 인스턴스의 종류와 역할](/posts/00-splunk-learning/ch02-2-2-splunk-instance-roles/)
 - **관련 글:** `2.9 Splunk 10.x Sidecar 아키텍처와 운영 점검` (작성 예정)
 
 ## 참고 자료

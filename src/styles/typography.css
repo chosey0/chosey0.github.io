@@ -1,6 +1,12 @@
 h1,h2,h3,h4 { font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
 .page-heading,.article-header { padding-bottom: 28px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
 .page-heading h1,.article-header h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 12px; }
+.article-header h1 { text-wrap: balance; }
+@media (max-width: 580px) {
+  .article-header h1 { font-size: clamp(1.6rem, 7vw, 1.8rem); }
+  .article-header { padding-bottom: 20px; margin-bottom: 18px; }
+  .prose > h2:first-child { margin-top: 1.3em; }
+}
 .page-heading p,.article-description { color: var(--muted); margin: 0; }
 .eyebrow,.nav-label { font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .page-heading .eyebrow { margin-bottom: 8px; }
@@ -18,9 +24,22 @@ h1,h2,h3,h4 { font-weight: 650; line-height: 1.3; letter-spacing: -.035em; }
 .prose strong { font-weight: 650; }
 .prose blockquote { border-inline-start: 3px solid var(--accent); padding: .5em 1em; background: var(--surface); color: var(--muted); }
 .prose img { max-width: 100%; height: auto; border-radius: 6px; }
-.prose table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: .92em; }
-.prose th,.prose td { border: 1px solid var(--border); padding: .5em .8em; text-align: start; }
+.prose table {
+  display: block; overflow-x: auto; overscroll-behavior-inline: contain; max-width: 100%;
+  border-collapse: separate; border-spacing: 0; margin: 1.4em 0;
+  font-size: .92em; line-height: 1.7; overflow-wrap: normal;
+}
+.prose th,.prose td {
+  min-width: 10.5rem; padding: .55em .8em; text-align: start;
+  border: solid var(--border); border-width: 0 1px 1px 0;
+}
+.prose tr > :first-child { min-width: 7rem; border-inline-start-width: 1px; }
+.prose thead tr:first-child th { border-top-width: 1px; }
+.prose table.pin-column tr > :first-child { position: sticky; left: 0; }
+.prose table.pin-column td:first-child { background: var(--bg); }
 .prose th { background: var(--surface); }
+.prose .table-hint { font-size: .82rem; color: var(--muted); margin: 1.4em 0 .45em; }
+.prose .table-hint:not([hidden]) + table { margin-top: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
 
 /* Native disclosure for lab solutions; the chevron sits inside the summary. */

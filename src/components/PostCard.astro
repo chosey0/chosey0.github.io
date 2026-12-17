@@ -2,13 +2,14 @@
 import TagList from './TagList.astro';
 import { type Post, postUrl } from '../utils/posts';
 import { categoryFor } from '../constants/categories';
+import { readingMinutes } from '../utils/reading';
 import { formatDate } from '../utils/date';
 interface Props { post: Post }
 const { post } = Astro.props;
 ---
 <article class="post-card">
-  <div class="post-meta"><a href={'/category/' + post.data.category + '/'}>{categoryFor(post.data.category).title}</a><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time></div>
+  <div class="post-meta"><a href={'/category/' + post.data.category + '/'}>{categoryFor(post.data.category).title}</a><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time><span>약 {readingMinutes(post.body)}분 읽기</span></div>
   <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
   <p>{post.data.description}</p>
-  <TagList tags={post.data.tags}/>
+  <TagList tags={post.data.tags} compact/>
 </article>
