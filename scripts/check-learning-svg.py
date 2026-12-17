@@ -15,6 +15,8 @@ expected = {
     "ch01-1-4-splunk-environment-fig02.svg": (1200, 660),
     "ch02-2-1-splunk-installation-fig01.svg": (1200, 640),
     "ch02-2-1-splunk-installation-fig02.svg": (1200, 680),
+    "ch02-2-2-splunk-instance-roles-fig01.svg": (1200, 660),
+    "ch02-2-2-splunk-instance-roles-fig02.svg": (1200, 640),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):

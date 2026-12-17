@@ -30,7 +30,7 @@ export async function groupPosts() {
 // Count the same published collection for every page, regardless of its active category.
 export async function getCategoryCounts(): Promise<Record<string, number>> {
   const counts: Record<string, number> = Object.fromEntries(categories.map(category => [category.slug, 0]));
-  for (const post of await getPosts()) counts[post.data.category] += 1;
+  for (const post of await getPosts()) counts[post.data.category] = (counts[post.data.category] ?? 0) + 1;
   return counts;
 }
 export async function getPostsByCategory(slug: CategorySlug): Promise<Post[]> {

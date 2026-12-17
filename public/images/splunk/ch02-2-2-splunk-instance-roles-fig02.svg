@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="roles222-title roles222-desc">
+<title id="roles222-title">Universal Forwarder(UF) vs Heavy Forwarder(HF) 처리 범위 비교</title><desc id="roles222-desc">일반적인 Splunk 간 전달 구성에서 파싱 수행 위치와 전송 데이터 형식의 차이</desc>
+<defs><marker id="roles222-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="roles222-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="roles222-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="roles222-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="roles222-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="roles222-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="roles222-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="638" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Universal Forwarder(UF) vs Heavy Forwarder(HF) 처리 범위 비교</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">일반적인 Splunk 간 전달 구성에서 파싱 수행 위치와 전송 데이터 형식의 차이</text>
+<rect x="48" y="104" width="1104" height="236" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="64" y="130" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">경로 A. Universal Forwarder (UF) — 경량 수집 구성</text>
+<rect x="72" y="145" width="368" height="154" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="86" y="167" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">업무 서버 + UF</text>
+<text x="86" y="185" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">splunkforwarder · web-01.example.com</text>
+<rect x="86" y="196" width="340" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="100" y="219" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">1. Input (수집)</text>
+<text x="100" y="239" font-size="12" font-weight="500" fill="#334155" text-anchor="start">파일 모니터링 · 메타데이터 부여</text>
+<rect x="86" y="258" width="340" height="30" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="256" y="278" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">일반적인 전체 파싱은 수신 측에서 수행</text>
+<path d="M440 233 H600" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#roles222-blue)"/>
+<rect x="448" y="199" width="144" height="59" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="520" y="225.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">Cooked :9997</text>
+<text x="520" y="238.5" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">Unparsed 데이터</text>
+<rect x="600" y="145" width="528" height="154" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="614" y="167" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Indexer (idx-01.example.com)</text>
+<rect x="614" y="189" width="226" height="94" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="628" y="212" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">2. Parsing (파싱)</text>
+<text x="628" y="232" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이벤트 경계 · _time</text>
+<text x="628" y="250" font-size="12" font-weight="500" fill="#334155" text-anchor="start">변환·라우팅 처리</text>
+<path d="M840 236 H878" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#roles222-gray)"/>
+<rect x="878" y="189" width="236" height="94" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="892" y="212" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">3. Indexing (색인)</text>
+<text x="892" y="232" font-size="12" font-weight="500" fill="#334155" text-anchor="start">rawdata + .tsidx</text>
+<text x="892" y="250" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Bucket 저장</text>
+<text x="72" y="322" font-size="13" font-weight="500" fill="#1D4ED8" text-anchor="start">적합 대상: 일반 OS·웹·WAS·DB 서버에 배포하는 경량 수집기</text>
+<rect x="48" y="368" width="1104" height="236" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="64" y="394" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">경로 B. Heavy Forwarder (HF) — 중간 수집 · 전처리 구성</text>
+<rect x="72" y="409" width="618" height="154" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="86" y="431" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">중간 수집 서버 + HF (hf-01.example.com)</text>
+<text x="86" y="449" font-size="12" font-weight="500" fill="#475569" text-anchor="start">Splunk Enterprise · 파싱 및 Add-on 처리</text>
+<rect x="86" y="463" width="260" height="86" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="100" y="486" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">1. Input (수집)</text>
+<text x="100" y="506" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Syslog · HEC · 외부 API</text>
+<text x="100" y="524" font-size="12" font-weight="500" fill="#334155" text-anchor="start">지원되는 Add-on 입력</text>
+<path d="M346 506 H388" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#roles222-gray)"/>
+<rect x="388" y="463" width="288" height="86" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="402" y="486" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">2. Parsing (전처리)</text>
+<text x="402" y="506" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이벤트 경계 · _time · 마스킹</text>
+<text x="402" y="524" font-size="12" font-weight="500" fill="#334155" text-anchor="start">nullQueue · 내용 기반 라우팅</text>
+<path d="M690 505 H850" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#roles222-amber)"/>
+<rect x="698" y="471" width="144" height="59" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="770" y="497.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">Cooked :9997</text>
+<text x="770" y="510.5" font-size="11" font-weight="500" fill="#B45309" text-anchor="middle">Parsed 이벤트</text>
+<rect x="850" y="409" width="278" height="154" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="864" y="431" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Indexer</text>
+<text x="864" y="449" font-size="11" font-weight="500" fill="#475569" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">idx-01.example.com</text>
+<rect x="864" y="463" width="250" height="86" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="878" y="486" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">3. Indexing (색인)</text>
+<text x="878" y="506" font-size="12" font-weight="500" fill="#334155" text-anchor="start">파싱된 이벤트 수신</text>
+<text x="878" y="524" font-size="12" font-weight="500" fill="#334155" text-anchor="start">색인 생성 및 저장</text>
+<text x="72" y="586" font-size="13" font-weight="500" fill="#B45309" text-anchor="start">적합 대상: 사전 마스킹·필터링, 외부 API 수집  |  기본적으로 UF와 HF 모두 Cooked 형식 사용</text>
+</g></svg>
