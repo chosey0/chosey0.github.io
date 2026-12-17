@@ -128,7 +128,7 @@ index=_internal earliest=-15m
 Splunk Web의 App 공간에서 사용자 Role이 허용하는 Event를 검색하고, 대표 필드와 Knowledge Object를 활용해 해석한다. #01에서는 Splunk의 개념, 제품군, 데이터 처리 흐름과 기본 사용 환경을 살펴보았다. 다음 챕터에서는 Linux 서버 및 분산 클러스터에서 이 과정이 어떻게 구축되고 통신하는지 학습한다.
 
 - **이전 편:** [Splunk 데이터 처리 흐름](/posts/00-splunk-learning/ch01-1-3-splunk-data-flow/)
-- **다음 편:** `2.1 Splunk Enterprise 설치 및 서버 구성` (작성 예정)
+- **다음 편:** [Splunk Enterprise 설치 및 서버 구성](/posts/00-splunk-learning/ch02-2-1-splunk-installation-and-server-setup/)
 - **관련 글:** `5.4 Knowledge Object의 개념과 필드 확장 설정` (작성 예정)
 
 ## 참고 자료

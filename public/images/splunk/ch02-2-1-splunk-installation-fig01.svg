@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="install21-title install21-desc">
+<title id="install21-title">Splunk Enterprise Linux 설치 및 서버 구성 표준 절차</title><desc id="install21-desc">OS 사전 점검·커널 튜닝부터 non-root 설치, systemd 등록 및 기동 검증까지의 4단계 워크플로</desc>
+<defs><marker id="install21-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="install21-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#3B82F6"/></marker><marker id="install21-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F59E0B"/></marker><marker id="install21-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker><marker id="install21-indigo" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6366F1"/></marker><marker id="install21-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="install21-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#CBD5E1"/></marker></defs>
+<rect x="1" y="1" width="1198" height="638" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="48" y="57" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Splunk Enterprise Linux 설치 및 서버 구성 표준 절차</text>
+<text x="48" y="80" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">OS 사전 점검·커널 튜닝부터 non-root 설치, systemd 등록 및 기동 검증까지의 4단계 워크플로</text>
+<rect x="48" y="108" width="252" height="324" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="62" y="136" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start">1. OS 환경 점검</text>
+<rect x="62" y="151" width="224" height="30" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="174" y="170" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="middle">사전 요구사항</text>
+<rect x="60" y="196" width="228" height="218" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="70" y="223" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 지원되는 x86_64 Linux</text>
+<text x="70" y="249" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• IDX: 24 vCPU / RAM 12GB</text>
+<text x="70" y="275" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• SH: 32 vCPU / RAM 12GB</text>
+<text x="70" y="301" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 설치 볼륨: 800+ IOPS</text>
+<text x="70" y="327" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• Hot/Warm: SSD 권장</text>
+<text x="70" y="353" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• NTP/Chrony · DNS 확인</text>
+<text x="70" y="379" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 저장소·OS 분리 검토</text>
+<rect x="48" y="476" width="252" height="120" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="62" y="502" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">누락 시 장애 위험</text>
+<text x="62" y="533" font-size="12" font-weight="500" fill="#334155" text-anchor="start">디스크 I/O 병목(iowait)</text>
+<text x="62" y="553" font-size="12" font-weight="500" fill="#334155" text-anchor="start">노드 시간 오차·자원 부족</text>
+<path d="M174 432 V476" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#install21-gray)"/>
+<rect x="332" y="108" width="252" height="324" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="346" y="136" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">2. Linux 커널 튜닝</text>
+<rect x="346" y="151" width="224" height="30" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="458" y="170" font-size="12" font-weight="500" fill="#B45309" text-anchor="middle">성능·안정성 점검</text>
+<rect x="344" y="196" width="228" height="218" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="354" y="223" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• ulimit: systemd 한도 확인</text>
+<text x="354" y="249" font-size="12" font-weight="500" fill="#334155" text-anchor="start">  nofile=65536 (예시)</text>
+<text x="354" y="275" font-size="12" font-weight="500" fill="#334155" text-anchor="start">  nproc=16384 (예시)</text>
+<text x="354" y="301" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• THP enabled / defrag</text>
+<text x="354" y="327" font-size="12" font-weight="500" fill="#334155" text-anchor="start">  [never] 및 영구 적용 검증</text>
+<text x="354" y="353" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• UDP 수신 노드만 튜닝</text>
+<text x="354" y="379" font-size="12" font-weight="500" fill="#334155" text-anchor="start">  rmem_max=26214400 (예)</text>
+<rect x="332" y="476" width="252" height="120" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="346" y="502" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">누락 시 장애 위험</text>
+<text x="346" y="533" font-size="12" font-weight="500" fill="#334155" text-anchor="start">Too many open files</text>
+<text x="346" y="553" font-size="12" font-weight="500" fill="#334155" text-anchor="start">THP 성능 영향·UDP 유실</text>
+<path d="M458 432 V476" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#install21-gray)"/>
+<rect x="616" y="108" width="252" height="324" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="630" y="136" font-size="15" font-weight="700" fill="#047857" text-anchor="start">3. 계정 · 설치 · systemd</text>
+<rect x="630" y="151" width="224" height="30" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="742" y="170" font-size="12" font-weight="500" fill="#047857" text-anchor="middle">non-root 원칙</text>
+<rect x="628" y="196" width="228" height="218" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="638" y="223" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• splunk 전용 계정 준비</text>
+<text x="638" y="249" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• .tgz 또는 .rpm/.deb 설치</text>
+<text x="638" y="275" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• 신규 경로 소유권 설정</text>
+<text x="638" y="301" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• splunk 계정으로 최초 기동</text>
+<text x="638" y="327" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• enable boot-start</text>
+<text x="638" y="353" font-size="12" font-weight="500" fill="#334155" text-anchor="start">  -systemd-managed 1</text>
+<text x="638" y="379" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• drop-in 적용 후 기동</text>
+<rect x="616" y="476" width="252" height="120" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="630" y="502" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">누락 시 장애 위험</text>
+<text x="630" y="533" font-size="12" font-weight="500" fill="#334155" text-anchor="start">root 소유 파일 혼입</text>
+<text x="630" y="553" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서비스 재기동 권한 오류</text>
+<path d="M742 432 V476" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#install21-gray)"/>
+<rect x="900" y="108" width="252" height="324" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="914" y="136" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">4. 기동 및 운영 검증</text>
+<rect x="914" y="151" width="224" height="30" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="1026" y="170" font-size="12" font-weight="500" fill="#4338CA" text-anchor="middle">설치 완료 체크</text>
+<rect x="912" y="196" width="228" height="218" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="922" y="223" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• systemctl status Splunkd</text>
+<text x="922" y="249" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• ps: 실행 계정·PID 확인</text>
+<text x="922" y="275" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• /proc/&lt;PID&gt;/limits 검증</text>
+<text x="922" y="301" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• THP [never] 재확인</text>
+<text x="922" y="327" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• df: dispatch·인덱스 경로</text>
+<text x="922" y="353" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• minFreeSpace 기본 5000MB</text>
+<text x="922" y="379" font-size="12" font-weight="500" fill="#334155" text-anchor="start">• splunkd.log 경고 확인</text>
+<rect x="900" y="476" width="252" height="120" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="914" y="502" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">누락 시 장애 위험</text>
+<text x="914" y="533" font-size="12" font-weight="500" fill="#334155" text-anchor="start">서비스 한도 미반영</text>
+<text x="914" y="553" font-size="12" font-weight="500" fill="#334155" text-anchor="start">여유 공간 부족·검색 실패</text>
+<path d="M1026 432 V476" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#install21-gray)"/>
+<path d="M300 270 H332" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#install21-gray)"/>
+<path d="M584 270 H616" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#install21-gray)"/>
+<path d="M868 270 H900" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#install21-gray)"/>
+</g></svg>
