@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="740" viewBox="0 0 1240 740" role="img" aria-labelledby="ch059f1-title ch059f1-desc">
+<title id="ch059f1-title">Summary Indexing 데이터 축소 파이프라인과 구현 방식 · 라이선스 규칙</title><desc id="ch059f1-desc">이벤트 요약 인덱싱의 두 가지 적재 경로와 인제스트 라이선스 및 Alert 필터링</desc>
+<defs><marker id="ch059f1-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#64748B"/></marker><marker id="ch059f1-rose-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#F43F5E"/></marker></defs>
+<style>text{font-family:'Pretendard','Noto Sans KR','Inter',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}.mono{font-family:'JetBrains Mono','Fira Code',Consolas,ui-monospace,monospace}</style>
+<rect x="1" y="1" width="1238" height="738" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="44" y="55" font-size="28" fill="#0F172A" font-weight="700" text-anchor="start">Summary Indexing 데이터 축소 파이프라인과 구현 방식 · 라이선스 규칙</text>
+<text x="44" y="83" font-size="15" fill="#64748B" font-weight="400" text-anchor="start">Raw Index → Daily Aggregation (Scheduled Report or collect) → Summary Index → Reuse</text>
+<rect x="44" y="106" width="1152" height="340" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+<path d="M56 106 H1184 Q1196 106 1196 118 V152 H44 V118 Q44 106 56 106 Z" fill="#EFF6FF"/>
+<text x="62" y="136" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">1. Summary Indexing 동작 흐름 — 동일한 요약에는 두 가지 적재 방식 중 하나만 적용</text>
+<rect x="228" y="155" width="117" height="24" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="286.5" y="171.5" font-size="12" fill="#64748B" font-weight="600" text-anchor="middle">01:00 예약 실행</text>
+<rect x="601" y="155" width="114" height="24" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="658" y="171.5" font-size="12" fill="#64748B" font-weight="600" text-anchor="middle">요약 이벤트 적재</text>
+<rect x="895" y="155" width="114" height="24" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="952" y="171.5" font-size="12" fill="#64748B" font-weight="600" text-anchor="middle">합산 조회</text>
+<rect x="68" y="187" width="214" height="227" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="84" y="213" font-size="19" fill="#1D4ED8" font-weight="700" text-anchor="start">원본 인덱스</text>
+<text x="84" y="234" font-size="13" fill="#64748B" font-weight="400" text-anchor="start">Raw Data</text>
+<rect x="84" y="249" width="182" height="33" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="175" y="270.09" font-size="13.5" fill="#475569" font-weight="650" text-anchor="middle">1일차: 1,000,000건</text>
+<rect x="84" y="291" width="182" height="33" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="175" y="312.09" font-size="13.5" fill="#475569" font-weight="650" text-anchor="middle">2일차: 1,000,000건</text>
+<rect x="84" y="333" width="182" height="33" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="175" y="354.09" font-size="13.5" fill="#475569" font-weight="650" text-anchor="middle">31일차까지 반복</text>
+<text x="175" y="395" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="middle">월간 3,100만 건</text>
+<path d="M282 300 H304 V228 H327" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<path d="M304 300 V359 H327" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<rect x="327" y="184" width="303" height="88" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="343" y="206" font-size="16.5" fill="#4338CA" font-weight="700" text-anchor="start">방법 A · Scheduled Report UI</text>
+<text x="343" y="227" font-size="14" fill="#334155" font-weight="500" text-anchor="start" class="mono">Edit Summary Indexing</text>
+<text x="343" y="247" font-size="14" fill="#334155" font-weight="400" text-anchor="start">필요 시 sistats로 중간 통계 보존</text>
+<rect x="432" y="276" width="94" height="23" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="479" y="291.75" font-size="12.5" fill="#475569" font-weight="650" text-anchor="middle">OR · 택 1</text>
+<rect x="327" y="303" width="303" height="111" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="343" y="326" font-size="16.5" fill="#B45309" font-weight="700" text-anchor="start">방법 B · SPL collect</text>
+<text x="343" y="348" font-size="13.6" fill="#334155" font-weight="500" text-anchor="start" class="mono">| collect index=summary_auth</text>
+<text x="343" y="368" font-size="12.8" fill="#334155" font-weight="400" text-anchor="start" class="mono">source="daily_auth_statistics"</text>
+<text x="343" y="392" font-size="13.8" fill="#334155" font-weight="400" text-anchor="start">Alert에서는 저장 대상을 먼저 필터링</text>
+<path d="M630 228 H655 V300 H685" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<path d="M630 359 H655 V300" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="685" y="187" width="246" height="227" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="701" y="213" font-size="19" fill="#047857" font-weight="700" text-anchor="start">Summary Index</text>
+<text x="701" y="235" font-size="14" fill="#334155" font-weight="500" text-anchor="start" class="mono">index=summary_auth</text>
+<rect x="701" y="249" width="214" height="34" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="808" y="271.1" font-size="15" fill="#047857" font-weight="650" text-anchor="middle" class="mono">sourcetype=stash</text>
+<rect x="701" y="293" width="214" height="33" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="808" y="314.09" font-size="13.5" fill="#475569" font-weight="650" text-anchor="middle">1일차 요약 · 1건</text>
+<rect x="701" y="335" width="214" height="33" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="808" y="356.09" font-size="13.5" fill="#475569" font-weight="650" text-anchor="middle">31일차 요약 · 1건</text>
+<text x="808" y="393" font-size="17" fill="#047857" font-weight="700" text-anchor="middle">월간 31건 (1/100만)</text>
+<path d="M931 300 H954 V222 H977" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<path d="M954 300 H977" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<path d="M954 300 V378 H977" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<rect x="977" y="191" width="195" height="62" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="1074.5" y="216" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">주간·월간 보고서</text>
+<text x="1074.5" y="237" font-size="13" fill="#64748B" font-weight="400" text-anchor="middle">정기 통계</text>
+<rect x="977" y="269" width="195" height="62" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="1074.5" y="294" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">장기 추이 대시보드</text>
+<text x="1074.5" y="315" font-size="13" fill="#64748B" font-weight="400" text-anchor="middle">시계열 조회</text>
+<rect x="977" y="347" width="195" height="62" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="1074.5" y="372" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">SLA 통계</text>
+<text x="1074.5" y="393" font-size="13" fill="#64748B" font-weight="400" text-anchor="middle">기간별 합산</text>
+<text x="68" y="434" font-size="13" fill="#64748B" font-weight="400" text-anchor="start">※ 1일 1행의 단순 건수 예시. 실제 검색 속도와 저장 용량 감소율은 별도로 측정한다.</text>
+<rect x="44" y="474" width="566" height="230" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6"/>
+<path d="M56 474 H598 Q610 474 610 486 V520 H44 V486 Q44 474 56 474 Z" fill="#ECFDF5"/>
+<text x="62" y="504" font-size="17.5" fill="#0F172A" font-weight="700" text-anchor="start">2. 기본 stash와 인제스트 라이선스</text>
+<rect x="64" y="532" width="526" height="54" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="80" y="552" font-size="13.6" fill="#047857" font-weight="600" text-anchor="start">collect 기본 raw 형식</text>
+<text x="80" y="573" font-size="14" fill="#334155" font-weight="500" text-anchor="start" class="mono">sourcetype=stash</text>
+<rect x="404" y="544" width="168" height="30" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="488" y="563.42" font-size="13" fill="#047857" font-weight="650" text-anchor="middle">추가 사용량 미산정</text>
+<rect x="64" y="596" width="526" height="54" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="80" y="616" font-size="13.6" fill="#BE123C" font-weight="600" text-anchor="start">collect에서 커스텀 유형 지정</text>
+<text x="80" y="637" font-size="13.3" fill="#334155" font-weight="400" text-anchor="start" class="mono">sourcetype=auth_summary</text>
+<rect x="404" y="608" width="168" height="30" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="488" y="627.42" font-size="13" fill="#BE123C" font-weight="650" text-anchor="middle">사용량 추가 산정</text>
+<text x="64" y="673" font-size="13.3" fill="#334155" font-weight="400" text-anchor="start">구분은 source 또는 식별 필드로 수행.</text>
+<text x="64" y="691" font-size="12.6" fill="#64748B" font-weight="400" text-anchor="start">디스크·CPU를 사용하며 워크로드 가격 모델에는 사용량이 반영됨.</text>
+<rect x="638" y="474" width="558" height="230" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+<path d="M650 474 H1184 Q1196 474 1196 486 V520 H638 V486 Q638 474 650 474 Z" fill="#FFFBEB"/>
+<text x="656" y="504" font-size="17.5" fill="#0F172A" font-weight="700" text-anchor="start">3. Alert + collect — Trigger 평가 전 실행</text>
+<rect x="658" y="532" width="128" height="53" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="722" y="553" font-size="14.5" fill="#475569" font-weight="650" text-anchor="middle">1. stats 집계</text>
+<text x="722" y="573" font-size="12" fill="#64748B" font-weight="400" text-anchor="middle">결과 행 생성</text>
+<path d="M786 558 H809" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<rect x="809" y="532" width="197" height="53" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="907.5" y="552" font-size="14.5" fill="#B45309" font-weight="700" text-anchor="middle">2. SPL 선필터</text>
+<text x="907.5" y="573" font-size="11.8" fill="#334155" font-weight="500" text-anchor="middle" class="mono">where failure_count&gt;=100</text>
+<path d="M1006 558 H1029" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<rect x="1029" y="532" width="147" height="53" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="1102.5" y="552" font-size="15" fill="#047857" font-weight="700" text-anchor="middle" class="mono">3. collect</text>
+<text x="1102.5" y="573" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">요약 적재</text>
+<path d="M1102 585 V607" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch059f1-arrow)"/>
+<rect x="1009" y="608" width="167" height="30" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="1092.5" y="627.42" font-size="13" fill="#BE123C" font-weight="650" text-anchor="middle">이후 Trigger 평가</text>
+<text x="658" y="623" font-size="14" fill="#BE123C" font-weight="700" text-anchor="start">SPL 내부 where가 없으면</text>
+<text x="658" y="646" font-size="14" fill="#334155" font-weight="400" text-anchor="start">임계치 미만 결과도 저장될 수 있다.</text>
+<text x="658" y="677" font-size="13" fill="#64748B" font-weight="400" text-anchor="start">Throttling은 이미 기록한 요약 이벤트를 취소하지 않는다.</text>
+</svg>

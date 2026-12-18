@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="740" viewBox="0 0 1240 740" role="img" aria-labelledby="ch059f2-title ch059f2-desc">
+<title id="ch059f2-title">검색 결과 저장 전략 비교 (Summary Index vs Lookup) 및 실무 집계 함정</title><desc id="ch059f2-desc">요약 이벤트 이력과 Lookup 상태표의 저장 전략 및 집계 정확도 관리</desc>
+<defs><marker id="ch059f2-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#64748B"/></marker><marker id="ch059f2-rose-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#F43F5E"/></marker></defs>
+<style>text{font-family:'Pretendard','Noto Sans KR','Inter',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}.mono{font-family:'JetBrains Mono','Fira Code',Consolas,ui-monospace,monospace}</style>
+<rect x="1" y="1" width="1238" height="738" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="44" y="55" font-size="28" fill="#0F172A" font-weight="700" text-anchor="start">검색 결과 저장 전략 비교 (Summary Index vs Lookup) 및 실무 집계 함정</text>
+<text x="44" y="83" font-size="15" fill="#64748B" font-weight="400" text-anchor="start">Time-Series History (collect) vs Current State / Reference Table (outputlookup)</text>
+<rect x="44" y="108" width="562" height="326" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6"/>
+<path d="M56 108 H594 Q606 108 606 120 V154 H44 V120 Q44 108 56 108 Z" fill="#ECFDF5"/>
+<text x="62" y="138" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">전략 A · Summary Index (collect)</text>
+<rect x="634" y="108" width="562" height="326" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.6"/>
+<path d="M646 108 H1184 Q1196 108 1196 120 V154 H634 V120 Q634 108 646 108 Z" fill="#EEF2FF"/>
+<text x="652" y="138" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">전략 B · Lookup 저장 (outputlookup)</text>
+<rect x="64" y="168" width="522" height="46" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="78" y="195" font-size="14.2" fill="#047857" font-weight="700" text-anchor="start">저장 대상</text>
+<text x="196" y="196" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Indexer 이벤트 인덱스 (indexes.conf)</text>
+<rect x="64" y="220" width="522" height="46" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="78" y="247" font-size="14.2" fill="#047857" font-weight="700" text-anchor="start">데이터 구조</text>
+<text x="196" y="239" font-size="13.4" fill="#334155" font-weight="400" text-anchor="start">시간(_time) 기반 시계열 이벤트 누적</text>
+<text x="196" y="256" font-size="12.7" fill="#64748B" font-weight="400" text-anchor="start">실행마다 신규 요약 행 추가</text>
+<rect x="64" y="272" width="522" height="46" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="78" y="299" font-size="14.2" fill="#047857" font-weight="700" text-anchor="start">시간 검색</text>
+<text x="196" y="300" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Time Range Picker (earliest/latest) 활용</text>
+<rect x="64" y="324" width="522" height="46" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="78" y="351" font-size="14.2" fill="#047857" font-weight="700" text-anchor="start">적합한 용도</text>
+<text x="196" y="352" font-size="14" fill="#334155" font-weight="400" text-anchor="start">일간·월간 통계, 장기 추이 및 SLA 이력</text>
+<rect x="64" y="382" width="522" height="35" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="325" y="397" font-size="12.6" fill="#334155" font-weight="500" text-anchor="middle" class="mono">index=summary_auth source=daily_auth_statistics</text>
+<text x="325" y="411" font-size="12.6" fill="#334155" font-weight="500" text-anchor="middle" class="mono">| stats sum(failure_cnt)</text>
+<rect x="654" y="168" width="522" height="46" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="668" y="195" font-size="14.2" fill="#4338CA" font-weight="700" text-anchor="start">저장 대상</text>
+<text x="786" y="196" font-size="14" fill="#334155" font-weight="400" text-anchor="start">Search Head의 CSV 또는 KV Store Collection</text>
+<rect x="654" y="220" width="522" height="46" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="668" y="247" font-size="14.2" fill="#4338CA" font-weight="700" text-anchor="start">데이터 구조</text>
+<text x="786" y="239" font-size="13.4" fill="#334155" font-weight="400" text-anchor="start">행·열 또는 키 기반 레코드</text>
+<text x="786" y="256" font-size="12.7" fill="#64748B" font-weight="400" text-anchor="start">기본 덮어쓰기 / KV Store key_field 갱신</text>
+<rect x="654" y="272" width="522" height="46" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="668" y="299" font-size="14.2" fill="#4338CA" font-weight="700" text-anchor="start">시간 검색</text>
+<text x="786" y="300" font-size="14" fill="#334155" font-weight="400" text-anchor="start">시간 필드와 where 필터로 직접 처리</text>
+<rect x="654" y="324" width="522" height="46" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="668" y="351" font-size="14.2" fill="#4338CA" font-weight="700" text-anchor="start">적합한 용도</text>
+<text x="786" y="352" font-size="14" fill="#334155" font-weight="400" text-anchor="start">현재 장비 상태표, 최신 자산·참조 목록</text>
+<rect x="654" y="382" width="522" height="35" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="915" y="404" font-size="13.2" fill="#334155" font-weight="500" text-anchor="middle" class="mono">| outputlookup override_if_empty=false status.csv</text>
+<rect x="44" y="462" width="1152" height="244" rx="12" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.6"/>
+<path d="M56 462 H1184 Q1196 462 1196 474 V508 H44 V474 Q44 462 56 462 Z" fill="#FFF1F2"/>
+<text x="62" y="492" font-size="18" fill="#0F172A" font-weight="700" text-anchor="start">실무 핵심 주의 — 집계의 정확성과 시간 구간 관리</text>
+<rect x="64" y="523" width="541" height="163" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="80" y="546" font-size="17" fill="#0F172A" font-weight="700" text-anchor="start">① 평균값(avg) 재집계 왜곡</text>
+<text x="80" y="570" font-size="14" fill="#475569" font-weight="400" text-anchor="start">1일차: 1건(100ms)  ·  2일차: 99건(각 10ms)</text>
+<rect x="80" y="581" width="509" height="41" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="96" y="606" font-size="15.3" fill="#BE123C" font-weight="700" text-anchor="start">일 평균의 평균  (100 + 10) / 2 = 55ms</text>
+<rect x="80" y="631" width="509" height="41" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="96" y="656" font-size="15.3" fill="#047857" font-weight="700" text-anchor="start">sum + count  1090 / 100 = 10.9ms</text>
+<rect x="621" y="523" width="555" height="163" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="637" y="546" font-size="17" fill="#0F172A" font-weight="700" text-anchor="start">② 중복 · 누락 · 차원 손실 방지</text>
+<rect x="637" y="558" width="523" height="35" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="651" y="581" font-size="13.7" fill="#BE123C" font-weight="700" text-anchor="start">중복 방지</text>
+<text x="748" y="581" font-size="13.1" fill="#334155" font-weight="400" text-anchor="start">시간 경계 정렬 · 동일 구간 재적재 차단</text>
+<rect x="637" y="598" width="523" height="35" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="651" y="621" font-size="13.7" fill="#B45309" font-weight="700" text-anchor="start">누락 대응</text>
+<text x="748" y="621" font-size="13.1" fill="#334155" font-weight="400" text-anchor="start">지연 여유 · Skipped 확인 · 누락 구간 Backfill</text>
+<rect x="637" y="638" width="523" height="35" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="651" y="661" font-size="13.7" fill="#4338CA" font-weight="700" text-anchor="start">차원 설계</text>
+<text x="748" y="661" font-size="13.1" fill="#334155" font-weight="400" text-anchor="start">시간 단위와 필수 by 차원을 사전 확정</text>
+</svg>
