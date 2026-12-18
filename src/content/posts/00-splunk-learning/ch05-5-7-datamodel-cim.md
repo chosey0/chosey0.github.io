@@ -13,7 +13,7 @@ draft: false
 
 [5.4편](/posts/00-splunk-learning/ch05-5-4-search-time-fields/)부터 [5.6편](/posts/00-splunk-learning/ch05-5-6-eventtype-tag/)까지 Linux·Windows·VPN 인증 로그의 필드를 `user`, `src`, `action`으로 통일하고, 자산 Lookup을 결합한 뒤 Event Type과 공통 `authentication` Tag를 부여했다. 이제 이 지식 객체들을 하나의 분석 구조로 묶는 방법을 살펴보자.
 
-**Data Model**은 분석 대상 이벤트의 검색 조건과 필드를 계층적으로 정의하는 기능이다. **CIM(Common Information Model)**은 서로 다른 장비의 로그를 같은 의미의 필드명·필드값·분류 조건으로 통일하기 위한 Splunk의 표준 데이터 모델 및 규격 체계다.
+**Data Model**은 분석 대상 이벤트의 검색 조건과 필드를 계층적으로 정의하는 기능이다. **CIM**(Common Information Model)은 서로 다른 장비의 로그를 같은 의미의 필드명·필드값·분류 조건으로 통일하기 위한 Splunk의 표준 데이터 모델 및 규격 체계다.
 
 이 글은 Splunk Enterprise 10.6 및 CIM Add-on 6.2 공식 문서를 기준으로 한다. Chapter 05의 가상 인증 로그 환경(`auth_analytics` App)을 이어서 사용하며, 실습 결과는 예시 설정으로부터 계산한 **예상값**이다.
 
@@ -32,7 +32,7 @@ draft: false
 | 다중 소스 통합 | 테이블, 뷰, ETL 등으로 통합 | 여러 인덱스의 이벤트를 공통 조건과 필드로 조회 |
 | 구조 변경 | 저장 스키마 변경 등이 필요할 수 있음 | 검색 시점 지식 객체 및 모델 정의 수정 가능 |
 
-Data Model은 특정 분석 목적(인증, 네트워크 트래픽, 웹 요청 등)에 맞춰 **검색 조건(Constraints)과 필드(Fields)**를 정의한 논리적 분석 구조다. 예를 들어 Authentication 모델이 Linux·Windows·VPN 인증 이벤트를 표현하더라도 기존 인덱스를 통합하거나 원본 이벤트를 다른 인덱스로 복사할 필요는 없다. 가속화를 활성화하면 검색에 사용할 별도의 요약 데이터가 생성될 수 있다.
+Data Model은 특정 분석 목적(인증, 네트워크 트래픽, 웹 요청 등)에 맞춰 **검색 조건**(Constraints)과 **필드**(Fields)를 정의한 논리적 분석 구조다. 예를 들어 Authentication 모델이 Linux·Windows·VPN 인증 이벤트를 표현하더라도 기존 인덱스를 통합하거나 원본 이벤트를 다른 인덱스로 복사할 필요는 없다. 가속화를 활성화하면 검색에 사용할 별도의 요약 데이터가 생성될 수 있다.
 
 ### 1.2. Dataset 계층 구조와 4가지 유형
 
