@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="680" viewBox="0 0 1240 680" role="img" aria-labelledby="st2-title st2-desc">
+<title id="st2-title">인증 로그 3종의 검색 시점 필드 가공 및 표준화 추적 (auth_analytics)</title><desc id="st2-desc">Transforming Heterogeneous Auth Logs (linux_auth · windows_auth · vpn_auth) into Unified Fields (user · src · action)</desc>
+<defs><marker id="st2-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="st2-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="st2-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker></defs>
+<rect x="1" y="1" width="1238" height="678" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="44" y="55" font-size="26" fill="#0F172A" font-weight="700" text-anchor="start">인증 로그 3종의 검색 시점 필드 가공 및 표준화 추적 (auth_analytics)</text>
+<text x="44" y="81" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Transforming Heterogeneous Auth Logs (linux_auth · windows_auth · vpn_auth) into Unified Fields (user · src · action)</text>
+<path d="M44 99 H1196" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="44" y="108" width="278" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="56" y="125" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">원본 로그</text>
+<text x="56" y="141" font-size="11" fill="#64748B" font-weight="400" text-anchor="start">Index-time _raw</text>
+<rect x="346" y="108" width="248" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="358" y="125" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">필드 추출</text>
+<text x="358" y="141" font-size="11" fill="#64748B" font-weight="400" text-anchor="start">2~4단계 · EXTRACT/REPORT/KV</text>
+<rect x="618" y="108" width="320" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="630" y="125" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">필드 가공</text>
+<text x="630" y="141" font-size="11" fill="#64748B" font-weight="400" text-anchor="start">5~6단계 · FIELDALIAS/EVAL</text>
+<rect x="964" y="108" width="232" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="976" y="125" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">통합 분석 결과</text>
+<text x="976" y="141" font-size="11" fill="#64748B" font-weight="400" text-anchor="start">공통 필드</text>
+<rect x="44" y="158" width="894" height="130" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="56" y="170" width="254" height="28" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="66" y="189" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">index=linux · linux_auth</text>
+<text x="60" y="218" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">user=&quot;admin&quot;</text>
+<text x="60" y="238" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">src_ip=192.168.10.25</text>
+<text x="60" y="258" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">result=ok</text>
+<path d="M321 223 H343" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="356" y="183" font-size="13" fill="#1D4ED8" font-weight="700" text-anchor="start">2·3단계 명시적 추출</text>
+<rect x="356" y="194" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="366" y="211" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">username=&quot;admin&quot;</text>
+<rect x="356" y="222" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="366" y="239" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">src_ip=&quot;192.168.10.25&quot;</text>
+<rect x="356" y="250" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="366" y="267" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">result=&quot;ok&quot;</text>
+<path d="M594 223 H615" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="630" y="182" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">FIELDALIAS-</text>
+<text x="630" y="201" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">username AS user</text>
+<text x="630" y="220" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">src_ip AS src</text>
+<text x="630" y="247" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-action</text>
+<text x="630" y="267" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">result==&quot;ok&quot; → success</text>
+<path d="M940 223 H950" fill="none" stroke="#10B981" stroke-width="2"/>
+<rect x="44" y="304" width="894" height="130" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<rect x="56" y="316" width="254" height="28" rx="7" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="66" y="335" font-size="12" fill="#4338CA" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">index=windows · windows_auth</text>
+<text x="60" y="364" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Account_Name=lee_dev</text>
+<text x="60" y="384" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">IpAddress=192.168.20.14</text>
+<text x="60" y="404" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Logon_Status=Failed</text>
+<path d="M321 369 H343" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="356" y="329" font-size="13" fill="#4338CA" font-weight="700" text-anchor="start">4단계 자동 KV</text>
+<rect x="356" y="340" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="366" y="357" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Account_Name=&quot;lee_dev&quot;</text>
+<rect x="356" y="368" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="366" y="385" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">IpAddress=&quot;192.168.20.14&quot;</text>
+<rect x="356" y="396" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="366" y="413" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Logon_Status=&quot;Failed&quot;</text>
+<path d="M594 369 H615" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="630" y="328" font-size="12" fill="#4338CA" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">FIELDALIAS-</text>
+<text x="630" y="347" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Account_Name AS user</text>
+<text x="630" y="366" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">IpAddress AS src</text>
+<text x="630" y="393" font-size="12" fill="#4338CA" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-action</text>
+<text x="630" y="413" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">Logon_Status==&quot;Failed&quot; → failure</text>
+<path d="M940 369 H950" fill="none" stroke="#10B981" stroke-width="2"/>
+<rect x="44" y="450" width="894" height="130" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<rect x="56" y="462" width="254" height="28" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="66" y="481" font-size="12" fill="#B45309" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">index=vpn · vpn_auth</text>
+<text x="60" y="510" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">user=&quot;kim_ops&quot;</text>
+<text x="60" y="530" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">client_ip=203.0.113.44</text>
+<text x="60" y="550" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">auth_result=denied</text>
+<path d="M321 515 H343" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="356" y="475" font-size="13" fill="#B45309" font-weight="700" text-anchor="start">2·3단계 명시적 추출</text>
+<rect x="356" y="486" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="366" y="503" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">username=&quot;kim_ops&quot;</text>
+<rect x="356" y="514" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="366" y="531" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">client_ip=&quot;203.0.113.44&quot;</text>
+<rect x="356" y="542" width="228" height="24" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="366" y="559" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">auth_result=&quot;denied&quot;</text>
+<path d="M594 515 H615" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st2-slate)"/>
+<text x="630" y="474" font-size="12" fill="#B45309" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">FIELDALIAS-</text>
+<text x="630" y="493" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">username AS user</text>
+<text x="630" y="512" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">client_ip AS src</text>
+<text x="630" y="539" font-size="12" fill="#B45309" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-action</text>
+<text x="630" y="559" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">auth_result==&quot;denied&quot; → failure</text>
+<path d="M940 515 H950" fill="none" stroke="#10B981" stroke-width="2"/>
+<path d="M950 223 V515" fill="none" stroke="#10B981" stroke-width="2"/>
+<path d="M950 369 H961" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#st2-green)"/>
+<rect x="964" y="158" width="232" height="422" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<rect x="975" y="170" width="210" height="44" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="1080" y="198" font-size="17" fill="#047857" font-weight="700" text-anchor="middle">공통 필드 통일 완료</text>
+<rect x="975" y="230" width="210" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="984" y="251" font-size="11" fill="#334155" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">user</text>
+<text x="1074" y="251" font-size="11" fill="#334155" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">src</text>
+<text x="1149" y="251" font-size="11" fill="#334155" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">action</text>
+<rect x="975" y="270" width="210" height="46" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="983" y="297" font-size="10.5" fill="#334155" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">admin</text>
+<text x="1031" y="297" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">192.168.10.25</text>
+<rect x="1122" y="281" width="54" height="24" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="1149" y="297" font-size="10" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">success</text>
+<rect x="975" y="325" width="210" height="46" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="983" y="352" font-size="10.5" fill="#334155" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">lee_dev</text>
+<text x="1031" y="352" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">192.168.20.14</text>
+<rect x="1122" y="336" width="54" height="24" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="1149" y="352" font-size="10" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">failure</text>
+<rect x="975" y="380" width="210" height="46" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="983" y="407" font-size="10.5" fill="#334155" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">kim_ops</text>
+<text x="1031" y="407" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">203.0.113.44</text>
+<rect x="1122" y="391" width="54" height="24" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="1149" y="407" font-size="10" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">failure</text>
+<rect x="975" y="444" width="210" height="122" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="987" y="467" font-size="14" fill="#047857" font-weight="700" text-anchor="start">단일 SPL 통합 집계</text>
+<text x="987" y="490" font-size="12" fill="#334155" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">| stats count</text>
+<text x="987" y="508" font-size="12" fill="#334155" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">  by user src action</text>
+<text x="987" y="535" font-size="12" fill="#047857" font-weight="500" text-anchor="start">별칭 적용 후에도</text>
+<text x="987" y="552" font-size="12" fill="#047857" font-weight="500" text-anchor="start">기존 추출 필드 유지</text>
+<rect x="44" y="604" width="1152" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="60" y="631" font-size="15" fill="#334155" font-weight="500" text-anchor="start">다음 단계 (5.5 Lookup): 표준 src(IP)를 키로 asset_list.csv의 hostname·department 정보를 자동 결합한다.</text>
+</g></svg>

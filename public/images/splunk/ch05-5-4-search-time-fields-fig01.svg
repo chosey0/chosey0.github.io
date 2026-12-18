@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="780" viewBox="0 0 1240 780" role="img" aria-labelledby="st1-title st1-desc">
+<title id="st1-title">Splunk 공식 검색 시점 처리 순서 (Search-time Order of Operations)</title><desc id="st1-desc">Index-time Pre-Step + Official 9-Stage Search-time Sequence &amp; Field Dependency Constraints</desc>
+<defs><marker id="st1-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="st1-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="st1-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker></defs>
+<rect x="1" y="1" width="1238" height="778" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="44" y="55" font-size="26" fill="#0F172A" font-weight="700" text-anchor="start">Splunk 공식 검색 시점 처리 순서 (Search-time Order of Operations)</text>
+<text x="44" y="81" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Index-time Pre-Step + Official 9-Stage Search-time Sequence &amp; Field Dependency Constraints</text>
+<path d="M44 99 H1196" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="32" y="112" width="758" height="544" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="48" y="126" width="130" height="142" rx="9" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="113" y="151" font-size="15" fill="#334155" font-weight="700" text-anchor="middle">선행</text>
+<text x="113" y="170" font-size="15" fill="#334155" font-weight="700" text-anchor="middle">Index-time</text>
+<text x="113" y="192" font-size="12" fill="#334155" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">_raw, _time,</text>
+<text x="113" y="207" font-size="12" fill="#334155" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">host, source,</text>
+<text x="113" y="222" font-size="12" fill="#334155" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">sourcetype</text>
+<text x="113" y="246" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">저장된 필드</text>
+<path d="M180 197 H195" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="198" y="126" width="130" height="142" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="263" y="151" font-size="15" fill="#BE123C" font-weight="700" text-anchor="middle">1. Field</text>
+<text x="263" y="170" font-size="15" fill="#BE123C" font-weight="700" text-anchor="middle">Filters</text>
+<text x="263" y="192" font-size="12" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">field_filters</text>
+<text x="263" y="207" font-size="12" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">.conf</text>
+<text x="263" y="239" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">Role 기반</text>
+<text x="263" y="256" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">보안 필터</text>
+<path d="M330 197 H345" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="348" y="126" width="130" height="142" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="413" y="151" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">2. Inline</text>
+<text x="413" y="170" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">Extraction</text>
+<text x="413" y="192" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EXTRACT-</text>
+<text x="413" y="239" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">직접 정규식</text>
+<text x="413" y="256" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">필드 추출</text>
+<path d="M480 197 H495" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="498" y="126" width="130" height="142" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="563" y="151" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">3. Transform</text>
+<text x="563" y="170" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">Extraction</text>
+<text x="563" y="192" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">REPORT-</text>
+<text x="563" y="239" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">변환 규칙</text>
+<text x="563" y="256" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">연계 추출</text>
+<path d="M630 197 H645" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="648" y="126" width="130" height="142" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="713" y="151" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">4. Automatic</text>
+<text x="713" y="170" font-size="15" fill="#1D4ED8" font-weight="700" text-anchor="middle">KV</text>
+<text x="713" y="192" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">KV_MODE</text>
+<text x="713" y="239" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">키·값 자동</text>
+<text x="713" y="256" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">필드 추출</text>
+<rect x="48" y="350" width="130" height="142" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="113" y="375" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">5. Field</text>
+<text x="113" y="394" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">Alias</text>
+<text x="113" y="416" font-size="12" fill="#4338CA" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">FIELDALIAS-</text>
+<text x="113" y="463" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">기존 필드</text>
+<text x="113" y="480" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">별칭 부여</text>
+<path d="M180 421 H195" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="198" y="350" width="130" height="142" rx="9" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+<text x="263" y="375" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">6. Calculated</text>
+<text x="263" y="394" font-size="15" fill="#4338CA" font-weight="700" text-anchor="middle">Field</text>
+<text x="263" y="416" font-size="12" fill="#4338CA" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-</text>
+<text x="263" y="463" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">계산·조건식</text>
+<text x="263" y="480" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">신규 필드</text>
+<path d="M330 421 H345" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="348" y="350" width="130" height="142" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="413" y="375" font-size="15" fill="#047857" font-weight="700" text-anchor="middle">7. Automatic</text>
+<text x="413" y="394" font-size="15" fill="#047857" font-weight="700" text-anchor="middle">Lookup</text>
+<text x="413" y="416" font-size="12" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">LOOKUP-</text>
+<text x="413" y="463" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">외부 테이블</text>
+<text x="413" y="480" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">자동 결합</text>
+<path d="M480 421 H495" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="498" y="350" width="130" height="142" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="563" y="375" font-size="15" fill="#B45309" font-weight="700" text-anchor="middle">8. Event</text>
+<text x="563" y="394" font-size="15" fill="#B45309" font-weight="700" text-anchor="middle">Type</text>
+<text x="563" y="416" font-size="12" fill="#B45309" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">eventtypes</text>
+<text x="563" y="431" font-size="12" fill="#B45309" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">.conf</text>
+<text x="563" y="463" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">조건 기반</text>
+<text x="563" y="480" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">이벤트 분류</text>
+<path d="M630 421 H645" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="648" y="350" width="130" height="142" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="713" y="375" font-size="15" fill="#B45309" font-weight="700" text-anchor="middle">9. Tag</text>
+<text x="713" y="416" font-size="12" fill="#B45309" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">tags.conf</text>
+<text x="713" y="463" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">공통 의미</text>
+<text x="713" y="480" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">꼬리표 부여</text>
+<path d="M713 270 V308 H113 V347" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-slate)"/>
+<rect x="278" y="292" width="266" height="32" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+<text x="411" y="312.9" font-size="14" fill="#334155" font-weight="600" text-anchor="middle">1~4단계 추출 필드 전달</text>
+<rect x="48" y="514" width="730" height="58" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="64" y="537" font-size="15" fill="#047857" font-weight="700" text-anchor="start">참조 가능</text>
+<text x="64" y="556" font-size="12" fill="#047857" font-weight="400" text-anchor="start">앞 단계 → 뒤 단계</text>
+<rect x="233" y="527" width="106" height="30" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="286" y="545.85" font-size="11" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">FIELDALIAS-</text>
+<path d="M345 542 H375" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-green)"/>
+<rect x="381" y="527" width="76" height="30" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="419" y="546.2" font-size="12" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-</text>
+<rect x="492" y="527" width="88" height="30" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="536" y="546.2" font-size="12" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">LOOKUP-</text>
+<path d="M586 542 H615" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" marker-end="url(#st1-green)"/>
+<rect x="621" y="527" width="141" height="30" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="691.5" y="546.55" font-size="13" fill="#047857" font-weight="600" text-anchor="middle">Event Type</text>
+<rect x="48" y="584" width="730" height="55" rx="9" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="64" y="607" font-size="15" fill="#BE123C" font-weight="700" text-anchor="start">역참조 불가</text>
+<text x="64" y="625" font-size="12" fill="#BE123C" font-weight="400" text-anchor="start">7단계 결과를 6단계에서 참조</text>
+<rect x="381" y="597" width="96" height="28" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<text x="429" y="615.2" font-size="12" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-</text>
+<path d="M650 611 H486" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#st1-rose)"/>
+<rect x="554" y="597" width="28" height="28" rx="5" fill="#FFF1F2" stroke="none" stroke-width="0"/>
+<text x="568" y="617" font-size="20" fill="#BE123C" font-weight="700" text-anchor="middle">×</text>
+<rect x="659" y="597" width="105" height="28" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<text x="711.5" y="615.2" font-size="12" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">LOOKUP-</text>
+<rect x="804" y="112" width="392" height="252" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="822" y="141" font-size="18" fill="#BE123C" font-weight="700" text-anchor="start">제약 1 · 동일 단계 EVAL- 평가</text>
+<text x="822" y="164" font-size="14" fill="#334155" font-weight="400" text-anchor="start">같은 스탠자의 계산 결과는 연쇄 참조할 수 없음</text>
+<rect x="822" y="181" width="356" height="77" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<rect x="823" y="182" width="5" height="75" rx="2" fill="#F43F5E" stroke="none" stroke-width="0"/>
+<text x="838" y="201" font-size="13" fill="#BE123C" font-weight="700" text-anchor="start">잘못된 예</text>
+<text x="838" y="221" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-dur_sec = dur_ms / 1000</text>
+<text x="838" y="240" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-dur_min = dur_sec / 60</text>
+<rect x="822" y="268" width="356" height="77" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<rect x="823" y="269" width="5" height="75" rx="2" fill="#10B981" stroke="none" stroke-width="0"/>
+<text x="838" y="288" font-size="13" fill="#047857" font-weight="700" text-anchor="start">올바른 예</text>
+<text x="838" y="308" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-dur_sec = dur_ms / 1000</text>
+<text x="838" y="327" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace">EVAL-dur_min = dur_ms / 60000</text>
+<rect x="804" y="380" width="392" height="276" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="822" y="411" font-size="18" fill="#4338CA" font-weight="700" text-anchor="start">제약 2 · 검색 모드별 필드 표시</text>
+<rect x="822" y="427" width="356" height="59" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+<text x="838" y="449" font-size="14" fill="#4338CA" font-weight="700" text-anchor="start">Fast Mode</text>
+<text x="838" y="470" font-size="13" fill="#334155" font-weight="400" text-anchor="start">기본·색인 필드 및 검색에 필요한 필드</text>
+<rect x="822" y="496" width="356" height="59" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+<text x="838" y="518" font-size="14" fill="#4338CA" font-weight="700" text-anchor="start">Smart Mode</text>
+<text x="838" y="539" font-size="13" fill="#334155" font-weight="400" text-anchor="start">검색 유형에 따라 탐색 범위 전환</text>
+<rect x="822" y="565" width="356" height="59" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+<text x="838" y="587" font-size="14" fill="#4338CA" font-weight="700" text-anchor="start">Verbose Mode</text>
+<text x="838" y="608" font-size="13" fill="#334155" font-weight="400" text-anchor="start">발견 가능한 필드 최대한 탐색</text>
+<rect x="44" y="674" width="1152" height="68" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="60" y="699" font-size="16" fill="#0F172A" font-weight="700" text-anchor="start">트러블슈팅: btool이 정상인데 필드가 비어 있거나 예상과 다르면</text>
+<text x="60" y="723" font-size="15" fill="#334155" font-weight="400" text-anchor="start">① 단계 역참조(7→6)   ② 같은 스탠자 EVAL- 연쇄 참조   ③ 검색 모드   ④ 필드명 대소문자 및 실제 값</text>
+</g></svg>
