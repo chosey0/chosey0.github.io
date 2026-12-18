@@ -138,6 +138,10 @@ Field Filters는 권한과 버전에 따라 사용할 수 있는 보안 기능�
 
 이 경우에는 Lookup 이후의 검색문에서 `| eval risk=...`를 실행하거나 Lookup 테이블에서 필요한 값을 함께 반환하는 등 처리 흐름을 조정한다.
 
+![인증 로그 3종의 필드 추출, 별칭 및 계산 과정](/images/splunk/ch05-5-4-search-time-fields-fig02.svg)
+
+*그림 2. Linux·Windows·VPN 인증 로그의 필드명을 별칭으로 통일하고 인증 결과를 계산해 `user`, `src`, `action`으로 정규화하는 과정.*
+
 ### 4.2. 동일 스탠자의 EVAL- 평가
 
 같은 스탠자에 선언한 `EVAL-` 설정은 독립적으로 평가된다. 작성 순서를 바꾸더라도 한 계산 결과를 다른 Calculated Field에서 연쇄 참조할 수 없다.
