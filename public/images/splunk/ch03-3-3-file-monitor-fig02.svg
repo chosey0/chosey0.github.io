@@ -69,5 +69,5 @@
 <text x="662" y="599" font-size="14" font-weight="700" fill="#B45309" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', monospace">crcSalt = &lt;SOURCE&gt;</text>
 <text x="662" y="617" font-size="12" font-weight="500" fill="#334155" text-anchor="start">파일 경로를 CRC 계산에 포함 · 고정 경로 파일에 검토</text>
 <text x="662" y="632" font-size="12" font-weight="500" fill="#334155" text-anchor="start">이름이 변경되는 로테이션 파일은 중복 적재 위험</text>
-<text x="662" y="647" font-size="12" font-weight="500" fill="#334155" text-anchor="start">두 옵션 모두 운영 적용 전 실습에서 검증</text>
+<text x="662" y="647" font-size="12" font-weight="500" fill="#334155" text-anchor="start">두 옵션 모두 운영 적용 전 검증</text>
 </g></svg>

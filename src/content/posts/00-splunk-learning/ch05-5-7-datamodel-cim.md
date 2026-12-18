@@ -1,6 +1,6 @@
 ---
 title: "Data Model과 CIM 기반 데이터 정규화"
-description: "Data Model의 Dataset 유형, 상속 및 저장 구조와 CIM 표준 필드·값·태그 규격을 이해하고, 인증 로그 3종의 모델 매핑부터 분산 검색, 가속화 조건, SPL 검증까지 정리한다."
+description: "Data Model의 Dataset 유형, 상속 및 저장 구조와 CIM 표준 필드·값·태그 규격을 이해하고, 인증 로그 정규화 절차와 분산 검색 환경의 설정 관리 기준을 정리한다."
 category: 00-splunk-learning
 publishedAt: "2026-12-18T09:50:17+09:00"
 chapter: 5
@@ -11,11 +11,11 @@ draft: false
 
 ## 개요
 
-[5.4편](/posts/00-splunk-learning/ch05-5-4-search-time-fields/)부터 [5.6편](/posts/00-splunk-learning/ch05-5-6-eventtype-tag/)까지 Linux·Windows·VPN 인증 로그의 필드를 `user`, `src`, `action`으로 통일하고, 자산 Lookup을 결합한 뒤 Event Type과 공통 `authentication` Tag를 부여했다. 이제 이 지식 객체들을 하나의 분석 구조로 묶는 방법을 살펴보자.
+[5.4편](/posts/00-splunk-learning/ch05-5-4-search-time-fields/)부터 [5.6편](/posts/00-splunk-learning/ch05-5-6-eventtype-tag/)까지 필드 정규화, 자산 Lookup, Event Type과 Tag의 역할을 살펴보았다. 이제 이 지식 객체들을 하나의 분석 구조로 묶는 방법을 살펴보자.
 
 **Data Model**은 분석 대상 이벤트의 검색 조건과 필드를 계층적으로 정의하는 기능이다. **CIM**(Common Information Model)은 서로 다른 장비의 로그를 같은 의미의 필드명·필드값·분류 조건으로 통일하기 위한 Splunk의 표준 데이터 모델 및 규격 체계다.
 
-이 글은 Splunk Enterprise 10.6 및 CIM Add-on 6.2 공식 문서를 기준으로 한다. Chapter 05의 가상 인증 로그 환경(`auth_analytics` App)을 이어서 사용하며, 실습 결과는 예시 설정으로부터 계산한 **예상값**이다.
+이 글은 Splunk Enterprise 10.6 및 CIM Add-on 6.2 공식 문서를 기준으로 한다.
 
 ---
 
@@ -51,7 +51,7 @@ Data Model에는 하나 이상의 Dataset이 있으며, 최상위 Root Dataset�
 
 영구 가속화에는 모델의 공유 범위 등 추가 조건이 있다. Private 모델은 영구 가속화할 수 없다. Root Search 또는 Transaction을 포함한 모델에서도 가속화 자격을 갖춘 계층만 지원된다. 모델 정의와 가속화는 서로 다른 기능이며, 가속화는 5.10편에서 자세히 다룬다.
 
-예를 들어 실습 전용 모델 `Lab_Authentication`을 다음처럼 설계할 수 있다. 아래 계층은 CIM Add-on이 제공하는 실제 모델 이름이나 하위 Dataset 목록을 나타내지 않는다.
+예를 들어 가상의 모델 `Lab_Authentication`을 다음처럼 설계할 수 있다. 아래 계층은 CIM Add-on이 제공하는 실제 모델 이름이나 하위 Dataset 목록을 나타내지 않는다.
 
 ~~~text
 Lab_Authentication
@@ -111,11 +111,11 @@ CIM은 Splunk가 보안 및 IT 운영에 공통으로 사용할 수 있도록 �
 | 인증 서비스 | SSH | Windows 보안 로그인 | VPN | `app` |
 | 인증 결과 | `result` | `Logon_Status` | `auth_result` | `action` |
 
-필드 이름만 맞추면 정규화가 끝나는 것은 아니다. 같은 필드가 같은 의미를 가져야 한다. CIM 6.2 Authentication 모델에서 `action`의 규정 값은 `success`, `failure`, `pending`, `error`이다. 5.4편에서 `case(..., true(), "unknown")`으로 처리한 미분류 값은 실제 원인을 확인해 매핑을 보완한다. 알 수 없는 값을 임의로 `failure`나 `error`로 바꾸면 집계와 보안 탐지가 왜곡될 수 있다.
+필드 이름만 맞추면 정규화가 끝나는 것은 아니다. 같은 필드가 같은 의미를 가져야 한다. CIM 6.2 Authentication 모델에서 `action`의 규정 값은 `success`, `failure`, `pending`, `error`이다. `case(..., true(), "unknown")`으로 처리한 미분류 값은 실제 원인을 확인해 매핑을 보완한다. 알 수 없는 값을 임의로 `failure`나 `error`로 바꾸면 집계와 보안 탐지가 왜곡될 수 있다.
 
 `src_host`는 5.5편 Lookup으로 찾은 출발지 자산명이다. 인증을 처리하는 목적지 `dest`와 의미가 다르다. 수집기 이름이 `host`에 들어간 환경에서는 실제 인증 대상 장비를 원본 필드에서 추출해야 한다.
 
-5.6편에서 부여한 `authentication` 태그는 인증 모델의 분류 조건과 연결된다. `default`는 기본 계정 등 모델 해당 조건에 부합하는 이벤트에만 사용하며, 모든 인증 로그에 일괄 적용하지 않는다.
+5.6편에서 다룬 `authentication` 태그는 인증 모델의 분류 조건과 연결된다. `default`는 기본 계정 등 모델 해당 조건에 부합하는 이벤트에만 사용하며, 모든 인증 로그에 일괄 적용하지 않는다.
 
 ### 2.2. 실무 대표 CIM Data Model 10종
 
@@ -180,189 +180,7 @@ ES 환경에서는 일부 모델의 가속화 설정을 Data Model Acceleration 
 
 ---
 
-## 4. 실습: 인증 로그 3종의 Authentication 모델 매핑
-
-### 4.1. 준비 및 실습 데이터
-
-5.4~5.6편의 설정과 격리된 Splunk Enterprise 실습 환경을 준비하고, 사용 가능한 버전의 CIM Add-on을 Search Head에 설치한다. 검색 Role은 실습 인덱스를 조회할 수 있어야 한다. 이번 절은 모델 매핑 자체를 확인하기 위해, ES가 설치되지 않고 가속화가 꺼진 실습 환경을 기준으로 한다.
-
-5.6편의 인증 이벤트 5건과 비인증 대조군 1건을 재사용한다. 중복을 피하기 위해 `lab_run`을 변경하고 이벤트 시간도 실습을 실행하는 시점의 고유한 시간대로 조정한다. 아래 날짜를 그대로 사용할 경우 해당 날짜의 절대 시간 범위를 선택한다. 실습 인덱스에 다른 이벤트가 없는 격리된 시간 범위를 사용한다.
-
-~~~text
-# index=linux, sourcetype=linux_auth, host=auth-lnx-01
-2026-12-17 10:15:02 auth-lnx-01 sshd[4821]: INFO user="admin" src_ip=192.168.10.25 token=**** result=ok lab_run=ch057_run01
-2026-12-17 10:16:30 auth-lnx-01 sshd[4822]: INFO user="admin" src_ip=192.168.10.25 token=**** result=denied lab_run=ch057_run01
-# index=windows, sourcetype=windows_auth, host=win-dc-01
-2026-12-17 10:15:30 win-dc-01 Security: EventCode=4625 Account_Name=lee_dev IpAddress=192.168.20.14 Logon_Status=Failed lab_run=ch057_run01
-# index=vpn, sourcetype=vpn_auth, host=vpn-gw-01
-2026-12-17 10:16:10 vpn-gw-01 vpnd: INFO user="kim_ops" client_ip=203.0.113.44 token=**** auth_result=denied lab_run=ch057_run01
-2026-12-17 10:16:20 vpn-gw-01 vpnd: INFO user="guest" client_ip=198.51.100.77 token=**** auth_result=denied lab_run=ch057_run01
-# index=linux, sourcetype=linux_system_lab, host=auth-lnx-01
-2026-12-17 10:17:00 auth-lnx-01 kernel: INFO disk_check=ok lab_run=ch057_run01
-~~~
-
-주석 행은 메타데이터 지정 지침이며 이벤트로 수집하지 않는다. Splunk의 `host` 메타데이터가 각각 실제 인증 대상 장비를 가리키도록 수집 설정에서 지정해야 한다. 본문의 호스트명이 자동으로 `host`에 설정된다고 가정하지 않는다.
-
-### 4.2. `props.conf`에 `dest`·`app` 보완 (Search Head)
-
-5.4~5.5편에서 작성한 각 sourcetype 스탠자에 아래 속성을 추가한다. 기존 추출·별칭·`EVAL-action`·자동 Lookup 설정은 유지한다.
-
-~~~ini
-# $SPLUNK_HOME/etc/apps/auth_analytics/local/props.conf
-
-[linux_auth]
-FIELDALIAS-linux_dest = host ASNEW dest
-EVAL-app = "ssh"
-
-[windows_auth]
-FIELDALIAS-win_dest = host ASNEW dest
-EVAL-app = "win_security"
-
-[vpn_auth]
-FIELDALIAS-vpn_dest = host ASNEW dest
-EVAL-app = "vpn"
-~~~
-
-`ASNEW`는 이미 값이 있는 `dest`를 덮어쓰지 않는다. 기존 `dest`가 올바른 값인지 먼저 확인해야 한다. `EVAL-app`의 고정값은 세 sourcetype이 각각 SSH, Windows 보안 인증, VPN 전용이라는 실습 가정에 따른다. `win_security`는 실습에서 선택한 서비스 구분값이며 Windows 인증 로그가 항상 로컬 로그온이라는 의미는 아니다. 실제 복합 sourcetype에서는 인증 서비스의 원본 필드와 CIM 매핑 가이드를 확인해 `app`을 결정한다.
-
-### 4.3. CIM 모델의 인덱스 범위와 실제 Constraints 확인
-
-CIM Setup에는 모델이 검색할 인덱스를 지정하는 옵션이 있다. 기본적으로 모든 인덱스를 검색할 수 있으므로 필요한 범위로 제한하면 검색·요약 대상이 줄어든다.
-
-1. Splunk Web에서 `Apps → Manage Apps`를 열고 Splunk Common Information Model 항목의 `Set up`을 선택한다.
-2. Authentication 모델의 `Indexes allowlist`에 실습 인덱스 `linux`, `windows`, `vpn`을 추가하고 저장한다.
-3. 실제 모델에서 사용하는 인덱스 매크로 및 Constraints를 확인한다.
-
-CIM 6.2에서 해당 모델의 인덱스 매크로를 사용하는 환경이라면 설정 결과는 다음과 같은 형태가 된다. 설치 버전과 현재 매크로 정의를 먼저 확인한다.
-
-~~~ini
-# $SPLUNK_HOME/etc/apps/Splunk_SA_CIM/local/macros.conf
-[cim_Authentication_indexes]
-definition = (index=linux OR index=windows OR index=vpn)
-~~~
-
-실습 전용 인덱스로만 좁히는 예시다. 이미 운영 중인 CIM에서 기존 인덱스를 제거하면 탐지 대상이 누락될 수 있으므로 기존 범위를 보존한다. 새로운 관련 인덱스를 추가할 때는 allowlist도 갱신한다. 모델의 제약 조건은 설치된 버전과 설정에 따라 태그 외에 추가 조건이나 매크로를 포함할 수 있다.
-
-CIM Add-on이 없는 별도 학습 환경이라면 `Settings → Data models → New Data Model`에서 `Lab_Authentication`을 만들고, 1.2절의 `AuthEvents`를 Root Event Dataset으로 구성한다. Constraints를 입력하고 `user`, `src`, `dest`, `app`, `action`을 모델 필드로 추가한 뒤 하위 Dataset을 만든다. 이렇게 만든 모델은 Data Model의 원리를 실습하는 사용자 정의 모델이며 공식 CIM Authentication과의 호환을 자동으로 보장하지 않는다.
-
----
-
-## 5. 설정 검증 방법
-
-### 5.1. CLI `btool` 검증 (Search Head)
-
-~~~bash
-$SPLUNK_HOME/bin/splunk btool datamodels list Authentication --app=Splunk_SA_CIM --debug
-$SPLUNK_HOME/bin/splunk btool macros list cim_Authentication_indexes --app=Splunk_SA_CIM --debug
-$SPLUNK_HOME/bin/splunk btool props list linux_auth --app=auth_analytics --debug
-$SPLUNK_HOME/bin/splunk btool props list windows_auth --app=auth_analytics --debug
-$SPLUNK_HOME/bin/splunk btool props list vpn_auth --app=auth_analytics --debug
-$SPLUNK_HOME/bin/splunk btool eventtypes list --app=auth_analytics --debug
-$SPLUNK_HOME/bin/splunk btool tags list --app=auth_analytics --debug
-$SPLUNK_HOME/bin/splunk btool check
-~~~
-
-설정의 병합 및 출처를 확인한다. Web UI에서 관리하는 모델의 구조는 Data models 또는 `datamodel` 명령으로 검증한다. CLI로 설정을 변경한 경우 해당 파일의 지원되는 리로드 절차나 계획된 재시작으로 반영하고, SHC에서는 배포 절차에 따른다. 디스크의 설정이 보이는 것만으로 실행 중인 설정이 적용되었다고 판단하지 않는다.
-
-### 5.2. SPL 3단계 정규화 검증
-
-모든 검색에서 동일한 시간 선택기(Time Picker)와 Role을 사용하고, 필요하면 Verbose Mode에서 확인한다. 격리된 실습 시간 범위의 데이터에는 위 6개 이벤트만 존재한다고 가정한다.
-
-#### 1단계: 원본 이벤트 수와 정규화 필드 확인
-
-인증과 비인증 이벤트를 함께 확인한다.
-
-~~~spl
-index IN (linux, windows, vpn) "ch057_run01"
-| stats count by index sourcetype
-~~~
-
-예상: `linux_auth` 2건, `windows_auth` 1건, `vpn_auth` 2건, `linux_system_lab` 1건. 총 6건이다.
-
-~~~spl
-index IN (linux, windows, vpn) "ch057_run01" tag::eventtype=authentication
-| table _time sourcetype username Account_Name user src_ip IpAddress client_ip src host dest app result Logon_Status auth_result action eventtype tag
-~~~
-
-인증 태그에 해당하는 5건만 조회되어야 한다. 원본 필드와 정규화된 필드를 비교한다. 원본 필드 중 해당 장비에 존재하지 않는 필드는 비어 있어도 정상이다.
-
-~~~spl
-index IN (linux, windows, vpn) "ch057_run01" tag::eventtype=authentication
-| stats count AS total
-    count(user) AS user_filled count(src) AS src_filled
-    count(dest) AS dest_filled count(app) AS app_filled
-    count(action) AS action_filled
-    count(eval(action="success")) AS success
-    count(eval(action="failure")) AS failure
-    count(eval(isnull(action) OR NOT in(action,"success","failure","pending","error"))) AS invalid_action
-~~~
-
-예상: `total=5`, 다섯 필드의 `*_filled=5`, `success=1`, `failure=4`, `invalid_action=0`. 개별 이벤트의 빈 문자열이나 의미가 잘못된 값도 다음 단계에서 확인한다.
-
-#### 2단계: 실제 CIM 모델 제약과 유입 확인
-
-현재 환경에서 Authentication 모델 검색이 어떤 SPL로 구성되는지 확인한다.
-
-~~~spl
-| datamodel Authentication Authentication search_string strict_fields=false
-~~~
-
-인덱스 조건·매크로, 태그 및 기타 제약을 검토한다. `datamodel`의 첫 번째 인자는 모델 이름, 두 번째 인자는 Dataset 이름이다. 표시 이름과 내부 이름이 다른 경우 Data models에서 실제 이름을 확인한다.
-
-~~~spl
-| datamodel Authentication Authentication flat strict_fields=false
-| table _time sourcetype user src dest app action
-~~~
-
-`datamodel ... search`는 모델 계층을 반영한 필드 이름을 반환할 수 있다. `flat`은 필드명의 계층 접두사를 제거해 `user`, `src` 등으로 조회하기 쉽다. `strict_fields`의 기본값은 `true`이므로, 모델에서 정의된 필드를 폭넓게 확인하려면 `false`를 명시한다.
-
-아래는 **예상 결과**이며 시간 순서대로 나열했다.
-
-| sourcetype | user | src | dest | app | action |
-| --- | --- | --- | --- | --- | --- |
-| linux_auth | admin | 192.168.10.25 | auth-lnx-01 | ssh | success |
-| windows_auth | lee_dev | 192.168.20.14 | win-dc-01 | win_security | failure |
-| vpn_auth | kim_ops | 203.0.113.44 | vpn-gw-01 | vpn | failure |
-| vpn_auth | guest | 198.51.100.77 | vpn-gw-01 | vpn | failure |
-| linux_auth | admin | 192.168.10.25 | auth-lnx-01 | ssh | failure |
-
-공식 CIM 대신 사용자 정의 모델을 만든 경우 `| datamodel Lab_Authentication AuthEvents flat strict_fields=false`로 별도 확인한다. 실제 CIM 검증과 혼동하지 않는다.
-
-#### 3단계: 필드 채움률과 표준 값 검증
-
-~~~spl
-| datamodel Authentication Authentication flat strict_fields=false
-| fieldsummary maxvals=100 user src dest app action
-| table field count distinct_count is_exact values
-~~~
-
-`fieldsummary`는 필드별 존재 건수, 고유값 및 값 분포를 요약한다. `maxvals` 한도에 따라 모든 고유값이 표시되지 않을 수 있고, 완전히 누락된 필드의 행도 나오지 않을 수 있다. `count`만으로 값의 의미까지 확인할 수 없으므로 별도 검증식으로 모든 결과를 검사한다.
-
-~~~spl
-| datamodel Authentication Authentication flat strict_fields=false
-| stats count AS total
-    count(eval(isnull(user) OR len(trim(user))=0)) AS missing_user
-    count(eval(isnull(src) OR len(trim(src))=0)) AS missing_src
-    count(eval(isnull(dest) OR len(trim(dest))=0)) AS missing_dest
-    count(eval(isnull(app) OR len(trim(app))=0)) AS missing_app
-    count(eval(isnull(action) OR NOT in(action,"success","failure","pending","error"))) AS invalid_action
-    count(eval(action="success")) AS success
-    count(eval(action="failure")) AS failure
-    count(eval(sourcetype="linux_system_lab")) AS non_auth
-~~~
-
-정상 동작의 예상 기준:
-
-- 모델의 전체 이벤트 수는 5건이며, 원본 인증 검색의 5건과 일치한다. `non_auth=0`이어야 한다.
-- `missing_user`, `missing_src`, `missing_dest`, `missing_app`, `invalid_action`은 모두 0이어야 한다. 모델의 기본값으로 빈 값이 대체될 수도 있으므로 1단계의 원본 쿼리 및 예상 결과 표를 함께 대조한다.
-- `success=1`, `failure=4`가 예상된다. `unknown`이나 원본 결과값 `ok`·`denied` 등은 규격에 맞지 않는 값으로 남아 있지 않아야 한다.
-- `src`는 요청 출발지, `dest`는 실제 인증 대상이어야 한다. 필드가 채워져 있어도 의미가 잘못되었거나 여러 값이 생성되면 매핑을 재검토한다.
-
-위 기준은 실습의 다섯 주요 필드에 대한 판정 기준이며 모든 CIM 필드가 모든 실데이터에서 반드시 100% 채워져야 한다는 뜻은 아니다. 운영에서는 이용하는 Dataset의 필드 명세와 탐지 요구 사항에 따라 채움률 기준을 정한다.
-
----
-
-## 6. 실무 주의사항 및 트러블슈팅 체크리스트
+## 4. 실무 주의사항 및 트러블슈팅 체크리스트
 
 | 현상 | 점검 항목 |
 | --- | --- |

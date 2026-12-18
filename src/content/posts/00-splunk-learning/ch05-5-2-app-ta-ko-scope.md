@@ -1,6 +1,6 @@
 ---
 title: "Splunk App과 Add-on(TA)의 구조 및 지식 객체 공유 범위"
-description: "Splunk App과 Add-on의 디렉터리 구조, app.conf와 metadata의 역할, Private·App·Global 공유 범위 및 ACL, 분산 환경별 배포 기준을 인증 로그 분석 실습과 함께 정리한다."
+description: "Splunk App과 Add-on의 디렉터리 구조, app.conf와 metadata의 역할, Private·App·Global 공유 범위 및 ACL, 분산 환경별 배포 기준을 정리한다."
 category: 00-splunk-learning
 publishedAt: "2026-12-17T16:59:00+09:00"
 chapter: 5
@@ -15,7 +15,7 @@ draft: false
 
 Splunk App과 Add-on은 설정 파일, 참조 테이블, 스크립트, 대시보드를 목적에 따라 묶어 관리하고 배포하는 단위다. App 내부에서 만든 지식 객체(Knowledge Object)는 공유 범위와 역할 기반 권한(RBAC)을 통해 다른 사용자나 App에서 사용할 수 있도록 제어한다.
 
-이 글에서는 App과 Add-on의 구조, `app.conf`, `metadata/*.meta`, 공유 범위, 분산 환경 배포 위치 및 검증 방법을 다룬다. Splunk Enterprise 10.6 문서를 기준으로 설명하며, Chapter 05 공통 실습인 가상의 Linux·Windows·VPN 인증 로그 분석 환경을 사용한다. 설정과 출력은 학습용 예시이며 실제 운영 서버에서 실행한 결과는 아니다.
+이 글에서는 App과 Add-on의 구조, `app.conf`, `metadata/*.meta`, 공유 범위, 분산 환경 배포 위치 및 권한 문제를 다룬다. Splunk Enterprise 10.6 문서를 기준으로 하며, `auth_analytics`는 가상의 인증 로그 분석 App이다.
 
 ---
 
@@ -129,7 +129,7 @@ check_for_updates = false
 
 `state = disabled`는 App 설정 적용에 영향을 주지만 이미 인덱싱된 데이터를 제거하지 않는다. App 비활성화 시 수집이나 예약 검색에 미치는 영향을 확인한다. 파일을 직접 편집한 `app.conf`는 재시작으로 반영하는 것이 공식 지침이다. Web 또는 REST API를 통한 설치·활성화·비활성화는 App 구성과 reload trigger에 따라 재시작 필요 여부가 달라진다.
 
-`is_configured = true`는 초기 설정이 완료되었다는 표시이므로 인증 정보나 외부 연결 설정이 필요한 벤더 App에 무조건 적용하지 않는다. 업데이트 확인 비활성화도 Splunkbase에 배포하지 않는 자체 실습 App에 한정한 예시다.
+`is_configured = true`는 초기 설정이 완료되었다는 표시이므로 인증 정보나 외부 연결 설정이 필요한 벤더 App에 무조건 적용하지 않는다. 업데이트 확인 비활성화도 Splunkbase에 배포하지 않는 내부 테스트용 App에 한정한 예시다.
 
 ---
 
@@ -242,165 +242,7 @@ SHC에서는 일반적으로 검색 시점 기능만 사용하고 데이터 수�
 
 ---
 
-## 5. 실습: 인증 로그 분석용 auth_analytics App 생성
-
-독립형 테스트 Search Head 또는 단일 테스트 Enterprise 인스턴스에서 수행한다. 운영 서버나 SHC에서 멤버별로 실행하지 않는다. 실제 인증 로그가 없어도 App 생성 및 객체 목록의 공유 검증은 가능하다. 이벤트를 검색하려면 테스트 `linux` 인덱스에 `linux_auth` 데이터가 있고 검색 계정에 권한이 있어야 한다.
-
-### 5.1. CLI로 App 골격과 View 구성
-
-Splunk 서비스 OS 계정 또는 승인된 관리 계정으로 작업한다. SPLUNK_HOME 환경 변수를 설치 경로에 맞게 지정하고 이미 존재하는 App은 덮어쓰지 않는다.
-
-~~~bash
-test -n "$SPLUNK_HOME" || exit 1
-test -x "$SPLUNK_HOME/bin/splunk" || exit 1
-app="$SPLUNK_HOME/etc/apps/auth_analytics"
-
-umask 027
-mkdir "$app" || exit 1
-mkdir -p "$app/default/data/ui/views" \
-  "$app/default/data/ui/nav" \
-  "$app/local" "$app/lookups" "$app/metadata" "$app/bin" || exit 1
-
-cat > "$app/default/app.conf" <<'EOF'
-[install]
-is_configured = true
-state = enabled
-build = 1
-
-[ui]
-is_visible = true
-label = Authentication Analytics
-
-[launcher]
-author = Splunk Lab
-description = Authentication log analysis lab
-version = 1.0.0
-
-[package]
-id = auth_analytics
-check_for_updates = false
-EOF
-
-cat > "$app/metadata/default.meta" <<'EOF'
-[]
-access = read : [ * ], write : [ admin ]
-export = none
-
-[props]
-export = system
-
-[transforms]
-export = system
-
-[tags]
-export = system
-
-[lookups]
-export = system
-EOF
-
-cat > "$app/default/data/ui/views/auth_home.xml" <<'EOF'
-<dashboard version="1.1">
-  <label>Authentication Lab</label>
-  <row>
-    <panel>
-      <html>
-        <p>Chapter 05 authentication analytics lab</p>
-      </html>
-    </panel>
-  </row>
-</dashboard>
-EOF
-
-cat > "$app/default/data/ui/nav/default.xml" <<'EOF'
-<nav>
-  <view name="auth_home" default="true"/>
-</nav>
-EOF
-~~~
-
-UI를 실제로 열 수 있도록 최소한의 Simple XML Dashboard와 Navigation을 포함했다. 공유 범위를 단계별로 확인할 Event Type은 유형 기본 정책을 App 전용으로 유지하고 실습 중 변경한다.
-
-OS 파일 소유자는 반드시 splunk:splunk여야 하는 것은 아니다. Splunk 프로세스의 실제 계정과 그룹, 디렉터리 탐색 권한, 필요한 파일 읽기·쓰기 권한을 확인한다. 서비스 계정으로 실행했다면 일반적으로 추가 chown이 필요하지 않다. 기존 App의 모든 파일에 chmod 644를 일괄 적용하면 실행 스크립트가 동작하지 않을 수 있으므로 피한다.
-
-### 5.2. App 로드 확인
-
-직접 파일을 생성한 테스트 환경에서 설정을 검사하고 계획된 재시작을 수행한다. 재시작은 관리자 승인과 서비스 영향 확인 후 실행한다.
-
-~~~bash
-"$SPLUNK_HOME/bin/splunk" btool check
-# 설정 오류가 없는 테스트 인스턴스에서 실행
-"$SPLUNK_HOME/bin/splunk" restart
-~~~
-
-Web의 Apps → Manage Apps에서 Authentication Analytics가 활성화되어 있는지 확인하고 App에 들어가 Authentication Lab 대시보드가 열리는지 확인한다.
-
-### 5.3. 공유 범위를 검증할 객체 생성
-
-App에 지식 객체가 존재해야 공유 범위를 실제로 확인할 수 있다. 관리자 계정으로 auth_analytics 컨텍스트에서 Settings → Event types로 이동해 새 Event Type `lab_linux_auth_scope`를 생성한다. 검색 조건은 다음과 같다.
-
-~~~spl
-index=linux sourcetype=linux_auth
-~~~
-
-Event Type은 이후 5.6에서 자세히 학습한다. 이번 절에서는 공유 범위 확인에 필요한 최소 예시로 사용한다.
-
-Permissions 메뉴의 Display for에서 Owner, This app only, All apps를 순서대로 설정하고 읽기 권한을 부여한다. 객체 유형이나 버전에 따라 메뉴가 다를 수 있다. 관리자 계정과 별도의 일반 사용자 계정으로 auth_analytics 및 Search & Reporting의 객체 목록을 비교한다. 두 계정에 테스트 Index의 동일한 읽기 권한을 부여하면 검색 결과도 비교할 수 있다.
-
-| 공유 범위 | 소유자의 auth_analytics | 일반 계정의 auth_analytics | 일반 계정의 search |
-| :--- | :--- | :--- | :--- |
-| Private | 조회 가능 | 조회 불가 | 조회 불가 |
-| App | 조회 가능 | 읽기 권한 충족 시 가능 | 범위 밖 |
-| Global | 조회 가능 | 읽기 권한 충족 시 가능 | 읽기 권한 충족 시 가능 |
-
-관리 권한이 있는 계정은 일반 사용자와 다른 결과가 나올 수 있으므로 일반 사용자로도 검증한다. 위 표는 객체 이름 충돌이 없고 관련 ACL이 허용되는 환경을 가정한다.
-
-실제 인증 로그가 있다면 두 App에서 다음 검색을 실행하고 동일한 시간 범위의 기본 검색 결과와 비교한다.
-
-~~~spl
-index=linux sourcetype=linux_auth eventtype=lab_linux_auth_scope
-| stats count
-~~~
-
-객체가 비공개 상태이거나 데이터를 검색할 수 없는 경우 오류 또는 0건 등으로 나타날 수 있다. 결과가 0건이라는 사실만으로 권한 문제를 단정하지 않고 객체 목록, 공유 상태, Index 권한도 확인한다.
-
-Global로 변경하면 객체의 정의는 일반적으로 App의 `local/eventtypes.conf`에 위치하고 `metadata/local.meta`에는 ACL 또는 공유 정보가 기록된다. 기본 정책에서 같은 값을 상속한다면 해당 속성이 명시적으로 기록되지 않을 수도 있다. Web에서 변경된 권한은 일반적으로 이후 검색에 반영된다.
-
----
-
-## 6. CLI 및 Web 검증 방법
-
-~~~bash
-# App 활성화 및 표시 상태 (인증이 필요할 수 있음)
-"$SPLUNK_HOME/bin/splunk" display app | grep -F auth_analytics
-
-# 해당 App의 설정 병합 결과
-"$SPLUNK_HOME/bin/splunk" btool app list --app=auth_analytics --debug
-
-# 설정 오류 점검
-"$SPLUNK_HOME/bin/splunk" btool check
-~~~
-
-~~~text
-# display app 예상 출력의 일부
-auth_analytics  CONFIGURED  ENABLED  VISIBLE
-~~~
-
-CLI의 VISIBLE 표시는 UI 설정 상태를 확인하는 단서다. 실제로 화면이 열리는지까지 보장하지 않으므로 Web에서 View와 사용자 권한을 확인한다. `btool`도 디스크의 병합 결과를 보여주는 도구이며 메타데이터 상속 및 ACL 전체를 검증하지 않는다.
-
-REST 조회 권한이 있는 테스트 계정에서는 다음 SPL로 접근 가능한 Event Type의 ACL을 확인할 수 있다. 결과는 호출 계정의 권한에 따라 달라진다.
-
-~~~spl
-| rest /servicesNS/-/-/saved/eventtypes splunk_server=local
-| search title=lab_linux_auth_scope
-| table title eai:acl.app eai:acl.owner eai:acl.sharing eai:acl.perms.read
-~~~
-
-실습 후 임시 객체의 공유 상태를 원래대로 돌리거나 승인된 절차에 따라 제거한다. 이후 Chapter 05에서 활용할 auth_analytics App은 유지해도 된다.
-
----
-
-## 7. 운영 주의사항 및 트러블슈팅
+## 5. 운영 주의사항 및 트러블슈팅
 
 | 증상 | 확인할 사항 | 조치 |
 | :--- | :--- | :--- |

@@ -180,7 +180,7 @@ KV Store는 App의 구조화된 데이터, Lookup Collection 및 일부 솔루�
 
 ### 6.1. 초기 구성 전제 조건
 
-아래 예시는 새 실습용 Enterprise 10.6 인스턴스 세 대, 별도 Deployer, 기존 Indexer Cluster를 가정한다. 호스트명 및 관리 URI의 상호 접근, 지원 버전·OS, TLS, 리소스, 시간 동기화와 포트를 확인한다.
+SHC 초기 구성 시 멤버와 Deployer 사이의 관리 URI 접근성, 버전·OS 호환성, TLS, 리소스, 시간 동기화와 포트를 확인한다.
 
 Deployer의 `$SPLUNK_HOME/etc/system/local/server.conf`에 SHC 공유 비밀값과 레이블을 설정한다.
 
@@ -194,31 +194,7 @@ shcluster_label = prod_sh_cluster
 
 ### 6.2. 각 멤버 초기화 및 Captain Bootstrap
 
-다음 예시는 Bash에서 sh-01 멤버를 초기화하는 명령이다. sh-02와 sh-03에서는 `-mgmt_uri`를 각각 자신의 실제 관리 URI로 바꿔 실행한다. 서비스 계정과 관리자 인증 권한을 사용한다.
-
-```bash
-# 격리 실습 환경에서만 실행. 아래 변수는 실제 값으로 안전하게 설정한다.
-/opt/splunk/bin/splunk init shcluster-config \
-  -auth "$SH_AUTH" \
-  -mgmt_uri https://sh-01.example.com:8089 \
-  -replication_port 9100 \
-  -replication_factor 3 \
-  -conf_deploy_fetch_url https://deployer-01.example.com:8089 \
-  -secret "$SHC_SECRET" \
-  -shcluster_label prod_sh_cluster
-
-/opt/splunk/bin/splunk restart
-```
-
-`SH_AUTH`는 해당 멤버의 관리자 인증 정보, `SHC_SECRET`은 클러스터 공유 비밀값을 나타내는 가상 변수다. CLI 인수에 전달한 실제 인증 정보는 프로세스 목록에 노출될 수 있으므로 운영에서는 승인된 보안 실행 절차를 사용하고 이 값을 파일이나 명령 이력에 기록하지 않는다.
-
-모든 멤버 초기화와 재기동 후, 최초 클러스터 구축을 위해 한 멤버에서만 다음 명령을 실행한다.
-
-```bash
-/opt/splunk/bin/splunk bootstrap shcluster-captain \
-  -servers_list "https://sh-01.example.com:8089,https://sh-02.example.com:8089,https://sh-03.example.com:8089" \
-  -auth "$SH_AUTH"
-```
+각 멤버는 고유한 관리 URI를 사용한다. 최초 구축 시 모든 멤버의 초기화와 재기동을 마친 뒤 한 멤버에서만 Captain Bootstrap을 수행한다.
 
 일반적인 멤버 추가에는 `splunk add shcluster-member` 절차를 이용한다. 기존 SHC에서 초기 Bootstrap을 반복 실행하지 않는다. 재해 복구 시 재부트스트랩은 별도 공식 절차와 백업을 전제로 한다.
 

@@ -25,7 +25,7 @@ Splunk Enterprise는 지원되는 Windows 및 Linux 환경에 설치할 수 있�
 
 ### 1.1. 하드웨어 리소스 기준 (Reference Hardware)
 
-Splunk 성능은 CPU, RAM, 스토리지 I/O 및 동시 검색량에 영향을 받는다. 다음 수치는 Splunk Enterprise 10.0 Reference Hardware 문서의 운영 환경 사이징 기준이다. 실습 VM의 설치 가능 최소 사양이나 모든 운영 환경의 충분 조건을 의미하지 않는다.
+Splunk 성능은 CPU, RAM, 스토리지 I/O 및 동시 검색량에 영향을 받는다. 다음 수치는 Splunk Enterprise 10.0 Reference Hardware 문서의 운영 환경 사이징 기준이다. 개발용 VM의 설치 가능 최소 사양이나 모든 운영 환경의 충분 조건을 의미하지 않는다.
 
 | 항목 | Single Instance / Indexer | Search Head | 설계 포인트 |
 | :--- | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ Splunk는 Bucket 파일, 검색 작업 임시 파일, 네트워크 소켓 등 �
 | `nproc` | 실제 사용자 ID 기준의 프로세스/스레드 제한(Linux) | 16384 |
 | `TasksMax` | systemd 서비스 cgroup의 태스크 제한 | 부하와 기존 설정 확인 후 산정 |
 
-Splunk 10.6 시스템 요구사항의 Open Files 기준과 공식 systemd 예제를 참고해 `65536`을 실습값으로 사용한다. `16384` 역시 이 글의 설정 예시이며, 모든 버전과 환경에 적용되는 공식 최솟값을 의미하지 않는다. `LimitDATA`, `LimitFSIZE` 등도 설치 버전의 요구사항과 대조한다.
+Splunk 10.6 시스템 요구사항의 Open Files 기준과 공식 systemd 예제를 참고해 `65536`을 예시로 사용한다. `16384` 역시 이 글의 설정 예시이며, 모든 버전과 환경에 적용되는 공식 최솟값을 의미하지 않는다. `LimitDATA`, `LimitFSIZE` 등도 설치 버전의 요구사항과 대조한다.
 
 로그인 셸의 PAM limits 설정과 systemd 서비스의 실행 한도는 적용 경로가 다르다. `/etc/security/limits.conf`만 수정해서는 systemd 서비스에 해당 값이 반영된다고 가정할 수 없다. 서비스 등록 후 `sudo systemctl edit Splunkd.service`를 사용해 아래 drop-in을 적용한다.
 

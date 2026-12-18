@@ -107,19 +107,7 @@ Splunk는 사용자가 보유한 Role을 통해 Capability, 검색 가능한 인
 
 권한은 Role 상속, Capability, 객체 권한 및 인덱스 접근 설정에 따라 달라진다. `can_delete` 등 다른 기본 Role도 존재하며, 기본 `admin`에는 `delete_by_keyword` Capability가 자동 부여되지 않는다. SPL `delete`는 이벤트 검색 가능 여부를 변경하는 명령으로 물리적 디스크 삭제와는 다르다. Cloud Platform에서는 관리 권한 범위와 Role 구성이 다를 수 있다.
 
-### 실무 점검 포인트: 처음 접속했을 때 확인하는 기본 항목
-
-- **내 권한과 기본 검색 인덱스 확인:** 권한이 있다면 Settings의 사용자·Role 관리 메뉴에서 계정 Role과 기본 검색 대상 인덱스(`srchIndexesDefault`)를 확인한다. 접근 불가 인덱스나 잘못된 시간 범위는 검색 결과가 없거나 제한되는 원인이 될 수 있다.
-- **기본 필드 검증 검색:** `_internal` 인덱스 조회 권한이 있는 실습 계정으로 아래 SPL을 실행한다. 권한이 없다면 관리자에게 허용된 실습 인덱스를 확인한다.
-
-```spl
-index=_internal earliest=-15m
-| head 5
-| eval indextime_str=strftime(_indextime, "%Y-%m-%d %H:%M:%S"), eventtime_str=strftime(_time, "%Y-%m-%d %H:%M:%S")
-| table eventtime_str indextime_str index host source sourcetype _raw
-```
-
-**기대 결과:** 조회 가능한 최근 이벤트 최대 5건의 시각, 인덱스, 출처, 이벤트 본문이 표시된다. 표시 시각은 사용자 시간대 설정의 영향을 받는다. 실제 Splunk 환경에서 실행한 결과는 아니다.
+검색 결과가 비어 있다면 계정의 Role과 기본 검색 대상 인덱스(`srchIndexesDefault`), 검색 시간 범위를 확인한다.
 
 ---
 

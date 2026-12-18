@@ -1,6 +1,6 @@
 ---
 title: "검색 시점 필드 처리와 Knowledge Object 적용 순서"
-description: "검색 모드별 필드 탐색 차이, Field Extraction·Alias·Calculated Field의 역할과 설정, 검색 시점 9단계 적용 순서 및 인증 로그 정규화 검증 방법을 정리한다."
+description: "검색 모드별 필드 탐색 차이, Field Extraction·Alias·Calculated Field의 역할과 설정, 검색 시점 9단계 적용 순서와 필드 의존성을 정리한다."
 category: 00-splunk-learning
 publishedAt: "2026-12-18T09:11:17+09:00"
 chapter: 5
@@ -15,7 +15,7 @@ draft: false
 
 `btool`에서 설정이 정상적으로 확인되더라도 계산된 필드가 비어 있을 수 있다. 예를 들어 Lookup으로 추가할 필드를 Calculated Field에서 참조하면 그 필드가 아직 만들어지지 않았을 수 있다. Splunk가 검색 시점에 지식 객체를 평가하는 순서를 이해하면 이런 의존성 문제를 진단하는 데 도움이 된다.
 
-Splunk Enterprise 10.6 공식 문서를 기준으로 검색 모드, 필드 추출·별칭·계산, 검색 시점 처리 순서와 설정 검증 방법을 설명한다. 실습에는 Chapter 05의 가상 인증 로그 환경인 `auth_analytics`, `linux_auth`, `windows_auth`, `vpn_auth`를 사용한다. 예제 및 예상 결과는 실제 Splunk에서 실행한 결과가 아니다.
+Splunk Enterprise 10.6 공식 문서를 기준으로 검색 모드, 필드 추출·별칭·계산, 검색 시점 처리 순서와 설정 시 주의사항을 설명한다.
 
 ---
 
@@ -178,136 +178,7 @@ Web에서 저장한 규칙의 App·소유자·공유 권한에 따라 App 또는
 
 ---
 
-## 6. 실습: 인증 로그 3종의 공통 필드 생성
-
-5.2에서 구성한 `auth_analytics` App과 5.3의 추출 규칙을 활용한다. 가상 테스트 Splunk에 `linux`, `windows`, `vpn` 이벤트 인덱스, 검색 권한, 올바른 sourcetype 및 타임스탬프 설정이 준비되어 있다고 가정한다. 운영 설정과 혼용하지 않는다.
-
-![인증 로그 3종의 필드 추출, 별칭 및 계산 과정](/images/splunk/ch05-5-4-search-time-fields-fig02.svg)
-
-*그림 2. 각 로그에서 다른 이름으로 추출한 필드를 user·src·action으로 정규화하는 과정과 기대 결과.*
-
-### 6.1. 샘플 데이터
-
-아래 세 행을 각각의 sourcetype 및 인덱스로 한 번씩 수집한다. 토큰은 이미 마스킹된 가상 문자열이다. 실행 시각에 맞게 날짜와 시각을 수정하고, 반복 실습에서는 `lab_run` 값 및 검색 조건을 함께 바꾼다.
-
-~~~text
-2026-12-17 10:15:02 auth-lnx-01 sshd[4821]: INFO user="admin" src_ip=192.168.10.25 token=**** result=ok lab_run=ch054_run01
-2026-12-17 10:15:30 win-dc-01 Security: EventCode=4625 Account_Name=lee_dev IpAddress=192.168.20.14 Logon_Status=Failed lab_run=ch054_run01
-2026-12-17 10:16:10 vpn-gw-01 vpnd: INFO user="kim_ops" client_ip=203.0.113.44 token=**** auth_result=denied lab_run=ch054_run01
-~~~
-
-| index | sourcetype | 이벤트 수 |
-| :--- | :--- | ---: |
-| linux | linux_auth | 1 |
-| windows | windows_auth | 1 |
-| vpn | vpn_auth | 1 |
-
-Windows 행은 실제 Windows Event Log XML이 아닌 자동 KV 추출 원리를 보여주기 위한 단순 텍스트 예제다.
-
-### 6.2. Search Head 설정
-
-`$SPLUNK_HOME/etc/apps/auth_analytics/local/props.conf`의 기존 스탠자에 다음 설정을 병합한다. Linux 및 VPN은 5.3의 명시적 IP 추출과 자동 KV의 동명 필드 중복 가능성을 줄이기 위해 이 실습에서 `KV_MODE=none`을 사용하고, 결과 필드도 명시적으로 추출한다. Windows는 자동 KV를 이용한다. 이 방법을 사용하면 두 추출 방식을 비교할 수 있다.
-
-~~~ini
-[linux_auth]
-KV_MODE = none
-EXTRACT-linux_ip = \bsrc_ip=(?<src_ip>(?:\d{1,3}\.){3}\d{1,3})(?=\s|$)
-EXTRACT-linux_result = \bresult=(?<result>[^\s]+)
-REPORT-common_user = extract_common_user
-FIELDALIAS-linux_user = username AS user
-FIELDALIAS-linux_src = src_ip AS src
-EVAL-action = case(result=="ok", "success", result=="denied", "failure", true(), "unknown")
-
-[windows_auth]
-KV_MODE = auto
-FIELDALIAS-win_user = Account_Name AS user
-FIELDALIAS-win_src = IpAddress AS src
-EVAL-action = case(Logon_Status=="Succeeded", "success", Logon_Status=="Failed", "failure", true(), "unknown")
-
-[vpn_auth]
-KV_MODE = none
-EXTRACT-vpn_ip = \bclient_ip=(?<client_ip>(?:\d{1,3}\.){3}\d{1,3})(?=\s|$)
-EXTRACT-vpn_result = \bauth_result=(?<auth_result>[^\s]+)
-REPORT-common_user = extract_common_user
-FIELDALIAS-vpn_user = username AS user
-FIELDALIAS-vpn_src = client_ip AS src
-EVAL-action = case(auth_result=="ok", "success", auth_result=="denied", "failure", true(), "unknown")
-~~~
-
-~~~ini
-# auth_analytics/local/transforms.conf (5.3편 구성 유지)
-[extract_common_user]
-REGEX = \buser="(?<username>[^"]*)"
-~~~
-
-Linux 및 VPN에서는 자동 KV가 비활성화되어 있으므로 예제의 `lab_run`은 필드가 아닌 원문 문자열로 검색한다. 운영 환경에서 `KV_MODE`를 변경하면 기존 자동 추출 필드가 사라질 수 있으므로 영향을 검토한다. Windows에서는 4단계에서 추출한 필드를 5·6단계에서 참조한다.
-
-[5.2편](/posts/00-splunk-learning/ch05-5-2-app-ta-ko-scope/)에서 다룬 Global 공유 메타데이터를 사용하면 권한 및 설정 충돌 조건을 충족하는 다른 App에서도 사용할 수 있다.
-
----
-
-## 7. 설정 검증
-
-### 7.1. btool 검증
-
-Search Head에서 실행한다.
-
-~~~bash
-"$SPLUNK_HOME/bin/splunk" btool props list linux_auth --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool props list windows_auth --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool props list vpn_auth --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool transforms list extract_common_user --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool check
-~~~
-
-출처 경로와 스탠자, `KV_MODE`, `REPORT-` 참조 이름, `FIELDALIAS-`, `EVAL-action`을 확인한다. `btool`은 디스크 설정의 병합 상태를 확인하는 도구다. 규칙의 실제 평가 결과와 권한, 배포 상태까지 보장하지 않는다.
-
-### 7.2. SPL 교차 검증
-
-새 검색을 열어 Verbose Mode로 전환한다. 샘플 시각에 맞는 검색 기간을 지정하고 원문에서 실습 식별자를 검색한다.
-
-~~~spl
-((index=linux sourcetype=linux_auth) OR (index=windows sourcetype=windows_auth) OR (index=vpn sourcetype=vpn_auth))
-earliest=-30m latest=now "ch054_run01"
-| table _time sourcetype username Account_Name user src_ip IpAddress client_ip src result Logon_Status auth_result action
-~~~
-
-**예상 결과:** 서로 다른 원본 필드는 유지되며 세 이벤트 모두 동일한 공통 필드를 갖는다.
-
-| sourcetype | 원본 사용자·주소·결과 필드 | user | src | action |
-| :--- | :--- | :--- | :--- | :--- |
-| linux_auth | username, src_ip, result | admin | 192.168.10.25 | success |
-| windows_auth | Account_Name, IpAddress, Logon_Status | lee_dev | 192.168.20.14 | failure |
-| vpn_auth | username, client_ip, auth_result | kim_ops | 203.0.113.44 | failure |
-
-각 이벤트가 정확히 한 번씩 입력되었다는 전제에서 다음 검색으로 실패 조건도 확인한다.
-
-~~~spl
-((index=linux sourcetype=linux_auth) OR (index=windows sourcetype=windows_auth) OR (index=vpn sourcetype=vpn_auth))
-earliest=-30m latest=now "ch054_run01"
-| stats count AS total
-    count(eval(sourcetype="linux_auth" AND username="admin" AND src_ip="192.168.10.25" AND result="ok" AND user="admin" AND src="192.168.10.25" AND action="success")) AS linux_ok
-    count(eval(sourcetype="windows_auth" AND Account_Name="lee_dev" AND IpAddress="192.168.20.14" AND Logon_Status="Failed" AND user="lee_dev" AND src="192.168.20.14" AND action="failure")) AS windows_ok
-    count(eval(sourcetype="vpn_auth" AND username="kim_ops" AND client_ip="203.0.113.44" AND auth_result="denied" AND user="kim_ops" AND src="203.0.113.44" AND action="failure")) AS vpn_ok
-    count(eval(isnull(user) OR isnull(src) OR isnull(action) OR action="unknown")) AS invalid
-| eval verdict=if(total=3 AND linux_ok=1 AND windows_ok=1 AND vpn_ok=1 AND invalid=0,"PASS","FAIL")
-~~~
-
-기대값은 `total=3`, `linux_ok=1`, `windows_ok=1`, `vpn_ok=1`, `invalid=0`, `verdict=PASS`다. 한 종류라도 누락되거나 중복된 경우 실패해야 한다.
-
-이제 세 sourcetype을 하나의 집계로 분석할 수 있다.
-
-~~~spl
-((index=linux sourcetype=linux_auth) OR (index=windows sourcetype=windows_auth) OR (index=vpn sourcetype=vpn_auth))
-earliest=-30m latest=now "ch054_run01"
-| stats count by sourcetype user src action
-~~~
-
-`stats ... by`에서는 그룹화 필드가 없는 이벤트가 누락될 수 있으므로 집계가 표시된 것만으로 전체 이벤트의 정상 정규화를 판단하지 않는다. 위 건수 및 실패 조건 검증을 먼저 수행한다.
-
----
-
-## 8. 실무 주의사항과 트러블슈팅
+## 6. 실무 주의사항과 트러블슈팅
 
 | 증상 | 점검 기준 |
 | :--- | :--- |
@@ -323,7 +194,7 @@ earliest=-30m latest=now "ch054_run01"
 
 ---
 
-검색 시점 필드 처리에서는 추출, 별칭, 계산의 역할과 처리 순서를 비교하고 각 설정의 입력 필드를 확인하는 것이 중요하다. 다음 절에서는 7단계 Automatic Lookup의 구조와 운영 기준을 다루며, 정규화한 `src`를 키로 외부 자산 테이블의 호스트명과 부서 정보를 결합한다.
+검색 시점 필드 처리에서는 추출, 별칭, 계산의 역할과 처리 순서를 비교하고 각 설정의 입력 필드를 확인하는 것이 중요하다. 다음 절에서는 7단계 Automatic Lookup의 구조와 운영 기준을 다루며, 정규화한 `src`를 키로 외부 자산 테이블의 호스트명과 부서 정보를 결합하는 원리를 살펴본다.
 
 **이전 편:** [props.conf와 transforms.conf의 역할과 연계 구조](/posts/00-splunk-learning/ch05-5-3-props-transforms/)
 

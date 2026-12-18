@@ -170,7 +170,7 @@ CM 장애 상태에서 다른 Peer까지 실패하면 검색 가용성 및 데�
 
 ### 5.1. server.conf 핵심 구성
 
-아래는 새 단일 사이트 실습 클러스터의 설정 조각이다. CM 1대, Peer 최소 3대와 Search Head 1대의 버전 호환성, 이름 해석, 포트, 스토리지 및 TLS 정책을 먼저 확인한다. 운영 중인 인스턴스에 그대로 덮어쓰지 않는다.
+아래는 단일 사이트 클러스터의 설정 조각이다. CM 1대, Peer 최소 3대와 Search Head 1대의 버전 호환성, 이름 해석, 포트, 스토리지 및 TLS 정책을 먼저 확인한다. 운영 중인 인스턴스에 그대로 덮어쓰지 않는다.
 
 각 노드의 `$SPLUNK_HOME/etc/system/local/server.conf`에 역할에 맞는 설정을 구성한다. `REPLACE_WITH_SHARED_SECRET`은 가상 자리표시자다. 실제 구성 시 같은 비기본 공유 비밀값을 각 노드에 안전하게 입력한다. 암호화된 문자열을 임의로 복사하지 않는다.
 
@@ -217,7 +217,7 @@ coldPath = $SPLUNK_DB/$_index_name/colddb
 thawedPath = $SPLUNK_DB/$_index_name/thaweddb
 ```
 
-다음은 일반 TCP 수신과 정적 Peer 목록을 이용하는 격리된 실습 예시다. 실제 운영에서는 TLS 수신 및 전송 설정을 사용한다.
+다음은 일반 TCP 수신과 정적 Peer 목록을 이용하는 격리된 테스트 환경의 예시다. 실제 운영에서는 TLS 수신 및 전송 설정을 사용한다.
 
 ```ini
 # Peer 공용 inputs.conf

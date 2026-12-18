@@ -137,7 +137,7 @@ Search Head는 각 Peer의 부분 집계 결과를 병합해 최종 결과를 �
 
 ### 5.1. 핵심 설정 구조 미리보기
 
-다음은 독립된 비클러스터 Indexer 3대를 대상으로 하는 신규 실습 환경이다. 동일한 업무 인덱스를 각 수신 Indexer에 준비하고, 수신 포트 및 방화벽, 인증과 TLS 정책을 확인한다. 기존 운영 설정은 백업하고 중복 출력 그룹을 확인한 뒤 변경한다.
+다음 예시는 독립된 비클러스터 Indexer 3대를 가정한다. 동일한 업무 인덱스를 각 수신 Indexer에 준비하고, 수신 포트 및 방화벽, 인증과 TLS 정책을 확인한다. 기존 운영 설정은 백업하고 중복 출력 그룹을 확인한 뒤 변경한다.
 
 Forwarder의 `$SPLUNK_HOME/etc/system/local/outputs.conf` 예시는 다음과 같다. 실제 운영에서는 관리 App의 local 설정으로 배포할 수도 있다.
 
@@ -152,23 +152,17 @@ autoLBFrequency = 30
 
 복수 수신 대상에 대한 자동 부하 분산이 기본 동작이므로 별도의 구식 `autoLB` 설정은 사용하지 않는다. 위 예시는 연결 대상과 전환 간격만 설명한다. 운영 환경에는 TLS 및 필요에 따른 인덱서 ACK 설정을 별도로 적용한다.
 
-수신 Indexer에서는 TCP 9997 수신을 활성화해야 한다. 예를 들어 실습용 일반 Splunk-to-Splunk TCP 수신 stanza는 아래와 같다. 운영 TLS 수신 stanza는 실제 보안 구성에 맞춘다.
+수신 Indexer에서는 TCP 9997 수신을 활성화해야 한다. 예를 들어 일반 Splunk-to-Splunk TCP 수신 stanza는 아래와 같다. 운영 TLS 수신 stanza는 실제 보안 구성에 맞춘다.
 
 ```ini
-# Indexer의 inputs.conf (일반 TCP 실습 예시)
+# Indexer의 inputs.conf (일반 TCP 예시)
 [splunktcp://9997]
 disabled = 0
 ```
 
 Search Head에는 Splunk Web의 **Settings → Distributed search → Search peers → New Search Peer**에서 각 Indexer의 관리 URI(예: `https://idx-01.example.com:8089`)와 원격 인증 정보를 입력해 등록할 수 있다.
 
-CLI도 지원한다. 아래는 공식 명령 문법을 보여주는 예시이며 실제 자격 증명을 명령 이력이나 프로세스 인자에 노출하지 않도록 실습에서는 Web UI를 우선 사용한다.
-
-```text
-splunk add search-server https://idx-01.example.com:8089 -auth <sh_user>:<sh_password> -remoteUsername <peer_user> -remotePassword <peer_password>
-```
-
-다른 두 Peer도 같은 방식으로 등록한다. Search Peer 등록 시 관련 설정과 인증 관계가 구성된다. 클러스터 환경에서는 Cluster Manager를 통한 연결 절차가 다르다.
+Search Peer는 CLI로도 등록할 수 있다. 인증 정보가 명령 이력이나 프로세스 인자에 노출될 수 있으므로 안전한 인증 방식을 선택한다.
 
 ### 5.2. 분산 연결 및 병렬 검색 정상 동작 검증
 

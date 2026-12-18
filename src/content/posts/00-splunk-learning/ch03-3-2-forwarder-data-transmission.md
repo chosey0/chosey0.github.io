@@ -194,7 +194,7 @@ sslRootCAPath = $SPLUNK_HOME/etc/auth/mycerts/company-root-ca.pem
 
 ### 4.2. HF 선택 라우팅
 
-두 출력 그룹을 정의하고 로컬 인덱싱 없이 전송하는 예시다. 아래 예시의 수신 포트는 실습용 평문 S2S이며 운영에서는 앞 절의 TLS와 인증서 검증을 각 그룹에 적용한다.
+두 출력 그룹을 정의하고 로컬 인덱싱 없이 전송하는 예시다. 아래 예시의 수신 포트는 격리된 테스트 환경의 평문 S2S이며 운영에서는 앞 절의 TLS와 인증서 검증을 각 그룹에 적용한다.
 
 ```ini
 # HF: outputs.conf

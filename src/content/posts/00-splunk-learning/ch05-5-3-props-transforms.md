@@ -1,6 +1,6 @@
 ---
 title: "props.conf와 transforms.conf의 역할과 연계 구조"
-description: "props.conf와 transforms.conf의 역할 분담, 대표 접두사 7종의 실행 시점과 참조 관계, 규칙 재사용, 인증 로그 마스킹 및 필드 추출과 검증 방법을 정리한다."
+description: "props.conf와 transforms.conf의 역할 분담, 대표 접두사 7종의 실행 시점과 참조 관계, 규칙 재사용, 인증 로그 마스킹 및 필드 추출 방식을 정리한다."
 category: 00-splunk-learning
 publishedAt: "2026-12-17T17:00:00+09:00"
 chapter: 5
@@ -11,11 +11,11 @@ draft: false
 
 ## 개요
 
-[이전 편](/posts/00-splunk-learning/ch05-5-2-app-ta-ko-scope/)에서는 인증 로그 분석용 App인 `auth_analytics`의 구조와 공유 범위를 설계했다. 이번에는 데이터 파싱과 필드 처리에 자주 사용하는 `props.conf`와 `transforms.conf`의 관계를 살펴본다.
+[이전 편](/posts/00-splunk-learning/ch05-5-2-app-ta-ko-scope/)에서는 인증 로그 분석용 App인 `auth_analytics`의 구조와 공유 범위를 살펴보았다. 이번에는 데이터 파싱과 필드 처리에 자주 사용하는 `props.conf`와 `transforms.conf`의 관계를 살펴본다.
 
 같은 필드 추출에도 `EXTRACT-`와 `REPORT-`라는 두 방식이 있고, 마스킹에도 `SEDCMD-`와 `TRANSFORMS-`를 사용할 수 있다. 설정의 실행 시점, 참조 구조 및 적용 노드를 구분하면 적절한 방법을 선택할 수 있다.
 
-Splunk Enterprise 10.6 공식 명세를 기준으로 대표 접두사 7종과 인증 로그 실습을 설명한다. 줄바꿈과 타임스탬프 등 파싱 자체의 상세 설정은 Chapter 03의 범위다. 본문의 로그, 토큰 및 설정은 가상의 학습용 예시이며 실제 Splunk에서 실행한 결과는 아니다.
+Splunk Enterprise 10.6 공식 명세를 기준으로 대표 접두사 7종과 인증 로그 처리 방식을 설명한다. 줄바꿈과 타임스탬프 등 파싱 자체의 상세 설정은 Chapter 03의 범위다. 본문의 로그, 토큰 및 설정은 가상의 학습용 예시이며 실제 Splunk에서 실행한 결과는 아니다.
 
 ---
 
@@ -123,7 +123,7 @@ REGEX = \buser="(?<username>[^"]*)"
 
 ### 3.2. 원문 마스킹: SEDCMD와 TRANSFORMS
 
-가상 토큰을 저장 전에 마스킹하는 예제다. 실제 비밀정보로 실습하지 않는다.
+가상 토큰을 저장 전에 마스킹하는 예제다. 실제 비밀정보로 테스트하지 않는다.
 
 **방법 A. SEDCMD**
 
@@ -199,7 +199,7 @@ DELIMS는 지원하는 구분자 및 인용 규칙의 제한이 있으므로 임
 TRANSFORMS-auth_pipeline = drop_auth_healthcheck, mask_auth_token
 ~~~
 
-쉼표 목록에 지정한 변환은 왼쪽에서 오른쪽으로 적용된다. 첫 번째 규칙에서 queue를 nullQueue로 지정했다고 해서 반드시 이후 변환 계산이 즉시 중단되는 것은 아니다. 후속 규칙이 queue를 indexQueue로 바꾸면 폐기 여부도 달라질 수 있다. 다음 실습은 마스킹 규칙이 queue를 수정하지 않는다는 전제다.
+쉼표 목록에 지정한 변환은 왼쪽에서 오른쪽으로 적용된다. 첫 번째 규칙에서 queue를 nullQueue로 지정했다고 해서 반드시 이후 변환 계산이 즉시 중단되는 것은 아니다. 후속 규칙이 queue를 indexQueue로 바꾸면 폐기 여부도 달라질 수 있다.
 
 `RULESET-`는 별도의 인덱싱 시점 연계 속성이다. TRANSFORMS가 이미 HF에서 처리되면 Indexer에서 동일 TRANSFORMS 처리를 반복하지 않는 것이 일반적이지만 RULESET은 양쪽에 설정된 경우 양쪽에서 적용될 수 있다. 둘 다 일치할 경우 TRANSFORMS가 RULESET보다 먼저 처리된다.
 
@@ -221,135 +221,7 @@ CSV에 ip, asset_name 컬럼이 있고 파일과 정의의 접근 권한이 설�
 
 ---
 
-## 5. 실습: 인증 로그 처리 설정
-
-5.2에서 만든 auth_analytics App을 활용한다. **운영 데이터에 폐기·마스킹을 적용하지 않고 격리된 테스트 Splunk에서만 수행한다.** 이 실습은 일반 텍스트 파일을 입력으로 사용하는 환경을 가정한다. linux 및 vpn 테스트 이벤트 인덱스와 적절한 검색 권한, 정상적인 수집 경로가 준비되어 있어야 한다.
-
-아래 가상 로그에서 token은 무의미한 테스트 문자열이다. 실행할 때에는 시각을 실제 테스트 시각으로 바꾸고, 모든 행에 기존 검색과 구분할 고유한 lab_run 값을 추가한다. 변환 적용 전 기준 수집은 ch053_baseline01, 적용 후 수집은 ch053_run01을 사용한다. 반복 실행 시에는 새 값을 사용하고 검증 SPL도 함께 바꾼다.
-
-~~~text
-2026-12-17 10:15:02 auth-lnx-01 sshd[4821]: INFO user="admin" src_ip=192.168.10.25 token=DUMMY_TOK_99812 result=ok lab_run=ch053_run01
-2026-12-17 10:15:05 auth-lnx-01 sshd[4822]: DEBUG HEALTHCHECK probe from 127.0.0.1 lab_run=ch053_run01
-2026-12-17 10:16:10 vpn-gw-01 vpnd: INFO user="kim_ops" client_ip=203.0.113.44 token=DUMMY_VPN_77310 auth_result=denied lab_run=ch053_run01
-~~~
-
-앞의 두 행은 linux_auth, 마지막 행은 vpn_auth로 수집한다. 설명용 주석이나 파일 헤더는 입력 데이터에 포함하지 않는다. 먼저 변환을 적용하지 않은 테스트 입력에서 이벤트 3개가 정상 수집되는지 확인한다. 설정 변경 후에는 ch053_run01을 포함한 새로운 샘플 파일을 사용해 다시 수집한다. 파일 감시의 체크포인트 및 CRC에 의해 동일 내용이 재수집되지 않을 수 있으므로 새 식별자가 포함된 파일을 사용하며 fishbucket을 초기화하지 않는다.
-
-### 5.1. Index-time 설정
-
-테스트 전용 파싱 노드에서 TA_auth_idx App을 새로 만들거나 기존 설정과 병합한다. 독립 HF/Indexer의 etc/apps/ 아래 또는 Cluster Manager의 배포 원본에 배치한다. Indexer Cluster의 peer-apps를 직접 수정하지 않는다.
-
-~~~ini
-# TA_auth_idx/local/props.conf
-[linux_auth]
-TRANSFORMS-auth_pipeline = drop_auth_healthcheck, mask_auth_token
-
-[vpn_auth]
-TRANSFORMS-auth_pipeline = drop_auth_healthcheck, mask_auth_token
-~~~
-
-~~~ini
-# TA_auth_idx/local/transforms.conf
-[drop_auth_healthcheck]
-REGEX = :\s+DEBUG\s+HEALTHCHECK\s+probe\b
-DEST_KEY = queue
-FORMAT = nullQueue
-
-[mask_auth_token]
-REGEX = \A(.*?\btoken=)[^\s]+(.*)\z
-DEST_KEY = _raw
-FORMAT = $1****$2
-~~~
-
-폐기 패턴은 예제에서 의도한 헬스체크 로그 형식으로 범위를 좁혔다. 실제 운영에 적용하려면 정상 인증 이벤트와 여러 줄 로그, 예상하지 못한 HEALTHCHECK 문자열 등 반례를 확인한다.
-
-독립 HF의 직접 변경에는 재시작을 적용한다. 독립 Indexer도 직접 수정 시 재시작을 기본으로 계획하되 Forwarder 수신 Indexer는 지원되는 설정 리로드 방식이 존재한다. 클러스터는 CM의 번들 검증 및 적용 절차를 사용하고 필요한 리로드 또는 롤링 재시작을 따른다. 수신 Indexer에서 리로드한 설정은 Forwarder의 auto-LB 주기 이후에 효력이 나타날 수 있다.
-
-### 5.2. Search-time 설정
-
-Search Head의 auth_analytics/local/에 다음 설정을 추가한다. 기존 파일이 있다면 전체 파일을 덮어쓰지 말고 스탠자와 속성을 병합한다. SHC의 파일 배포는 Deployer에서 관리한다.
-
-~~~ini
-# auth_analytics/local/props.conf
-[linux_auth]
-REPORT-common_user = extract_common_user
-EXTRACT-linux_ip = \bsrc_ip=(?<src_ip>(?:\d{1,3}\.){3}\d{1,3})(?=\s|$)
-
-[vpn_auth]
-REPORT-common_user = extract_common_user
-EXTRACT-vpn_ip = \bclient_ip=(?<client_ip>(?:\d{1,3}\.){3}\d{1,3})(?=\s|$)
-~~~
-
-~~~ini
-# auth_analytics/local/transforms.conf
-[extract_common_user]
-REGEX = \buser="(?<username>[^"]*)"
-~~~
-
-IP 정규표현식은 단순 IPv4 형식의 추출용이며 0~255 유효 범위까지 검증하는 패턴은 아니다. 자동 KV 추출과 동일한 이름의 IP 필드를 중복 생성할 수 있으므로 인라인 추출 자체를 비교하려는 격리 실습에서는 KV_MODE를 none으로 설정할 수 있다. 실제 운영에서는 다른 필드에 미치는 영향을 검토해야 한다.
-
-5.2에서 App의 props 및 transforms 유형을 Global로 공유하도록 구성했으므로 다른 App에서도 권한과 설정 충돌 조건을 충족할 때 참조할 수 있다. 신규 검색 시 설정이 다시 로드되며 분산 검색에서는 Knowledge Bundle 전파 상태도 확인한다.
-
----
-
-## 6. 설정 검증
-
-### 6.1. btool 검증
-
-~~~bash
-# HF 또는 Indexer: 실제 파싱 노드에서 실행
-"$SPLUNK_HOME/bin/splunk" btool props list linux_auth --debug
-"$SPLUNK_HOME/bin/splunk" btool props list vpn_auth --debug
-"$SPLUNK_HOME/bin/splunk" btool transforms list drop_auth_healthcheck --debug
-"$SPLUNK_HOME/bin/splunk" btool transforms list mask_auth_token --debug
-
-# Search Head: 검색 시점 설정
-"$SPLUNK_HOME/bin/splunk" btool props list linux_auth --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool props list vpn_auth --app=auth_analytics --debug
-"$SPLUNK_HOME/bin/splunk" btool transforms list extract_common_user --app=auth_analytics --debug
-
-# 관련 노드에서 각각 실행
-"$SPLUNK_HOME/bin/splunk" btool check
-~~~
-
-각 속성의 출처와 참조 이름을 수동으로 비교한다. btool check가 모든 정규표현식 오류나 참조 관계 및 실제 실행 상태를 보장하지는 않는다. 별도의 source 또는 host 스탠자 충돌도 고려한다.
-
-### 6.2. SPL 교차 검증
-
-샘플 시각에 맞는 검색 범위를 설정한다. 아래 검색은 설정 적용 후 새 run 값으로 수집된 데이터만 확인한다.
-
-~~~spl
-((index=linux sourcetype=linux_auth) OR (index=vpn sourcetype=vpn_auth))
-earliest=-30m latest=now "ch053_run01"
-| table _time sourcetype username src_ip client_ip _raw
-~~~
-
-예상 결과는 다음과 같다. 정상 인증 이벤트 두 건이 존재해야 하며 각 토큰은 별표 네 개로 대체되어야 한다.
-
-| sourcetype | username | src_ip | client_ip | 원문 token 값 |
-| :--- | :--- | :--- | :--- | :--- |
-| linux_auth | admin | 192.168.10.25 | — | **** |
-| vpn_auth | kim_ops | — | 203.0.113.44 | **** |
-
-다음 SPL은 건수, 헬스체크 잔존 여부, 토큰 마스킹, 필드값을 한 번에 검증한다. 실습에서 정확히 세 행을 한 번씩 유입시켰다고 가정한다.
-
-~~~spl
-((index=linux sourcetype=linux_auth) OR (index=vpn sourcetype=vpn_auth))
-earliest=-30m latest=now "ch053_run01"
-| stats count AS total
-    count(eval(match(_raw,"HEALTHCHECK"))) AS healthchecks
-    count(eval(match(_raw,"DUMMY_TOK_|DUMMY_VPN_"))) AS unmasked
-    count(eval(match(_raw,"token=[*]{4}(?:[[:space:]]|$)"))) AS masked
-    count(eval(sourcetype="linux_auth" AND username="admin" AND src_ip="192.168.10.25")) AS linux_ok
-    count(eval(sourcetype="vpn_auth" AND username="kim_ops" AND client_ip="203.0.113.44")) AS vpn_ok
-| eval verdict=if(total=2 AND healthchecks=0 AND unmasked=0 AND masked=2 AND linux_ok=1 AND vpn_ok=1,"PASS","FAIL")
-~~~
-
-기대값은 total=2, healthchecks=0, unmasked=0, masked=2, linux_ok=1, vpn_ok=1이다. 단순히 헬스체크가 0건이라는 사실만으로 폐기를 검증하면 전체 수집 실패를 정상으로 판단할 수 있다. 기준 수집 결과(3건)와 실제 새 파일의 유입 상태도 대조한다. 테스트 중에는 필드 필터 또는 별도의 검색 시점 마스킹 정책 때문에 저장 원문이 가려진 상태인지 확인한다.
-
----
-
-## 7. 운영 주의사항과 트러블슈팅
+## 5. 운영 주의사항과 트러블슈팅
 
 | 증상 | 점검 기준 |
 | :--- | :--- |

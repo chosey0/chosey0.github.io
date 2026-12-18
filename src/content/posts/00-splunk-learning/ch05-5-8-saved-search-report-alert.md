@@ -11,11 +11,11 @@ draft: false
 
 ## 개요
 
-[5.7편](/posts/00-splunk-learning/ch05-5-7-datamodel-cim/)까지 설정 파일의 병합 원리, App 구조, 필드 정규화, Lookup, Event Type·Tag, CIM Data Model을 살펴보았다. 이제 구축한 분석 로직을 반복 실행하고 결과를 활용하는 검색 자동화와 성능 최적화 영역으로 넘어간다.
+[5.7편](/posts/00-splunk-learning/ch05-5-7-datamodel-cim/)까지 설정 파일의 병합 원리, App 구조, 필드 정규화, Lookup, Event Type·Tag, CIM Data Model을 살펴보았다. 이제 분석 로직을 반복 실행하고 결과를 활용하는 검색 자동화와 성능 최적화 영역으로 넘어간다.
 
 Splunk의 Saved Search 기능은 반복해서 사용할 검색문과 시간 범위, 실행 주기 및 후속 조치 설정을 저장한다. 이를 활용하면 일정에 따라 보고서를 생성하거나, 지정한 탐지 조건을 충족했을 때 알림을 발생시킬 수 있다. 예약 검색 결과를 재사용하도록 구성하면 여러 사용자가 동일한 검색을 반복하는 비용도 줄일 수 있다.
 
-이 글은 Splunk Enterprise 10.6 공식 문서를 기준으로 한다. 실습은 Chapter 05 공통 가상 인증 로그 환경(`auth_analytics` App)을 이어서 사용한다. 설정과 검증 결과는 설명용 예시이며, 실제 고객사 데이터 또는 실제 Splunk 실행 결과를 기록한 것은 아니다.
+이 글은 Splunk Enterprise 10.6 공식 문서를 기준으로 한다. 설정과 검증 결과는 설명용 예시이며, 실제 고객사 데이터 또는 실제 Splunk 실행 결과를 기록한 것은 아니다.
 
 ---
 
@@ -54,7 +54,7 @@ Saved Search는 SPL 검색문, 검색 대상 시간 범위, 스케줄, 후속 �
 | loadjob savedsearch="svc_auth:auth_analytics:Report_Daily_Auth"
 ~~~
 
-`svc_auth`는 실습용 소유자 예시다. 실제 Saved Search의 Owner, App, 이름을 정확히 입력하고 적절한 시간 범위를 선택한다. `loadjob`은 조건에 맞는 보관 중인 완료 Artifact를 읽는다. 최근 Job이 실패했거나 이전 결과만 남아 있을 수 있으므로, 검색 결과의 기준 시각과 갱신 여부도 함께 확인한다. 실시간 검색 결과에는 `loadjob`을 사용할 수 없다.
+`svc_auth`는 가상의 소유자 예시다. 실제 Saved Search의 Owner, App, 이름을 정확히 입력하고 적절한 시간 범위를 선택한다. `loadjob`은 조건에 맞는 보관 중인 완료 Artifact를 읽는다. 최근 Job이 실패했거나 이전 결과만 남아 있을 수 있으므로, 검색 결과의 기준 시각과 갱신 여부도 함께 확인한다. 실시간 검색 결과에는 `loadjob`을 사용할 수 없다.
 
 반면 `| savedsearch Report_Daily_Auth`와 같이 저장된 검색 정의를 호출하면 검색을 다시 실행한다. Saved Search를 만들거나 대시보드에서 보고서를 참조하는 것만으로 모든 검색이 항상 캐시된다거나 최신값을 즉시 보장한다고 가정해서는 안 된다. `loadjob` 재사용, 예약 보고서 참조, Summary Index 조회 등 목적에 맞는 방식을 선택한다.
 
@@ -111,7 +111,7 @@ index IN (linux, windows, vpn) tag::eventtype=authentication earliest=-24h
     count(eval(latency_sec<0)) AS negative_count by sourcetype
 ~~~
 
-오래된 로그를 재수집하거나 실습용 과거 이벤트를 지금 색인하면 지연 값이 크게 나타날 수 있다. 음수는 이벤트 시계 또는 파싱 문제 등을 의심해 점검한다. 위 수치와 탐지 지연 허용 시간을 근거로 버퍼를 정하고, 버퍼보다 늦게 들어온 데이터의 재처리 방안도 마련한다.
+오래된 로그를 재수집하거나 과거 테스트 이벤트를 지금 색인하면 지연 값이 크게 나타날 수 있다. 음수는 이벤트 시계 또는 파싱 문제 등을 의심해 점검한다. 위 수치와 탐지 지연 허용 시간을 근거로 버퍼를 정하고, 버퍼보다 늦게 들어온 데이터의 재처리 방안도 마련한다.
 
 ### 2.3. Scheduler의 핵심 운영 매개변수
 
@@ -166,7 +166,7 @@ Report와 Alert는 모두 Saved Search를 활용한다. Report는 검색 또는 
 
 ### 3.2. Report — 일간 인증 현황
 
-[5.6편](/posts/00-splunk-learning/ch05-5-6-eventtype-tag/)에서 만든 인증 Event Type 태그 및 [5.7편](/posts/00-splunk-learning/ch05-5-7-datamodel-cim/) 정규화 필드를 사용해 인증 이벤트만 집계한다.
+[5.6편](/posts/00-splunk-learning/ch05-5-6-eventtype-tag/)에서 설명한 인증 Event Type 태그 및 [5.7편](/posts/00-splunk-learning/ch05-5-7-datamodel-cim/) 정규화 필드를 사용해 인증 이벤트만 집계한다.
 
 ~~~spl
 index IN (linux, windows, vpn) tag::eventtype=authentication earliest=-1d@d latest=@d
@@ -223,7 +223,7 @@ Real-time Alert는 지속 검색에 자원을 사용하기 때문에 단기 응�
 
 ### 4.1. `savedsearches.conf` 구성 예시
 
-다음은 5.4~5.7편의 가상 인증 로그 환경에서 사용할 수 있는 Report와 Alert 설정이다. 예시 App을 Search Head에 배치하고 이전 편의 정규화 및 분류 설정이 정상 동작하는지 확인한다. 외부 알림은 기본적으로 비활성화한다.
+다음은 인증 이벤트에 `authentication` 태그가 있고 `src`와 `action` 필드가 정규화된 경우의 Report와 Alert 설정 예시다. 외부 알림은 비활성화한 상태다.
 
 ~~~ini
 # $SPLUNK_HOME/etc/apps/auth_analytics/local/savedsearches.conf
@@ -293,7 +293,7 @@ allowlist.auth_alert = ^https://hooks[.]example[.]com/services/auth-alert$
 
 ~~~ini
 # [Alert_Auth_Failure_Spike] 스탠자에 설정하는 형태
-# 실습에서는 유효한 승인된 테스트 주소로 교체하기 전 활성화하지 않는다.
+# 승인된 유효한 테스트 주소로 교체하기 전 활성화하지 않는다.
 action.webhook.param.url = https://hooks.example.com/services/auth-alert
 action.webhook = 0
 ~~~
@@ -333,49 +333,7 @@ $SPLUNK_HOME/bin/splunk btool check
 
 `btool`은 파일 병합 및 명세 확인에 유용하지만 실제 Job dispatch, 트리거, 상대 시간 범위 및 Action 성공을 보증하지 않는다. Web UI의 `Settings → Searches, reports, and alerts`에서 검색 활성화 상태, Owner, App, Schedule을 확인하고 Job Inspector에서 실제 실행을 검증한다.
 
-### 5.2. 실습 검증: 원본 데이터와 탐지 로직을 구분
-
-5.7편의 여섯 이벤트(인증 5건, 비인증 대조군 1건)를 그대로 사용하는 경우 `ch057_run01` 표식 및 해당 절의 절대 시간 범위를 선택한다. 수동 검증 시에는 예약 시간 수정자를 제외하거나 실습에 맞춰 변경한다.
-
-~~~spl
-index IN (linux, windows, vpn) "ch057_run01" tag::eventtype=authentication
-| stats count AS total
-    count(eval(action="success")) AS success_cnt
-    count(eval(action="failure")) AS failure_cnt by sourcetype
-~~~
-
-예상 결과:
-
-| sourcetype | total | success_cnt | failure_cnt |
-| --- | ---: | ---: | ---: |
-| linux_auth | 2 | 1 | 1 |
-| windows_auth | 1 | 0 | 1 |
-| vpn_auth | 2 | 0 | 2 |
-
-이 데이터만으로는 실패 100건 임계치를 넘기는 IP가 없다. 실제 매핑 결과 검증과 임계치 로직 검증을 분리하기 위해 `makeresults`로 합성 데이터를 생성한다. 이 검색은 인덱스에 데이터를 쓰거나 외부 Action을 실행하지 않는다.
-
-~~~spl
-| makeresults count=301
-| streamstats count AS n
-| eval src=case(n<=100,"192.0.2.10",n<=201,"192.0.2.20",n<=300,"192.0.2.30",true(),"192.0.2.40"),
-       action=if(n<=300,"failure","success")
-| search action=failure
-| stats count AS failure_count by src
-| where failure_count >= 100
-~~~
-
-TEST-NET 문서용 IP를 사용한 합성 이벤트의 예상 결과는 다음과 같다.
-
-| src | failure_count |
-| --- | ---: |
-| 192.0.2.10 | 100 |
-| 192.0.2.20 | 101 |
-
-99건인 `192.0.2.30`과 성공 이벤트인 `192.0.2.40`은 제외되어야 한다. 결과 2행은 `Number of Results > 0` 조건을 충족한다.
-
-별도의 테스트 Alert를 만들고 외부 Action은 비활성화한 채 `Triggered Alerts`에서 결과별 경보를 확인한다. 첫 실행에서 위 두 IP에 대한 경보가 각각 발생하고, 30분 이내 동일 키를 재검출했을 때 억제되는지 검증한다. 테스트에서 결과 행을 생성하는 SPL과 스케줄을 따로 저장하고 검증 종료 후 테스트 예약 검색을 비활성화한다.
-
-### 5.3. Scheduler 내부 로그 검증
+### 5.2. Scheduler 내부 로그 검증
 
 Search Head의 내부 로그를 검색할 권한이 있고 해당 로그가 수집·보관되고 있는 경우 다음 SPL로 Scheduler 상태를 확인한다.
 
@@ -401,7 +359,7 @@ index=_internal sourcetype=scheduler earliest=-24h
 
 `status=success`는 스케줄된 검색 작업의 성공 여부를 조사하는 기준이지 Webhook이나 이메일 수신 자체가 성공했다는 뜻은 아니다. Triggered Alerts, Action 관련 로그(예: `splunkd.log`, `python.log` 또는 해당 Action 로그), 수신 측 기록을 교차 확인한다. SHC에서는 Monitoring Console의 Search Scheduler 및 Scheduler Delegation 대시보드로 클러스터 전체의 실행 상태를 함께 조사한다.
 
-### 5.4. 트러블슈팅 및 운영 관리
+### 5.3. 트러블슈팅 및 운영 관리
 
 | 현상 | 점검 및 대응 |
 | --- | --- |

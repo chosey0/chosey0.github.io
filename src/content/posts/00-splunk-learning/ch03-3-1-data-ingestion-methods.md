@@ -147,7 +147,7 @@ index = web_idx
 sourcetype = lab:nginx:access
 ```
 
-`web_idx`는 Indexer에 미리 만들어 둔 이벤트 인덱스이고, `lab:nginx:access`는 실습용 Sourcetype이다. 실제 형식에 맞는 파싱 설정을 담당 노드에 구성한다. UF의 S2S 전송 설정과 Indexer의 수신 설정은 별도로 필요하다.
+`web_idx`는 Indexer에 미리 만들어 둔 이벤트 인덱스이고, `lab:nginx:access`는 예시 Sourcetype이다. 실제 형식에 맞는 파싱 설정을 담당 노드에 구성한다. UF의 S2S 전송 설정과 Indexer의 수신 설정은 별도로 필요하다.
 
 ### 4.2. 설정과 실행 상태 확인
 

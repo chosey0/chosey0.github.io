@@ -13,7 +13,7 @@ draft: false
 
 Splunk 운영 중 설정 파일을 수정했는데 의도한 대로 동작하지 않는 경우에는 다른 경로의 설정이 우선 적용되었는지, 올바른 인스턴스에 배치했는지, 실행 중인 프로세스에 변경 사항이 반영되었는지부터 점검한다.
 
-Chapter 05의 첫 번째 편에서는 설정 파일의 병합 원리, 컨텍스트에 따른 우선순위, Splunk Web의 저장 위치, `btool`을 이용한 설정 검증과 Config Explorer 활용법을 다룬다. Splunk Enterprise 10.6 공식 문서를 기준으로 설명하며, 이후 실습은 가상의 인증 로그 분석 환경(linux, windows, vpn 인덱스)을 중심으로 이어진다. 명령어와 출력은 학습용 예시이며 운영 환경에서 실행한 결과는 아니다.
+Chapter 05의 첫 번째 편에서는 설정 파일의 병합 원리, 컨텍스트에 따른 우선순위, Splunk Web의 저장 위치, `btool`을 이용한 설정 검증과 Config Explorer 활용법을 다룬다. Splunk Enterprise 10.6 공식 문서를 기준으로 설명한다. 명령어와 출력은 학습용 예시이며 운영 환경에서 실행한 결과는 아니다.
 
 ---
 
@@ -178,55 +178,9 @@ Forwarder에서 데이터를 수신하는 Indexer는 index-time `props.conf` 및
 
 ---
 
-## 4. 실습 및 `btool` 검증
+## 4. `btool`을 이용한 설정 검증
 
-### 4.1. 인증 로그 수집 설정의 병합 확인
-
-테스트 전용 UF에서 Splunk 실행 계정 또는 승인된 관리 계정으로 수행한다. 운영 중인 인증 로그를 바로 수집하거나 기존 App을 덮어쓰지 않도록, 아래 실습은 새로운 App과 격리된 샘플 로그 경로를 사용한다. 1절과 같은 병합 원리를 확인하되 실제 수집은 `disabled = true`로 비활성화한다. SPLUNK_HOME 환경 변수가 올바른지 확인한다.
-
-~~~bash
-: "${SPLUNK_HOME:?SPLUNK_HOME을 지정하세요}"
-test -x "$SPLUNK_HOME/bin/splunk" || exit 1
-app="$SPLUNK_HOME/etc/apps/demo_auth_precedence"
-mkdir "$app" || exit 1
-mkdir "$app/default" "$app/local" || exit 1
-
-cat > "$app/default/inputs.conf" <<'EOF'
-[monitor:///tmp/demo_auth_precedence.log]
-disabled = true
-index = main
-sourcetype = linux_auth
-EOF
-
-cat > "$app/local/inputs.conf" <<'EOF'
-[monitor:///tmp/demo_auth_precedence.log]
-index = linux
-EOF
-
-"$SPLUNK_HOME/bin/splunk" btool inputs list \
-  "monitor:///tmp/demo_auth_precedence.log" --debug
-~~~
-
-예상 출력 중 관심 속성만 발췌하면 다음과 같다. 경로와 추가 속성은 환경에 따라 다를 수 있으며 스탠자 헤더 자체의 출처는 검증 대상에서 제외한다.
-
-~~~text
-.../demo_auth_precedence/default/inputs.conf  disabled = true
-.../demo_auth_precedence/local/inputs.conf    index = linux
-.../demo_auth_precedence/default/inputs.conf  sourcetype = linux_auth
-~~~
-
-disabled와 sourcetype은 default, index는 local에서 가져오는 것을 확인한다. 이 단계에서는 입력을 활성화하거나 Splunk를 재시작할 필요가 없다. 실습 이후에는 자신이 만든 App임을 확인하고 승인된 절차에 따라 제거한다.
-
-실제 수집까지 검증하려면 테스트 Indexer에 linux 이벤트 인덱스를 먼저 생성하고 수신·포워딩·파일 읽기 권한을 확인한다. 테스트 로그만 사용하고 local에 `disabled = false`를 추가한 다음 해당 입력의 재시작 또는 리로드 절차를 따른다. 고유 식별 문자열이 있는 현재 시각의 샘플 인증 로그를 작성하고 Search Head에서 검색한다.
-
-~~~spl
-index=linux sourcetype=linux_auth source="/tmp/demo_auth_precedence.log" earliest=-15m
-| table _time host source sourcetype _raw
-~~~
-
-`btool`의 병합 검증과 실제 이벤트 유입 검증은 서로 다른 단계다. 운영 서버의 `/var/log/secure`를 수집하려면 해당 파일의 읽기 권한과 중복 입력, 개인정보 및 수집 승인 여부를 별도로 확인한다.
-
-### 4.2. 실무 필수 `btool` 명령어
+### 4.1. 실무 필수 `btool` 명령어
 
 다음 명령은 해당 설정이 배치된 노드에서 실행한다. `savedsearches.conf` 및 검색 시점 `props.conf`는 주로 Search Head에서 확인한다.
 
@@ -250,7 +204,7 @@ index=linux sourcetype=linux_auth source="/tmp/demo_auth_precedence.log" earlies
 "$SPLUNK_HOME/bin/splunk" btool check
 ~~~
 
-### 4.3. `btool`의 한계
+### 4.2. `btool`의 한계
 
 | 한계 | 실무 확인 사항 |
 | :--- | :--- |
