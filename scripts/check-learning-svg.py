@@ -53,6 +53,8 @@ expected = {
     "ch05-5-6-eventtype-tag-fig02.svg": (1240, 680),
     "ch05-5-7-datamodel-cim-fig01.svg": (1240, 740),
     "ch05-5-7-datamodel-cim-fig02.svg": (1240, 760),
+    "ch05-5-8-saved-search-report-alert-fig01.svg": (1240, 740),
+    "ch05-5-8-saved-search-report-alert-fig02.svg": (1240, 720),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):
