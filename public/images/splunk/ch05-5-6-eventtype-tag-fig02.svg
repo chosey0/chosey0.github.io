@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="680" viewBox="0 0 1240 680" role="img" aria-labelledby="f2-title f2-description">
+<title id="f2-title">이기종 인증 로그 3종의 Event Type · Tag 분류 및 CIM Data Model 연계 구조</title>
+<desc id="f2-description">Normalizing Heterogeneous Auth Sources into a Unified Tag Layer (tag=authentication) for CIM</desc>
+<defs><style>text{font-family:'Pretendard','Noto Sans KR','Inter',-apple-system,BlinkMacSystemFont,sans-serif}.mono{font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace}</style><marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/></marker><marker id="f2-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#10B981"/></marker></defs>
+<rect x="0.75" y="0.75" width="1238.5" height="678.5" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="44" y="55" font-size="26" font-weight="750" fill="#0F172A" text-anchor="start">이기종 인증 로그 3종의 Event Type · Tag 분류 및 CIM Data Model 연계 구조</text>
+<text x="44" y="81" font-size="14" font-weight="400" fill="#64748B" text-anchor="start">Normalizing Heterogeneous Auth Sources into a Unified Tag Layer (tag=authentication) for CIM</text>
+<path d="M44 99 H1196" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="129" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">이기종 인증 로그</text>
+<text x="340" y="129" font-size="15" font-weight="700" fill="#B45309" text-anchor="start">8단계 · Event Type</text>
+<text x="340" y="148" font-size="12" font-weight="500" fill="#64748B" text-anchor="start" class="mono">eventtypes.conf</text>
+<text x="687" y="129" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">9단계 · Tag</text>
+<text x="687" y="148" font-size="12" font-weight="500" fill="#64748B" text-anchor="start" class="mono">tags.conf</text>
+<text x="978" y="129" font-size="15" font-weight="700" fill="#047857" text-anchor="start">다음 단계 · CIM</text>
+<rect x="44" y="165" width="236" height="104" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="60" y="191" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="start">Linux 인증 로그</text>
+<text x="60" y="217" font-size="13" font-weight="500" fill="#1D4ED8" text-anchor="start" class="mono">index=linux</text>
+<text x="60" y="240" font-size="12.2" font-weight="500" fill="#1D4ED8" text-anchor="start" class="mono">sourcetype=linux_auth</text>
+<rect x="340" y="165" width="285" height="104" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="356" y="196" font-size="12" font-weight="500" fill="#B45309" text-anchor="start" class="mono">eventtype=</text>
+<text x="356" y="217" font-size="14.5" font-weight="700" fill="#B45309" text-anchor="start" class="mono">linux_authentication</text>
+<text x="356" y="243" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Linux SSH/PAM 인증 식별</text>
+<path d="M280 217 H337" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<path d="M625 217 C650 217 658 266 684 266" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<rect x="44" y="293" width="236" height="104" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6"/>
+<text x="60" y="319" font-size="17" font-weight="700" fill="#4338CA" text-anchor="start">Windows 인증 로그</text>
+<text x="60" y="345" font-size="13" font-weight="500" fill="#4338CA" text-anchor="start" class="mono">index=windows</text>
+<text x="60" y="368" font-size="12.2" font-weight="500" fill="#4338CA" text-anchor="start" class="mono">sourcetype=windows_auth</text>
+<rect x="340" y="293" width="285" height="104" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="356" y="324" font-size="12" font-weight="500" fill="#B45309" text-anchor="start" class="mono">eventtype=</text>
+<text x="356" y="345" font-size="14.5" font-weight="700" fill="#B45309" text-anchor="start" class="mono">windows_authentication</text>
+<text x="356" y="371" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Windows 로그인 식별</text>
+<path d="M280 345 H337" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<path d="M625 345 C650 345 658 306 684 306" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<rect x="44" y="421" width="236" height="104" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="60" y="447" font-size="17" font-weight="700" fill="#B45309" text-anchor="start">VPN 인증 로그</text>
+<text x="60" y="473" font-size="13" font-weight="500" fill="#B45309" text-anchor="start" class="mono">index=vpn</text>
+<text x="60" y="496" font-size="12.2" font-weight="500" fill="#B45309" text-anchor="start" class="mono">sourcetype=vpn_auth</text>
+<rect x="340" y="421" width="285" height="104" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="356" y="452" font-size="12" font-weight="500" fill="#B45309" text-anchor="start" class="mono">eventtype=</text>
+<text x="356" y="473" font-size="14.5" font-weight="700" fill="#B45309" text-anchor="start" class="mono">vpn_authentication</text>
+<text x="356" y="499" font-size="13" font-weight="400" fill="#334155" text-anchor="start">원격 접속 인증 식별</text>
+<path d="M280 473 H337" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<path d="M625 473 C650 473 658 346 684 346" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-arrow)"/>
+<rect x="687" y="198" width="231" height="259" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+<text x="803" y="228" font-size="18" font-weight="700" fill="#4338CA" text-anchor="middle">공통 분류 계층</text>
+<rect x="702" y="244" width="201" height="45" rx="10" fill="#4338CA" stroke="#4338CA" stroke-width="1.5"/>
+<text x="802.5" y="272" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">tag=authentication</text>
+<text x="703" y="313" font-size="15" font-weight="700" fill="#4338CA" text-anchor="start">3개 Event Type을 통합</text>
+<text x="703" y="338" font-size="12.7" font-weight="500" fill="#334155" text-anchor="start" class="mono">default: 기본 계정에만</text>
+<rect x="702" y="355" width="201" height="87" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4"/>
+<text x="714" y="374" font-size="12" font-weight="650" fill="#047857" text-anchor="start">다른 App에서 사용하려면</text>
+<text x="714" y="395" font-size="13" font-weight="650" fill="#047857" text-anchor="start" class="mono">export = system</text>
+<text x="714" y="417" font-size="12" font-weight="500" fill="#047857" text-anchor="start">및 ACL·인덱스 권한 확인</text>
+<rect x="978" y="198" width="218" height="259" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<rect x="990" y="210" width="194" height="38" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+<text x="1087" y="235" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">CIM Data Model (5.7)</text>
+<text x="995" y="277" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start" class="mono">Authentication</text>
+<text x="995" y="298" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">태그 제약</text>
+<rect x="990" y="310" width="194" height="33" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+<text x="1087" y="331" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" class="mono">tag=authentication</text>
+<text x="995" y="367" font-size="12" font-weight="600" fill="#047857" text-anchor="start">표준 필드 (5.4편)</text>
+<text x="995" y="389" font-size="13" font-weight="600" fill="#334155" text-anchor="start" class="mono">user · src · action</text>
+<text x="995" y="411" font-size="12" font-weight="500" fill="#334155" text-anchor="start">app · dest 등 추가 검토</text>
+<text x="995" y="438" font-size="12" font-weight="600" fill="#047857" text-anchor="start">모델 제약 검증 후 활용</text>
+<path d="M918 328 H975" fill="none" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f2-green)"/>
+<rect x="922" y="292" width="52" height="29" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="948" y="310" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">조건 충족</text>
+<rect x="44" y="574" width="1152" height="70" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="60" y="599" font-size="15" font-weight="700" fill="#047857" text-anchor="start">2단계 분류의 확장성 · 신규 SSO 로그</text>
+<text x="60" y="622" font-size="13" font-weight="500" fill="#334155" text-anchor="start">새 Event Type과 authentication Tag를 연결하고, 인덱스 범위·공유 권한·CIM 필드 및 모델 제약을 확인하면 기존 태그 기반 분석을 확장할 수 있다.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="f1-title f1-description">
+<title id="f1-title">검색 시점 8~9단계: Event Type과 Tag의 동작 원리 및 검색 문법 비교</title>
+<desc id="f1-description">Search-time Stage 8 (eventtypes.conf) → Stage 9 (tags.conf) · tag= vs tag::field= Scope</desc>
+<defs><style>text{font-family:'Pretendard','Noto Sans KR','Inter',-apple-system,BlinkMacSystemFont,sans-serif}.mono{font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace}</style><marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/></marker><marker id="f1-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#10B981"/></marker></defs>
+<rect x="0.75" y="0.75" width="1238.5" height="698.5" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="44" y="55" font-size="26" font-weight="750" fill="#0F172A" text-anchor="start">검색 시점 8~9단계: Event Type과 Tag의 동작 원리 및 검색 문법 비교</text>
+<text x="44" y="81" font-size="14" font-weight="400" fill="#64748B" text-anchor="start">Search-time Stage 8 (eventtypes.conf) → Stage 9 (tags.conf) · tag= vs tag::field= Scope</text>
+<path d="M44 99 H1196" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="120" width="290" height="325" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.7"/>
+<rect x="56" y="132" width="266" height="41" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4"/>
+<text x="69" y="158" font-size="18" font-weight="700" fill="#047857" text-anchor="start">선행 완료 · 1~7단계 필드</text>
+<rect x="56" y="188" width="266" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+<text x="69" y="207" font-size="12" font-weight="650" fill="#1D4ED8" text-anchor="start">기본 이벤트 범위</text>
+<text x="69" y="224" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="start" class="mono">index=linux</text>
+<text x="69" y="239" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="start" class="mono">sourcetype=linux_auth</text>
+<rect x="56" y="255" width="266" height="76" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/>
+<text x="69" y="275" font-size="12" font-weight="650" fill="#4338CA" text-anchor="start">5~6단계 · 필드 정규화</text>
+<text x="69" y="295" font-size="11.8" font-weight="500" fill="#4338CA" text-anchor="start" class="mono">user=&quot;admin&quot; · action=&quot;failure&quot;</text>
+<text x="69" y="316" font-size="12" font-weight="500" fill="#4338CA" text-anchor="start" class="mono">src=&quot;192.168.10.25&quot;</text>
+<rect x="56" y="340" width="266" height="66" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4"/>
+<text x="69" y="359" font-size="12" font-weight="650" fill="#047857" text-anchor="start">7단계 · Lookup 보강</text>
+<text x="69" y="377" font-size="10.5" font-weight="500" fill="#047857" text-anchor="start" class="mono">src_host=&quot;auth-lnx-01.example.com&quot;</text>
+<text x="69" y="395" font-size="12" font-weight="500" fill="#047857" text-anchor="start" class="mono">src_tier=&quot;critical&quot;</text>
+<text x="69" y="429" font-size="13" font-weight="650" fill="#047857" text-anchor="start">보강 필드를 8단계 조건에서 사용</text>
+<rect x="394" y="120" width="391" height="325" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<rect x="406" y="132" width="367" height="41" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+<text x="420" y="157" font-size="18" font-weight="700" fill="#B45309" text-anchor="start">8단계 · Event Type</text>
+<text x="760" y="157" font-size="11.8" font-weight="500" fill="#B45309" text-anchor="end" class="mono">eventtypes.conf</text>
+<rect x="406" y="188" width="367" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="419" y="207" font-size="13" font-weight="700" fill="#B45309" text-anchor="start" class="mono">[linux_authentication]</text>
+<text x="419" y="230" font-size="12" font-weight="400" fill="#334155" text-anchor="start" class="mono">search = index=linux sourcetype=linux_auth</text>
+<rect x="406" y="262" width="367" height="112" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.4"/>
+<text x="419" y="281" font-size="13" font-weight="700" fill="#BE123C" text-anchor="start" class="mono">[critical_asset_auth_failure]</text>
+<text x="419" y="300" font-size="12" font-weight="400" fill="#334155" text-anchor="start" class="mono">search = (...) action=failure</text>
+<text x="419" y="317" font-size="12" font-weight="400" fill="#334155" text-anchor="start" class="mono">         src_tier=critical</text>
+<text x="419" y="334" font-size="12" font-weight="400" fill="#334155" text-anchor="start">(...) = 본문의 인증 로그 범위</text>
+<text x="419" y="355" font-size="11.5" font-weight="500" fill="#BE123C" text-anchor="start" class="mono">priority=1 · color=et_red</text>
+<rect x="406" y="385" width="367" height="47" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.4"/>
+<text x="419" y="404" font-size="13" font-weight="650" fill="#BE123C" text-anchor="start">파이프·Subsearch·Tag 참조 불가</text>
+<text x="419" y="421" font-size="12" font-weight="500" fill="#BE123C" text-anchor="start">복수 매칭 허용 · 우선순위는 표시 기준</text>
+<rect x="845" y="120" width="351" height="325" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+<rect x="857" y="132" width="327" height="41" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/>
+<text x="870" y="157" font-size="18" font-weight="700" fill="#4338CA" text-anchor="start">9단계 · Tag</text>
+<text x="1171" y="157" font-size="12" font-weight="500" fill="#4338CA" text-anchor="end" class="mono">tags.conf</text>
+<rect x="857" y="188" width="327" height="75" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="870" y="208" font-size="12" font-weight="650" fill="#4338CA" text-anchor="start" class="mono">[eventtype=linux_authentication]</text>
+<text x="870" y="232" font-size="13" font-weight="500" fill="#334155" text-anchor="start" class="mono">authentication = enabled</text>
+<rect x="857" y="272" width="327" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="870" y="291" font-size="11" font-weight="650" fill="#BE123C" text-anchor="start" class="mono">[eventtype=critical_asset_auth_failure]</text>
+<text x="870" y="314" font-size="12" font-weight="500" fill="#334155" text-anchor="start" class="mono">high_priority_alert = enabled</text>
+<text x="870" y="335" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">실습용 운영 태그</text>
+<rect x="857" y="362" width="327" height="70" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/>
+<text x="870" y="382" font-size="12" font-weight="650" fill="#4338CA" text-anchor="start">같은 이벤트에 붙는 두 태그</text>
+<rect x="870" y="391" width="137" height="29" rx="14.5" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/><text x="938.5" y="409.525" font-size="11.5" font-weight="600" fill="#4338CA" text-anchor="middle" class="mono">authentication</text>
+<rect x="1014" y="391" width="157" height="29" rx="14.5" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.2"/><text x="1092.5" y="409.21" font-size="10.6" font-weight="600" fill="#BE123C" text-anchor="middle" class="mono">high_priority_alert</text>
+<path d="M334 282 H391" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-arrow)"/>
+<rect x="338" y="247" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="364" y="263.105" font-size="10.3" font-weight="600" fill="#334155" text-anchor="middle">조건 매칭</text>
+<path d="M785 282 H842" fill="none" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f1-arrow)"/>
+<rect x="789" y="235" width="52" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="815" y="249" font-size="9.2" font-weight="600" fill="#64748B" text-anchor="middle" class="mono">eventtype</text>
+<text x="815" y="264" font-size="10.4" font-weight="600" fill="#334155" text-anchor="middle">값 전달</text>
+<rect x="44" y="474" width="1152" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="56" y="486" width="1128" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="70" y="510" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Tag 검색 범위 비교 · 필드 한정 검색과 모델 제약 확인</text>
+<rect x="56" y="535" width="552" height="116" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+<text x="72" y="560" font-size="18" font-weight="700" fill="#B45309" text-anchor="start" class="mono">tag=authentication</text>
+<text x="72" y="584" font-size="14" font-weight="500" fill="#334155" text-anchor="start">모든 필드의 authentication 태그를 조회</text>
+<text x="72" y="609" font-size="13" font-weight="600" fill="#BE123C" text-anchor="start">주의: host=auth-lnx-01에 같은 태그가 연결되면</text>
+<text x="72" y="629" font-size="13" font-weight="500" fill="#BE123C" text-anchor="start">비인증 로그도 포함될 수 있음</text>
+<rect x="620" y="535" width="564" height="116" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/>
+<text x="636" y="560" font-size="17" font-weight="700" fill="#4338CA" text-anchor="start" class="mono">tag::eventtype=authentication</text>
+<text x="636" y="584" font-size="14" font-weight="500" fill="#334155" text-anchor="start">eventtype 필드에 연결된 태그만 조회</text>
+<text x="636" y="609" font-size="13" font-weight="600" fill="#047857" text-anchor="start">필드 한정으로 태그명 충돌 점검</text>
+<text x="636" y="629" font-size="13" font-weight="500" fill="#047857" text-anchor="start">CIM에서는 실제 tag= 제약도 함께 검증</text>
+</svg>
