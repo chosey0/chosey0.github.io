@@ -57,6 +57,8 @@ expected = {
     "ch05-5-8-saved-search-report-alert-fig02.svg": (1240, 720),
     "ch05-5-9-summary-indexing-storage-fig01.svg": (1240, 740),
     "ch05-5-9-summary-indexing-storage-fig02.svg": (1240, 740),
+    "ch05-5-10-dma-tstats-fig01.svg": (1240, 740),
+    "ch05-5-10-dma-tstats-fig02.svg": (1240, 760),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):

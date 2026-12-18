@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="740" viewBox="0 0 1240 740" role="img" aria-labelledby="dma1-title dma1-desc" font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"><title id="dma1-title">Data Model Acceleration(DMA) 동작 아키텍처와 Indexer 요약 저장 구조</title><desc id="dma1-desc">Search Head definition and scheduling → Indexer TSIDX summary build → tstats search</desc><defs><marker id="dma1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="dma1-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10B981"/></marker></defs><rect x="1" y="1" width="1238" height="738" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="44" y="54" font-size="28" font-weight="700" fill="#0F172A" text-anchor="start">Data Model Acceleration(DMA) 동작 아키텍처와 Indexer 요약 저장 구조</text>
+<text x="44" y="82" font-size="15" font-weight="400" fill="#64748B" text-anchor="start">Search Head definition and scheduling → Indexer TSIDX summary build → tstats search</text>
+<rect x="44" y="108" width="414" height="382" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="45" y="109" width="412" height="43" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="0"/>
+<text x="62" y="136" font-size="18" font-weight="700" fill="#4338CA" text-anchor="start">Search Head · 모델 정의, 스케줄, 쿼리</text>
+<rect x="607" y="108" width="589" height="382" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="608" y="109" width="587" height="43" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="0"/>
+<text x="625" y="136" font-size="18" font-weight="700" fill="#047857" text-anchor="start">Indexer · 원본 검색, TSIDX 생성 및 유지</text>
+<rect x="62" y="164" width="378" height="102" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
+<text x="78" y="189" font-size="17" font-weight="700" fill="#4338CA" text-anchor="start">1. Data Model 정의 및 가속화 활성화</text>
+<text x="78" y="215" font-size="15" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">data/models/*.json + datamodels.conf</text>
+<text x="78" y="237" font-size="13" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">acceleration = true</text>
+<text x="78" y="254" font-size="13" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">acceleration.earliest_time = -7d</text>
+<rect x="62" y="279" width="378" height="80" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="78" y="304" font-size="17" font-weight="700" fill="#B45309" text-anchor="start">2. Summarization Search 스케줄러</text>
+<text x="78" y="331" font-size="15" font-weight="400" fill="#334155" text-anchor="start">기본 5분 주기 · 예약 검색 슬롯 사용</text>
+<rect x="62" y="372" width="378" height="100" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="78" y="398" font-size="17" font-weight="700" fill="#047857" text-anchor="start">4. tstats 통계 쿼리</text>
+<text x="78" y="424" font-size="15" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">| tstats summariesonly=true count</text>
+<text x="78" y="448" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">FROM datamodel=Authentication.Authentication</text>
+<rect x="625" y="177" width="240" height="181" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="641" y="204" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="start">원본 Bucket (db / colddb)</text>
+<text x="641" y="236" font-size="15" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">rawdata + 기본 .tsidx</text>
+<text x="641" y="268" font-size="15" font-weight="400" fill="#334155" text-anchor="start">모델 조건 및 필드 평가</text>
+<text x="641" y="294" font-size="15" font-weight="400" fill="#334155" text-anchor="start">Bucket의 수명과 요약 연동</text>
+<text x="641" y="324" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start">복수 모델의 요약 생성 가능</text>
+<rect x="930" y="177" width="248" height="181" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="946" y="204" font-size="17" font-weight="700" fill="#047857" text-anchor="start">3. TSIDX Summary</text>
+<text x="946" y="233" font-size="15" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">datamodel_summary/</text>
+<text x="946" y="264" font-size="15" font-weight="400" fill="#334155" text-anchor="start">모델 필드·값 사전 색인</text>
+<text x="946" y="292" font-size="15" font-weight="400" fill="#334155" text-anchor="start">요약 구간은 원본 이벤트</text>
+<text x="946" y="315" font-size="15" font-weight="400" fill="#334155" text-anchor="start">재처리 없이 통계 집계</text>
+<path d="M440 320 H625" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dma1-gray)"/>
+<rect x="463" y="288" width="140" height="25" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="533" y="305.05" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">요약 작업 배정</text>
+<path d="M865 264 H930" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dma1-gray)"/>
+<rect x="867" y="231" width="61" height="24" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="897.5" y="246.675" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">요약 생성</text>
+<path d="M440 420 H551 V388 H1054 V358" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dma1-emerald)" marker-start="url(#dma1-emerald)"/>
+<rect x="685" y="375" width="256" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="813" y="393.9" font-size="14" font-weight="600" fill="#047857" text-anchor="middle">tstats 요약 조회 · 결과 반환</text>
+<rect x="625" y="427" width="553" height="45" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="641" y="454" font-size="15" font-weight="600" fill="#BE123C" text-anchor="start">초기 Build · 유지 작업: Indexer CPU, I/O 및 추가 디스크 사용</text>
+<rect x="44" y="516" width="1152" height="188" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="45" y="517" width="1150" height="43" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0"/>
+<text x="62" y="544" font-size="18" font-weight="700" fill="#475569" text-anchor="start">Non-SmartStore 요약 디렉터리와 indexes.conf 설정</text>
+<rect x="62" y="568" width="606" height="120" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="78" y="591" font-size="15" font-weight="400" fill="#0F172A" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">$SPLUNK_DB/&lt;index_name&gt;/</text>
+<text x="78" y="613" font-size="14" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">├── db/ · colddb/    (원본 Bucket)</text>
+<text x="78" y="635" font-size="14" font-weight="400" fill="#334155" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">└── datamodel_summary/&lt;bucket_id&gt;/</text>
+<text x="104" y="657" font-size="14" font-weight="400" fill="#047857" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">    &lt;search_head_or_pool_id&gt;/DM_&lt;app&gt;_&lt;model&gt;/</text>
+<rect x="682" y="568" width="496" height="120" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="698" y="591" font-size="13.8" font-weight="400" fill="#B45309" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">tstatsHomePath = volume:_splunk_summaries/</text>
+<text x="698" y="612" font-size="13.8" font-weight="400" fill="#B45309" text-anchor="start" font-family="JetBrains Mono, Fira Code, ui-monospace, monospace">  $_index_name/datamodel_summary</text>
+<text x="698" y="638" font-size="14.5" font-weight="600" fill="#334155" text-anchor="start">SmartStore: tstatsHomePath 추가·재정의 금지</text>
+<text x="698" y="663" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">CIM 인덱스 매크로로 대상 범위 최소화</text>
+</svg>
