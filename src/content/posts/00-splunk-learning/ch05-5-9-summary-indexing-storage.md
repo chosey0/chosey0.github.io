@@ -13,7 +13,7 @@ draft: false
 
 이전 편([Saved Search와 예약 검색 자동화: Report와 Alert](/posts/00-splunk-learning/ch05-5-8-saved-search-report-alert/))에서 반복 검색을 예약 실행하고 Report와 Alert로 자동화하는 원리를 살펴보았다. 그러나 Search Artifact는 보관 기간(TTL)과 관리 정책에 따라 만료되는 임시 결과물이다. 매일 100만 건씩 쌓이는 인증·웹 로그의 월간 또는 연간 추이를 조회할 때 원본 이벤트를 매번 검색하면 많은 시간과 컴퓨팅 자원이 필요할 수 있다.
 
-이를 해결하는 대표적인 저장·최적화 기법이 **Summary Indexing(요약 인덱싱)**이다. 장기 시계열 이력 대신 현재 장비 상태표나 최신 자산 목록을 관리해야 한다면 Lookup(`outputlookup`) 저장도 고려할 수 있다.
+이를 해결하는 대표적인 저장·최적화 기법이 **Summary Indexing**(요약 인덱싱)이다. 장기 시계열 이력 대신 현재 장비 상태표나 최신 자산 목록을 관리해야 한다면 Lookup(`outputlookup`) 저장도 고려할 수 있다.
 
 이 글에서는 Splunk Enterprise 공식 문서를 기준으로 이벤트 요약 인덱싱의 원리, 예약 Report와 `collect` 구현 방식, `sistats`의 역할, 라이선스·스토리지 영향, 조회 결과 저장 전략과 중복·누락 방지 기준을 다룬다. 인덱스명과 SPL은 설명용 예시다.
 
