@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="lk1-title lk1-desc">
+<title id="lk1-title">Splunk Lookup 4대 구성 요소와 검색 시점(7단계) 데이터 보강 흐름</title><desc id="lk1-desc">Connecting CSV / KV Store → Lookup Definition (transforms.conf) → Automatic Lookup (props.conf) or SPL</desc>
+<defs><marker id="lk1-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="lk1-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="lk1-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker></defs>
+<rect x="1" y="1" width="1238" height="698" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="44" y="55" font-size="26" fill="#0F172A" font-weight="700" text-anchor="start">Splunk Lookup 4대 구성 요소와 검색 시점(7단계) 데이터 보강 흐름</text>
+<text x="44" y="81" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Connecting CSV / KV Store → Lookup Definition (transforms.conf) → Automatic Lookup (props.conf) or SPL</text>
+<path d="M44 99 H1196" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="44" y="112" width="266" height="160" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="58" y="124" width="134" height="25" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+<text x="125" y="140.7" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="middle">구성 요소 1 · CSV</text>
+<text x="60" y="173" font-size="20" fill="#1D4ED8" font-weight="700" text-anchor="start">Lookup Table File</text>
+<text x="60" y="195" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">lookups/asset_list.csv</text>
+<rect x="58" y="207" width="238" height="49" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+<text x="68" y="223" font-size="11" fill="#64748B" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">ip</text>
+<text x="171" y="223" font-size="11" fill="#64748B" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">hostname</text>
+<text x="286" y="223" font-size="11" fill="#64748B" font-weight="700" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">department</text>
+<path d="M67 229 H286" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="245" font-size="11" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">192.168.10.25</text>
+<text x="171" y="245" font-size="11" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">auth-lnx-01…</text>
+<text x="286" y="245" font-size="11" fill="#334155" font-weight="500" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">Infra</text>
+<rect x="44" y="292" width="266" height="160" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<rect x="58" y="304" width="169" height="25" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="142.5" y="320.7" font-size="12" fill="#047857" font-weight="600" text-anchor="middle">구성 요소 2 · KV Store</text>
+<text x="60" y="353" font-size="20" fill="#047857" font-weight="700" text-anchor="start">KV Store Collection</text>
+<text x="60" y="375" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">collections.conf</text>
+<text x="60" y="403" font-size="13" fill="#334155" font-weight="400" text-anchor="start">MongoDB 기반 · _key로 레코드 갱신</text>
+<text x="60" y="423" font-size="13" fill="#334155" font-weight="400" text-anchor="start">기본 포트 8191 · REST API</text>
+<path d="M312 192 H338 V372 H312" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M338 282 H363" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk1-slate)"/>
+<rect x="310" y="257" width="56" height="25" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+<text x="338" y="273.35" font-size="11" fill="#334155" font-weight="600" text-anchor="middle">연결</text>
+<rect x="366" y="150" width="288" height="264" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+<rect x="376" y="160" width="268" height="43" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="390" y="186" font-size="15" fill="#4338CA" font-weight="700" text-anchor="start">구성 요소 3 · Lookup Definition</text>
+<text x="382" y="224" font-size="14" fill="#4338CA" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">transforms.conf</text>
+<rect x="382" y="236" width="256" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="394" y="254" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">[asset_lookup_def]</text>
+<text x="394" y="271" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">filename = asset_list.csv</text>
+<text x="394" y="288" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">min_matches = 1</text>
+<text x="394" y="305" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">max_matches = 1</text>
+<text x="394" y="322" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">default_match = unregistered</text>
+<text x="382" y="358" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">KV Store 대안: external_type = kvstore</text>
+<text x="382" y="377" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">collection = &lt;collection-name&gt;</text>
+<rect x="382" y="386" width="126" height="22" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="445" y="400.85" font-size="11" fill="#4338CA" font-weight="600" text-anchor="middle">CIDR · WILDCARD</text>
+<rect x="515" y="386" width="123" height="22" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/>
+<text x="576.5" y="400.85" font-size="11" fill="#4338CA" font-weight="600" text-anchor="middle">정의 이름 재사용</text>
+<path d="M656 282 H682 V194" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M682 194 H707" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk1-slate)"/>
+<path d="M682 282 V374" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M682 374 H707" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk1-slate)"/>
+<rect x="654" y="257" width="56" height="25" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+<text x="682" y="273.35" font-size="11" fill="#334155" font-weight="600" text-anchor="middle">참조</text>
+<rect x="710" y="112" width="248" height="164" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<rect x="724" y="124" width="219" height="25" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="833.5" y="140.7" font-size="12" fill="#B45309" font-weight="600" text-anchor="middle">구성 요소 4 · 검색 시점 7단계</text>
+<text x="726" y="173" font-size="19" fill="#B45309" font-weight="700" text-anchor="start">Automatic Lookup</text>
+<text x="726" y="195" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">props.conf</text>
+<rect x="724" y="207" width="220" height="54" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+<text x="734" y="227" font-size="11" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">LOOKUP-asset = asset_lookup_def</text>
+<text x="734" y="245" font-size="11" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">ip AS src OUTPUTNEW …</text>
+<rect x="710" y="296" width="248" height="156" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<rect x="724" y="308" width="126" height="25" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+<text x="787" y="324.7" font-size="12" fill="#334155" font-weight="600" text-anchor="middle">수동 적용 · SPL</text>
+<text x="726" y="358" font-size="17" fill="#334155" font-weight="700" text-anchor="start">일회성 lookup 명령어</text>
+<rect x="724" y="371" width="220" height="58" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="734" y="392" font-size="11.5" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">| lookup asset_lookup_def</text>
+<text x="734" y="410" font-size="11.5" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">  ip AS src OUTPUTNEW …</text>
+<path d="M960 194 H978 V374 H960" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M978 282 H993" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk1-green)"/>
+<rect x="996" y="150" width="200" height="264" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<rect x="1006" y="160" width="180" height="38" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="1096" y="184" font-size="17" fill="#047857" font-weight="700" text-anchor="middle">보강 결과</text>
+<rect x="1008" y="208" width="176" height="45" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="1020" y="225" font-size="11" fill="#1D4ED8" font-weight="700" text-anchor="start">기존 필드 · src</text>
+<text x="1020" y="243" font-size="12" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">192.168.10.25</text>
+<path d="M1096 255 V270" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk1-green)"/>
+<rect x="1008" y="273" width="176" height="76" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="1018" y="290" font-size="12" fill="#047857" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">+ src_host</text>
+<text x="1018" y="306" font-size="10.5" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">auth-lnx-01.example.com</text>
+<text x="1018" y="324" font-size="11" fill="#047857" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">+ src_dept = Infra</text>
+<text x="1018" y="340" font-size="11" fill="#047857" font-weight="600" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">+ src_tier = critical</text>
+<text x="1010" y="371" font-size="12" fill="#334155" font-weight="500" text-anchor="start">자동 적용 시 8단계</text>
+<text x="1010" y="389" font-size="12" fill="#334155" font-weight="500" text-anchor="start">Event Type에서 활용</text>
+<rect x="44" y="484" width="1152" height="172" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="56" y="496" width="550" height="148" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="72" y="522" font-size="18" fill="#4338CA" font-weight="700" text-anchor="start">OUTPUT vs OUTPUTNEW</text>
+<text x="72" y="543" font-size="13" fill="#334155" font-weight="400" text-anchor="start">lookup 명령어 및 LOOKUP- 설정의 출력 규칙</text>
+<rect x="72" y="555" width="98" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+<text x="121" y="575" font-size="13" fill="#4338CA" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">OUTPUT</text>
+<text x="182" y="575" font-size="14" fill="#334155" font-weight="400" text-anchor="start">기존 출력 필드를 덮어쓸 수 있음</text>
+<rect x="72" y="598" width="98" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+<text x="121" y="618" font-size="12" fill="#4338CA" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">OUTPUTNEW</text>
+<text x="182" y="618" font-size="14" fill="#334155" font-weight="400" text-anchor="start">이미 존재하는 출력 필드 보호</text>
+<rect x="618" y="496" width="566" height="148" rx="10" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="634" y="522" font-size="18" fill="#BE123C" font-weight="700" text-anchor="start">outputlookup 쓰기 안전 옵션</text>
+<text x="634" y="543" font-size="13" fill="#334155" font-weight="400" text-anchor="start">실행 전 대상과 기존 데이터의 복원 방법 확인</text>
+<rect x="634" y="555" width="224" height="32" rx="7" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/>
+<text x="746" y="575" font-size="12" fill="#BE123C" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">override_if_empty=false</text>
+<text x="870" y="575" font-size="13" fill="#334155" font-weight="400" text-anchor="start">결과 0건 시 기존 파일 삭제 방지</text>
+<rect x="634" y="598" width="224" height="32" rx="7" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/>
+<text x="746" y="618" font-size="11" fill="#BE123C" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">append=true · key_field=_key</text>
+<text x="870" y="618" font-size="13" fill="#334155" font-weight="400" text-anchor="start">KV Store 키 기반 갱신</text>
+</g></svg>

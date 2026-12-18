@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" role="img" aria-labelledby="lk2-title lk2-desc">
+<title id="lk2-title">CSV Lookup(25MiB 임계값) vs KV Store Lookup 및 Knowledge Bundle 영향</title><desc id="lk2-desc">In-Memory vs On-Disk Threshold (max_memtable_bytes = 26214400), KV Store Architecture &amp; Bundle Replication</desc>
+<defs><marker id="lk2-slate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748B"/></marker><marker id="lk2-rose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#F43F5E"/></marker><marker id="lk2-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#10B981"/></marker></defs>
+<rect x="1" y="1" width="1238" height="718" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<g font-family="'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="44" y="55" font-size="26" fill="#0F172A" font-weight="700" text-anchor="start">CSV Lookup(25MiB 임계값) vs KV Store Lookup 및 Knowledge Bundle 영향</text>
+<text x="44" y="81" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">In-Memory vs On-Disk Threshold (max_memtable_bytes = 26214400), KV Store Architecture &amp; Bundle Replication</text>
+<path d="M44 99 H1196" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="44" y="108" width="562" height="362" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+<rect x="56" y="120" width="538" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+<text x="72" y="146" font-size="19" fill="#1D4ED8" font-weight="700" text-anchor="start">1. CSV Lookup의 정적 파일 처리 방식</text>
+<rect x="117" y="175" width="416" height="94" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="325" y="198" font-size="17" fill="#B45309" font-weight="700" text-anchor="middle">CSV 크기와 25MiB 기본 임계값 비교</text>
+<text x="325" y="221" font-size="14" fill="#334155" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">max_memtable_bytes = 26214400</text>
+<rect x="194" y="234" width="262" height="25" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+<text x="325" y="250.7" font-size="12" fill="#B45309" font-weight="600" text-anchor="middle">용량 제한이 아닌 처리 방식 분기점</text>
+<path d="M325 270 V297 H186" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M325 297 H464" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M186 297 V320" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk2-slate)"/>
+<path d="M464 297 V320" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk2-slate)"/>
+<rect x="119" y="281" width="134" height="25" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="186" y="298.05" font-size="13" fill="#047857" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">≤ 25MiB</text>
+<rect x="397" y="281" width="134" height="25" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1"/>
+<text x="464" y="298.05" font-size="13" fill="#BE123C" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">&gt; 25MiB</text>
+<rect x="56" y="323" width="260" height="132" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="70" y="349" font-size="17" fill="#047857" font-weight="700" text-anchor="start">메모리 인덱스 사용</text>
+<text x="70" y="373" font-size="13" fill="#334155" font-weight="400" text-anchor="start">정적 Lookup의 메모리 인덱스</text>
+<text x="70" y="394" font-size="13" fill="#334155" font-weight="400" text-anchor="start">소규모·변경이 드문 참조표에 적합</text>
+<text x="70" y="415" font-size="13" fill="#334155" font-weight="400" text-anchor="start">검색별 메모리 사용량 확인</text>
+<rect x="334" y="323" width="260" height="132" rx="10" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+<text x="348" y="349" font-size="17" fill="#BE123C" font-weight="700" text-anchor="start">디스크 인덱스 사용</text>
+<text x="348" y="373" font-size="13" fill="#334155" font-weight="400" text-anchor="start">디스크 기반 조회로 전환</text>
+<text x="348" y="394" font-size="13" fill="#334155" font-weight="400" text-anchor="start">인덱싱·디스크 I/O 비용 증가 가능</text>
+<text x="348" y="415" font-size="13" fill="#334155" font-weight="400" text-anchor="start">필수 데이터만 남기고 전환 검토</text>
+<rect x="634" y="108" width="562" height="362" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+<rect x="646" y="120" width="538" height="42" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="662" y="146" font-size="18" fill="#047857" font-weight="700" text-anchor="start">2. KV Store Lookup (MongoDB 기반 Collection)</text>
+<rect x="646" y="175" width="538" height="60" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="662" y="198" font-size="17" fill="#047857" font-weight="700" text-anchor="start">Splunk 내장 KV Store · 기본 서비스 포트 8191</text>
+<text x="662" y="220" font-size="13" fill="#334155" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">collections.conf + transforms.conf</text>
+<rect x="646" y="245" width="538" height="49" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+<text x="662" y="264" font-size="15" fill="#047857" font-weight="700" text-anchor="start">레코드 단위 CRUD (_key)</text>
+<text x="662" y="283" font-size="13" fill="#334155" font-weight="400" text-anchor="start">전체 파일 재작성 없이 개별 레코드 갱신 가능</text>
+<rect x="646" y="302" width="538" height="49" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+<text x="662" y="321" font-size="15" fill="#047857" font-weight="700" text-anchor="start">REST API · Lookup File Editor</text>
+<text x="662" y="340" font-size="13" fill="#334155" font-weight="400" text-anchor="start">자동화 스크립트 및 Web UI를 통한 데이터 관리</text>
+<rect x="646" y="359" width="538" height="49" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+<text x="662" y="378" font-size="15" fill="#047857" font-weight="700" text-anchor="start">SHC 멤버 간 KV Store 복제</text>
+<text x="662" y="397" font-size="13" fill="#334155" font-weight="400" text-anchor="start">검색 피어에 대한 번들 복제와 별도의 메커니즘</text>
+<rect x="646" y="420" width="538" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+<text x="915" y="441.9" font-size="14" fill="#047857" font-weight="600" text-anchor="middle">활용: 대규모·빈번한 갱신·자산 상태·IOC 목록</text>
+<rect x="44" y="492" width="1152" height="192" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.8"/>
+<rect x="56" y="504" width="1128" height="38" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+<text x="72" y="528" font-size="19" fill="#4338CA" font-weight="700" text-anchor="start">3. 분산 검색의 Knowledge Bundle 복제 영향 (25MiB 임계값과 별개)</text>
+<rect x="58" y="558" width="186" height="110" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+<text x="151" y="584" font-size="17" fill="#4338CA" font-weight="700" text-anchor="middle">Search Head</text>
+<text x="151" y="610" font-size="12" fill="#334155" font-weight="500" text-anchor="middle">CSV Lookup + .conf</text>
+<text x="151" y="629" font-size="12" fill="#334155" font-weight="500" text-anchor="middle">필요한 파일 번들에 포함</text>
+<path d="M244 614 H416" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" marker-end="url(#lk2-slate)"/>
+<rect x="254" y="582" width="154" height="27" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+<text x="331" y="599.7" font-size="12" fill="#334155" font-weight="600" text-anchor="middle">Knowledge Bundle</text>
+<text x="331" y="642" font-size="11" fill="#64748B" font-weight="400" text-anchor="middle">주기적 또는 검색 시작 시</text>
+<rect x="422" y="554" width="342" height="120" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="593" y="577" font-size="15" fill="#334155" font-weight="700" text-anchor="middle">Search Peers (Indexer)</text>
+<rect x="434" y="594" width="100" height="60" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="484" y="618" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">Indexer 1</text>
+<text x="484" y="638" font-size="11" fill="#334155" font-weight="400" text-anchor="middle">검색·조회</text>
+<rect x="544" y="594" width="100" height="60" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="594" y="618" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">Indexer 2</text>
+<text x="594" y="638" font-size="11" fill="#334155" font-weight="400" text-anchor="middle">검색·조회</text>
+<rect x="654" y="594" width="100" height="60" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="704" y="618" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">Indexer 3</text>
+<text x="704" y="638" font-size="11" fill="#334155" font-weight="400" text-anchor="middle">검색·조회</text>
+<rect x="778" y="552" width="406" height="120" rx="10" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1"/>
+<text x="794" y="574" font-size="13" fill="#BE123C" font-weight="700" text-anchor="start">CSV는 기본 복제 대상 · 정책에 따라 제외 가능</text>
+<text x="794" y="593" font-size="12" fill="#334155" font-weight="400" text-anchor="start">번들 비대화 → 전송 지연 / maxBundleSize 초과</text>
+<text x="794" y="610" font-size="12" fill="#334155" font-weight="400" text-anchor="start">새 번들 미전달 시 이전 버전으로 검색 가능</text>
+<text x="794" y="634" font-size="13" fill="#BE123C" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, 'Consolas', monospace">KV Store: replicate=false (기본)</text>
+<text x="794" y="652" font-size="12" fill="#334155" font-weight="400" text-anchor="start">원격 자동 조회는 replicate=true 필요</text>
+</g></svg>

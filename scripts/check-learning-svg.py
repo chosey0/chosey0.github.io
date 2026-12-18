@@ -47,6 +47,8 @@ expected = {
     "ch05-5-3-props-transforms-fig02.svg": (1240, 720),
     "ch05-5-4-search-time-fields-fig01.svg": (1240, 780),
     "ch05-5-4-search-time-fields-fig02.svg": (1240, 680),
+    "ch05-5-5-lookup-architecture-fig01.svg": (1240, 700),
+    "ch05-5-5-lookup-architecture-fig02.svg": (1240, 720),
 }
 referenced = set()
 for post in sorted(POSTS.glob("*.md")):
